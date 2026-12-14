@@ -1,0 +1,132 @@
+{
+  "title": "AI Face Generator from Text – Describe a Face",
+  "description": "Type a description like \"young woman, black hair, green eyes, smiling\" and get matching AI faces of people who don't exist. Free, no sign-up, PNG download.",
+  "h1": "AI Face Generator from Text",
+  "heroText": "Describe the face in plain English and this tool finds it. It reads your sentence, turns it into face parameters, and shows the closest matching faces of people who do not exist. It runs free in your browser, no sign-up, and every match downloads as a standard PNG.",
+  "ctas": [
+    {
+      "label": "Generate a face from text",
+      "href": "/ai-face-generator-from-text/",
+      "primary": true
+    },
+    {
+      "label": "Use the slider version",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "From words to a face",
+      "body": "The tool above parses your description into face parameters, then matches them against a tagged library of faces of people who don't exist and shows the closest ones first."
+    },
+    {
+      "id": "examples",
+      "title": "Descriptions that work",
+      "body": "Write the way you would brief a colleague. These examples all return useful matches.",
+      "items": [
+        {
+          "title": "\"young woman, black hair, green eyes, smiling\"",
+          "body": "Sets sex, age band, hair color, eye color and emotion. Expect young female faces with dark hair, green eyes and a smile."
+        },
+        {
+          "title": "\"middle-aged man, short grey hair, serious\"",
+          "body": "Sets sex, age band, hair color and length, and emotion. Expect male faces in the middle age band with short grey hair and a neutral expression."
+        },
+        {
+          "title": "\"elderly woman, white hair, warm smile\"",
+          "body": "Sets an older age band, white hair and a smiling emotion. Expect older female faces with light hair."
+        },
+        {
+          "title": "\"young man, brown eyes, blonde hair, laughing\"",
+          "body": "Sets sex, age band, eye color, hair color and emotion. Expect young male faces with blonde hair and brown eyes."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What text can and cannot do",
+      "body": "Honest limits, so you know what to expect before you type.",
+      "items": [
+        {
+          "title": "It matches, it does not paint",
+          "body": "Your words are matched against existing faces in the library, so the result is the closest fit, not a face drawn from scratch to your exact sentence."
+        },
+        {
+          "title": "Six attributes steer the match",
+          "body": "Sex, age band, ethnicity, eye color, hair color and length, and emotion. Clothing, background and art style in your description cannot change the result."
+        },
+        {
+          "title": "No real-person faces",
+          "body": "The library only holds faces of people who do not exist, and there is no photo upload. For hands-on control, use the [slider version](/)."
+        },
+        {
+          "title": "Resolution",
+          "body": "Free matches download at standard resolution. HD sizes are on the [paid plans](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Text-to-face questions",
+      "body": "What people ask before typing their first description."
+    },
+    {
+      "id": "get-started",
+      "title": "Try it now",
+      "body": "Type your description above — or [go back to the main generator](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it invent a brand-new face from my sentence?",
+      "answer": "No. It parses your sentence into attributes and finds the closest existing faces in the library. If you would rather build a face yourself from scratch, the [home generator](/) gives you direct parameter control."
+    },
+    {
+      "question": "Can I use the matched faces in ads?",
+      "answer": "Yes. The faces show people who do not exist, the free download has no watermark, and commercial use is covered under the [terms of service](/terms/)."
+    },
+    {
+      "question": "Why doesn't the result match my description exactly?",
+      "answer": "Matching works at the attribute level: sex, age, ethnicity, eye color, hair color and length, and emotion. A detail outside those attributes, like glasses or a specific background, will not steer the result."
+    },
+    {
+      "question": "Is this like the old random face sites?",
+      "answer": "Random sites such as thispersondoesnotexist.com gave you one face and no control ([domain now listed for sale, 14 Dec 2026](https://thispersondoesnotexist.com/)). Here your words pick the face, and paid tools like [Generated Photos](https://generated.photos/) charge for the same attribute-based control."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Face Generator from Text",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "description": "Describe a face in plain English and get matching AI faces of people who do not exist, downloadable as PNG."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does it invent a brand-new face from my sentence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It parses your sentence into attributes and finds the closest existing faces in the library."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the matched faces in ads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The faces show people who do not exist, the free download has no watermark, and commercial use is covered under the terms of service."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

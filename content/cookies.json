@@ -1,0 +1,25 @@
+{
+  "title": "Cookie Policy – AI Face Generator",
+  "description": "What cookies AI Face Generator uses: only what the site needs to function, plus the cookies your checkout account requires. No advertising cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "Short version: this site sets no advertising or tracking cookies of its own.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-use",
+      "title": "What we use",
+      "body": "The free tool needs no cookies to work. The site itself uses only cookies needed for it to function, and checkout sets the cookies your payment account requires to stay signed in."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "You can clear or block cookies in your browser settings at any time. Blocking checkout cookies may stop subscriptions working; the free tool is unaffected."
+    }
+  ]
+}

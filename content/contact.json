@@ -1,0 +1,43 @@
+{
+  "title": "Contact AI Face Generator",
+  "description": "Write to AI Face Generator about a result that looks wrong, a billing question, a missing feature or a privacy request. Tell us what you were doing and what you expected.",
+  "h1": "Contact AI Face Generator",
+  "heroText": "This is an independent site run by its owner. The quickest way to reach us is the message form below – we read every message and usually reply within a few days.",
+  "ctas": [
+    {
+      "label": "Open the pricing page",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One section per kind of message, with what to include so we can act on it.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us the description or slider settings you used, the face you got, and what you expected instead. Without the input we can only guess."
+        },
+        {
+          "title": "Billing and plans",
+          "body": "For a charge, a cancellation or the monthly allowance, include the receipt email from checkout and the plan name."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Tell us the face parameters or format you need and what you were trying to make. Requests shape what we build next."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Ask us to delete your messages or checkout data, and we will confirm once done."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "We cannot identify a real person from a photo, remove a watermark from someone else's image, or sell bulk face datasets – the site makes faces, it does not resell them. We also cannot give legal advice about how you use a generated face."
+    }
+  ]
+}

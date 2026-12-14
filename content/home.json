@@ -1,0 +1,146 @@
+{
+  "title": "AI Face Generator – Free, No Sign-Up",
+  "description": "Generate realistic AI faces of people who don't exist, free and without sign-up. Adjust age, hair color, eyes and emotion, then download your face as a PNG.",
+  "h1": "AI Face Generator",
+  "heroText": "This free AI face generator creates realistic AI faces of people who do not exist, right in your browser. Move the face parameters — age, hair color, eye color, emotion — until the face fits your project, then download it as a PNG. No sign-up, no watermark, and nothing you do here is uploaded to a server.",
+  "ctas": [
+    {
+      "label": "Generate a face now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Describe a face in words",
+      "href": "/ai-face-generator-from-text/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The generator",
+      "body": "The generator above is the whole product. Every realistic face it shows belongs to a person who does not exist, and the picture updates as you change each setting."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three moves take you from a blank screen to a face you can use.",
+      "steps": [
+        {
+          "title": "Start with a face",
+          "body": "A realistic face is on screen the moment the page opens. Press Random for a completely different person in one click."
+        },
+        {
+          "title": "Shape it with face parameters",
+          "body": "Set sex, age band, ethnicity, eye color, hair color and hair length, and emotion. Each change redraws the face immediately, so you can walk toward the look you want."
+        },
+        {
+          "title": "Describe it in words instead",
+          "body": "Prefer typing? The [AI face generator from text](/ai-face-generator-from-text/) takes a plain-English description like \"young woman, black hair, green eyes, smiling\" and finds matching faces for you."
+        },
+        {
+          "title": "Download your face",
+          "body": "Export the face as a standard PNG that opens in any design tool, layout or document. The free download carries no watermark."
+        }
+      ]
+    },
+    {
+      "id": "license-summary",
+      "title": "License, in short",
+      "body": "Every face here shows a person who does not exist, so there is no model release to chase. The free download has no watermark and commercial use is allowed under the site's [terms](/terms/).",
+      "items": [
+        {
+          "title": "What free includes",
+          "body": "Everything runs in your browser with no daily cap and no account, and downloads come as standard-resolution PNG files with no watermark."
+        },
+        {
+          "title": "What the paid plans add",
+          "body": "HD downloads and cloud-rendered faces, from $9 a month. Paid face libraries charge far more for this: [Generated Photos](https://generated.photos/pricing) sells its plan at $199 a year (as of 14 Dec 2026). See [pricing](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Before your first download",
+      "body": "Short answers to the questions people ask most."
+    },
+    {
+      "id": "get-started",
+      "title": "Ready when you are",
+      "body": "Your next face is one click away — [generate a face now](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these faces real people?",
+      "answer": "No. Each face is generated, and the person in it does not exist anywhere. That is the point for commercial work: no real person's likeness, no rights disputes, no model releases to collect."
+    },
+    {
+      "question": "Is it really free?",
+      "answer": "Yes. The generator runs on your own device, so you can generate and download as much as you like without an account. The paid plans exist for HD and cloud-rendered faces, not for basic use."
+    },
+    {
+      "question": "How is this different from stock photos?",
+      "answer": "Stock photos show real people, so licensing limits what you can do and you take the face the photographer chose. Here the person does not exist, and face parameters like hair color and emotion stay under your control."
+    },
+    {
+      "question": "What happened to thispersondoesnotexist.com?",
+      "answer": "That once-popular random face site is now listed for sale ([as of 14 Dec 2026](https://thispersondoesnotexist.com/)), and it only ever gave one random face per visit. Here you keep generating until the face fits, and control it with parameters or words."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Face Generator",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "description": "Free AI face generator that creates realistic faces of people who do not exist in the browser, with downloadable PNG output.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are these faces real people?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each face is generated, and the person in it does not exist anywhere."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The generator runs on your own device, so you can generate and download as much as you like without an account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this different from stock photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stock photos show real people with licensing limits; here the person does not exist and the parameters stay under your control."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

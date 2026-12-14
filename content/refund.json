@@ -1,0 +1,30 @@
+{
+  "title": "Refunds & Cancellations – AI Face Generator",
+  "description": "How to cancel a subscription or request a refund on AI Face Generator: write through the contact form with your receipt, and we review every request.",
+  "h1": "Refunds and Cancellations",
+  "heroText": "Cancelling takes a minute and refunds are handled by a person, not a bot.",
+  "ctas": [
+    {
+      "label": "Contact us about a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Back to pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "Cancel anytime from your checkout account, or ask us through the contact form and we will do it for you. Cancelling stops the next charge immediately; you keep your renders until the end of the period you have paid for."
+    },
+    {
+      "id": "refund-process",
+      "title": "Requesting a refund",
+      "body": "Write through the contact form with the receipt email from checkout and what went wrong – a face you could not use, a double charge, a plan bought by mistake. We review every request and reply within a few days. The one-time 25-face pack is refundable on the same terms."
+    }
+  ]
+}

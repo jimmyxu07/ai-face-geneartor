@@ -1,0 +1,30 @@
+{
+  "title": "Privacy Policy – AI Face Generator",
+  "description": "How AI Face Generator handles your data: the free tool runs on your device and uploads nothing; cloud renders send your input to our server; payments go through Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "This site collects as little as a face generator can. What depends on which path you use is below.",
+  "ctas": [
+    {
+      "label": "Read the cookie policy",
+      "href": "/cookies/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-tool",
+      "title": "Using the free tool",
+      "body": "The browser face generator runs on your own device. The faces it makes and the files you download never leave your device and are never uploaded to us."
+    },
+    {
+      "id": "cloud-and-payments",
+      "title": "Cloud renders and payments",
+      "body": "A paid, cloud-rendered face sends your input (the sliders or description) to this site's server to produce the image. Payments are handled by Stripe; we never see or store your card details. We keep the account records your subscription needs to run."
+    },
+    {
+      "id": "messages-and-control",
+      "title": "Messages and your control",
+      "body": "Messages sent through the contact form are kept only to answer you and improve the site; ask us to delete them and we will. Questions about this policy go through the contact form."
+    }
+  ]
+}
