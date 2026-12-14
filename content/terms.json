@@ -1,6 +1,6 @@
 {
-  "title": "Terms of Service – AI Face Generator",
-  "description": "The terms for using AI Face Generator: what the service does, acceptable use of generated faces, subscription and cancellation rules, and liability limits.",
+  "title": "Terms of Service – AI Face Geneartor",
+  "description": "The terms for using AI Face Geneartor: what the service does, acceptable use of generated faces, subscription and cancellation rules, and liability limits.",
   "h1": "Terms of Service",
   "heroText": "These terms cover the free browser tool and the paid plans. By using the site you accept them.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "service",
       "title": "What the service does",
-      "body": "AI Face Generator creates photorealistic faces of people who do not exist, in your browser or through a paid cloud render, delivered as PNG files. It is an independent site run by its owner and is not affiliated with any other face tool, design suite or brand named on these pages."
+      "body": "AI Face Geneartor creates photorealistic faces of people who do not exist, in your browser or through a paid cloud render, delivered as PNG files. It is an independent site run by its owner and is not affiliated with any other face tool, design suite or brand named on these pages."
     },
     {
       "id": "acceptable-use",

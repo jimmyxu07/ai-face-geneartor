@@ -1,30 +1,25 @@
 {
-  "title": "Refunds & Cancellations – AI Face Generator",
-  "description": "How to cancel a subscription or request a refund on AI Face Generator: write through the contact form with your receipt, and we review every request.",
-  "h1": "Refunds and Cancellations",
-  "heroText": "Cancelling takes a minute and refunds are handled by a person, not a bot.",
-  "ctas": [
-    {
-      "label": "Contact us about a refund",
-      "href": "/contact/",
-      "primary": true
-    },
-    {
-      "label": "Back to pricing",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "title": "Refund Policy — AI Face Geneartor",
+  "description": "Refund Policy for AI Face Geneartor: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for AI Face Geneartor. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "Cancel anytime from your checkout account, or ask us through the contact form and we will do it for you. Cancelling stops the next charge immediately; you keep your renders until the end of the period you have paid for."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "refund-process",
-      "title": "Requesting a refund",
-      "body": "Write through the contact form with the receipt email from checkout and what went wrong – a face you could not use, a double charge, a plan bought by mistake. We review every request and reply within a few days. The one-time 25-face pack is refundable on the same terms."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-14"
+  }
 }

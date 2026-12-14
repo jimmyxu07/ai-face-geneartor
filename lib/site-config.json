@@ -1,7 +1,7 @@
 {
-  "title": "AI Face Generator – Free Online Face Generator",
+  "title": "AI Face Geneartor – Free Online Face Generator",
   "description": "Create realistic faces of people who don't exist. Free, no sign-up, no watermark, commercial-use-friendly, instant standard PNG download.",
-  "brandName": "AI Face Generator",
+  "brandName": "AI Face Geneartor",
   "domain": "ai-face-geneartor.shipsite-preview.dev",
   "language": "en",
   "locales": [],
@@ -9,7 +9,7 @@
   {
     "path": "/",
     "contentKey": "home",
-    "title": "AI Face Generator – Free, No Sign-Up",
+    "title": "AI Face Geneartor – Free, No Sign-Up",
     "description": "Generate realistic AI faces of people who don't exist, free and without sign-up. Adjust age, hair color, eyes and emotion, then download your face as a PNG.",
     "index": true,
     "canonical": "/",
@@ -47,7 +47,7 @@
   {
     "path": "/pricing/",
     "contentKey": "pricing",
-    "title": "Pricing – AI Face Generator Plans",
+    "title": "Pricing – AI Face Geneartor Plans",
     "description": "Free face generation in your browser, plus paid plans for cloud-rendered faces. See Pro, Studio and one-time pack prices, what each includes, and how billing works.",
     "index": true,
     "canonical": "/pricing/",
@@ -76,7 +76,7 @@
   {
     "path": "/ai-face-generator-from-text/",
     "contentKey": "face-from-text",
-    "title": "AI Face Generator from Text – Describe a Face",
+    "title": "AI Face Geneartor from Text – Describe a Face",
     "description": "Type a description like \"young woman, black hair, green eyes, smiling\" and get matching AI faces of people who don't exist. Free, no sign-up, PNG download.",
     "index": true,
     "canonical": "/ai-face-generator-from-text/",
@@ -104,8 +104,8 @@
   {
     "path": "/contact/",
     "contentKey": "contact",
-    "title": "Contact AI Face Generator",
-    "description": "Write to AI Face Generator about a result that looks wrong, a billing question, a missing feature or a privacy request. Tell us what you were doing and what you expected.",
+    "title": "Contact AI Face Geneartor",
+    "description": "Write to AI Face Geneartor about a result that looks wrong, a billing question, a missing feature or a privacy request. Tell us what you were doing and what you expected.",
     "index": true,
     "canonical": "/contact/",
     "navLabel": "Contact",
@@ -132,8 +132,8 @@
   {
     "path": "/privacy/",
     "contentKey": "privacy",
-    "title": "Privacy Policy – AI Face Generator",
-    "description": "How AI Face Generator handles your data: the free tool runs on your device and uploads nothing; cloud renders send your input to our server; payments go through Stripe.",
+    "title": "Privacy Policy – AI Face Geneartor",
+    "description": "How AI Face Geneartor handles your data: the free tool runs on your device and uploads nothing; cloud renders send your input to our server; payments go through Stripe.",
     "index": true,
     "canonical": "/privacy/",
     "navLabel": "Privacy",
@@ -160,8 +160,8 @@
   {
     "path": "/terms/",
     "contentKey": "terms",
-    "title": "Terms of Service – AI Face Generator",
-    "description": "The terms for using AI Face Generator: what the service does, acceptable use of generated faces, subscription and cancellation rules, and liability limits.",
+    "title": "Terms of Service – AI Face Geneartor",
+    "description": "The terms for using AI Face Geneartor: what the service does, acceptable use of generated faces, subscription and cancellation rules, and liability limits.",
     "index": true,
     "canonical": "/terms/",
     "navLabel": "Terms",
@@ -188,11 +188,11 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "Cookie Policy – AI Face Generator",
-    "description": "What cookies AI Face Generator uses: only what the site needs to function, plus the cookies your checkout account requires. No advertising cookies.",
+    "title": "Cookie Policy – AI Face Geneartor",
+    "description": "What cookies AI Face Geneartor uses: only what the site needs to function, plus the cookies your checkout account requires. No advertising cookies.",
     "index": true,
     "canonical": "/cookies/",
-    "navLabel": "Cookie Policy – AI Face Generator",
+    "navLabel": "Cookie Policy – AI Face Geneartor",
     "routeArchetype": "legal",
     "indexPolicy": "index",
     "routeCompositionRequired": true,
@@ -215,11 +215,11 @@
   {
     "path": "/refund/",
     "contentKey": "refund",
-    "title": "Refunds & Cancellations – AI Face Generator",
-    "description": "How to cancel a subscription or request a refund on AI Face Generator: write through the contact form with your receipt, and we review every request.",
+    "title": "Refunds & Cancellations – AI Face Geneartor",
+    "description": "How to cancel a subscription or request a refund on AI Face Geneartor: write through the contact form with your receipt, and we review every request.",
     "index": true,
     "canonical": "/refund/",
-    "navLabel": "Refunds & Cancellations – AI Face Generator",
+    "navLabel": "Refunds & Cancellations – AI Face Geneartor",
     "routeArchetype": "legal",
     "indexPolicy": "index",
     "routeCompositionRequired": true,
@@ -508,7 +508,7 @@
   "toolSpecs": [
   {
     "id": "face-generator",
-    "title": "AI Face Generator",
+    "title": "AI Face Geneartor",
     "jtbd": "Generates a photorealistic face of a person who does not exist from parameter sliders (sex, age band, ethnicity, eye colour, hair colour and length, emotion) or a random button, updates the face as each slider moves, and exports the chosen",
     "inputs": [
       {
@@ -778,7 +778,7 @@
   },
   {
     "id": "face-from-text",
-    "title": "AI Face Generator from Text",
+    "title": "AI Face Geneartor from Text",
     "jtbd": "Parses a plain-English face description such as \"young woman, black hair, green eyes, smiling\" into attribute parameters, matches them against the site's tagged library of faces of people who do not exist, and shows the closest matching fac",
     "inputs": [
       {
@@ -1079,5 +1079,5 @@
     ]
   }
 ],
-  "footerNote": "AI Face Generator is an independent site run by its owner and is not affiliated with any other face tool or design suite. Every face here shows a person who does not exist; you are responsible for how you use the images you download."
+  "footerNote": "AI Face Geneartor is an independent site run by its owner and is not affiliated with any other face tool or design suite. Every face here shows a person who does not exist; you are responsible for how you use the images you download."
 }

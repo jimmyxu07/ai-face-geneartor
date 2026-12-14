@@ -1,54 +1,220 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// lib/ui-strings.ts — every word the site's own code writes for a visitor
+// (tool labels, states, errors, aria-labels, the chrome's words) comes from
+// here by key. Pages call uiStringsFor(config.language) and pass the strings
+// to client components as props; client components never import site config.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+import type {
+  AgeBand,
+  Emotion,
+  Ethnicity,
+  EyeColor,
+  HairColor,
+  HairLength,
+  Sex,
+} from "./faces";
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+export type ChromeStrings = {
+  skipToContent: string;
+  navLabel: string;
+  menu: string;
+  closeMenu: string;
+  contact: string;
+  home: string;
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
+export type ContactStrings = {
+  formLabel: string;
+  nameLabel: string;
+  emailLabel: string;
+  emailHint: string;
+  messageLabel: string;
+  send: string;
+  sending: string;
+  sent: string;
+  error: string;
+};
+
+export type BillingStrings = {
+  monthly: string;
+  yearly: string;
+  popularBadge: string;
+  freeCta: string;
+};
+
+export type FaceGeneratorStrings = {
+  toolLabel: string;
+  canvasLabel: string;
+  sexLabel: string;
+  ageLabel: string;
+  ethnicityLabel: string;
+  eyeColorLabel: string;
+  hairColorLabel: string;
+  hairLengthLabel: string;
+  emotionLabel: string;
+  moreOptions: string;
+  randomFace: string;
+  downloadPng: string;
+  downloading: string;
+  downloadError: string;
+  sex: Record<Sex, string>;
+  ageBands: Record<AgeBand, string>;
+  ethnicity: Record<Ethnicity, string>;
+  eyeColor: Record<EyeColor, string>;
+  hairColor: Record<HairColor, string>;
+  hairLength: Record<HairLength, string>;
+  emotion: Record<Emotion, string>;
+};
+
+export type FaceFromTextStrings = {
+  toolLabel: string;
+  inputLabel: string;
+  placeholder: string;
+  match: string;
+  matching: string;
+  canvasLabel: string;
+  matchesHeading: string;
+  parsedReadout: string;
+  closestMatch: string;
+  partialReadout: string;
+  noMatch: string;
+  inputError: string;
+  download: string;
+  downloading: string;
+  partialIntro: string;
+  closestLine: string;
+  idleHint: string;
+  downloadError: string;
+  examplesLabel: string;
+  examples: readonly string[];
+  sexLabel: string;
+  sex: Record<Sex, string>;
+};
+
+export type UiStrings = {
+  language: string;
+  chrome: ChromeStrings;
+  face: FaceGeneratorStrings;
+  fromText: FaceFromTextStrings;
+  contact: ContactStrings;
+  billing: BillingStrings;
+};
+
+const en: UiStrings = {
+  language: "en",
+  chrome: {
+    skipToContent: "Skip to content",
+    navLabel: "Site navigation",
+    menu: "Menu",
+    closeMenu: "Close menu",
+    contact: "Contact",
+    home: "AI Face Geneartor home",
+  },
+  face: {
+    toolLabel: "AI face generator",
+    canvasLabel: "Generated face preview",
+    sexLabel: "Sex",
+    ageLabel: "Age",
+    ethnicityLabel: "Ethnicity",
+    eyeColorLabel: "Eye color",
+    hairColorLabel: "Hair color",
+    hairLengthLabel: "Hair length",
+    emotionLabel: "Emotion",
+    moreOptions: "More options",
+    randomFace: "Random face",
+    downloadPng: "Download PNG",
+    downloading: "Preparing PNG…",
+    downloadError: "The download failed in this browser. Try again, or use a different browser.",
+    sex: { female: "Female", male: "Male" },
+    ageBands: {
+      "child": "0–17",
+      "young-adult": "18–29",
+      "adult": "30–49",
+      "senior": "50+",
+    },
+    ethnicity: {
+      "african": "African",
+      "east-asian": "East Asian",
+      "south-asian": "South Asian",
+      "latin": "Latin",
+      "european": "European",
+      "middle-eastern": "Middle Eastern",
+    },
+    eyeColor: {
+      "brown": "Brown",
+      "blue": "Blue",
+      "green": "Green",
+      "hazel": "Hazel",
+      "grey": "Grey",
+    },
+    hairColor: {
+      "black": "Black",
+      "brown": "Brown",
+      "blonde": "Blonde",
+      "red": "Red",
+      "grey": "Grey",
+      "white": "White",
+    },
+    hairLength: {
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long",
+    },
+    emotion: {
+      "neutral": "Neutral",
+      "smile": "Smiling",
+      "serious": "Serious",
+      "surprise": "Surprised",
+    },
+  },
+  fromText: {
+    toolLabel: "AI face generator from text",
+    inputLabel: "Describe the face",
+    placeholder: "young woman, black hair, green eyes, smiling",
+    match: "Find matching faces",
+    matching: "Searching the library…",
+    canvasLabel: "Generated face preview",
+    matchesHeading: "Closest matches in the library",
+    parsedReadout: "Matched on",
+    closestMatch: "closest match",
+    partialReadout: "Words not used",
+    noMatch: "No face in the library matches that description yet. Try fewer or simpler attributes — for example “young woman, black hair, green eyes, smiling”.",
+    inputError: "Describe the face in a few words first, then press Find matching faces.",
+    download: "Download PNG",
+    downloading: "Preparing PNG…",
+    partialIntro: "No attributes recognised — showing the closest faces in the library instead.",
+    closestLine: "The faces below are the closest matches in the tagged library.",
+    idleHint: "Describe the face above, then press Find matching faces — the closest library faces appear here.",
+    downloadError: "The download failed in this browser. Try again, or use a different browser.",
+    examplesLabel: "Try a description",
+    examples: [
+      "young woman, black hair, green eyes, smiling",
+      "older man, grey hair, serious",
+      "child, brown hair, surprised",
+    ],
+    sexLabel: "Sex",
+    sex: { female: "Female", male: "Male" },
+  },
+  contact: {
+    formLabel: "Send a message",
+    nameLabel: "Your name (optional)",
+    emailLabel: "Your email",
+    emailHint: "We reply to this address.",
+    messageLabel: "Message",
+    send: "Send message",
+    sending: "Sending…",
+    sent: "Message stored — thank you. We usually reply within a few days.",
+    error: "The message could not be stored. Please try again in a moment.",
+  },
+  billing: {
+    monthly: "Monthly",
+    yearly: "Yearly",
+    popularBadge: "Most popular",
+    freeCta: "Use the free face generator",
+  },
+};
+
+const tables: Record<string, UiStrings> = { en };
+
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return tables[language] ?? en;
 }

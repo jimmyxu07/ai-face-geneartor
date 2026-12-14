@@ -1,7 +1,7 @@
 {
-  "title": "AI Face Generator – Free, No Sign-Up",
+  "title": "AI Face Geneartor – Free, No Sign-Up",
   "description": "Generate realistic AI faces of people who don't exist, free and without sign-up. Adjust age, hair color, eyes and emotion, then download your face as a PNG.",
-  "h1": "AI Face Generator",
+  "h1": "AI Face Geneartor",
   "heroText": "This free AI face generator creates realistic AI faces of people who do not exist, right in your browser. Move the face parameters — age, hair color, eye color, emotion — until the face fits your project, then download it as a PNG. No sign-up, no watermark, and nothing you do here is uploaded to a server.",
   "ctas": [
     {
@@ -93,7 +93,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "AI Face Generator",
+        "name": "AI Face Geneartor",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web browser",
         "description": "Free AI face generator that creates realistic faces of people who do not exist in the browser, with downloadable PNG output.",

@@ -1,50 +1,8 @@
 {
-  "title": "Pricing – AI Face Generator Plans",
+  "title": "Pricing – AI Face Geneartor Plans",
   "description": "Free face generation in your browser, plus paid plans for cloud-rendered faces. See Pro, Studio and one-time pack prices, what each includes, and how billing works.",
   "h1": "Pricing",
-  "heroText": "The browser face generator is free for everyone, with no account and no count. These plans are for people who also want faces rendered by a stronger cloud model, in bigger volumes, for character faces in games, stories, ads and design work. Every plan below is bought through secure checkout and can be cancelled anytime.",
-  "ctas": [
-    {
-      "label": "Get Pro – $4 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 25 HD Faces – $29",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "hd-25",
-      "provider": "stripe"
-    }
-  ],
+  "heroText": "The browser face generator is free for everyone, with no account and no count. These plans are for people who also want faces rendered by a stronger cloud model, in bigger volumes, for character faces in games, stories, ads and design work. Checkout is not connected yet, so the plans below can be read but not bought today — the free browser tool needs no account and nothing to pay.",
   "sections": [
     {
       "id": "plans",
@@ -150,7 +108,7 @@
     {
       "id": "cta",
       "title": "Start free, upgrade when you need more",
-      "body": "Try the free face generator first – it needs no account. If a month of work needs more faces than your browser tool can render, a plan is one checkout away."
+      "body": "Try the free face generator first – it needs no account. It renders faces right in your browser, and this page stays the place to compare plan prices and limits when the cloud plans open."
     },
     {
       "id": "faq",
@@ -183,8 +141,8 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "AI Face Generator plans",
-    "description": "Paid plans for cloud-rendered faces on AI Face Generator: Pro, Studio and a one-time 25-face pack.",
+    "name": "AI Face Geneartor plans",
+    "description": "Paid plans for cloud-rendered faces on AI Face Geneartor: Pro, Studio and a one-time 25-face pack.",
     "brand": {
       "@type": "Brand",
       "name": "AI Face Geneartor"
