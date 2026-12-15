@@ -5,30 +5,6 @@
   "heroText": "",
   "ctas": [
     {
-      "label": "Get Pro – $4 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 25 HD Faces – $29",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "hd_faces_25",
-      "provider": "stripe"
-    },
-    {
       "label": "Generate faces free",
       "href": "/",
       "primary": false

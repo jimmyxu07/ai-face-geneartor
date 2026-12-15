@@ -1,32 +1,25 @@
 {
-  "title": "Cookie Policy – AI Face Geneartor",
-  "description": "Which cookies AI Face Geneartor sets, what each one does, and how to control them in your browser.",
-  "h1": "Cookie policy",
-  "heroText": "",
+  "title": "Cookie Policy — AI Face Generator",
+  "description": "Cookie Policy for AI Face Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Face Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies-what",
-      "title": "What we set",
-      "body": "The free tool needs no cookies to work. When you buy a plan, Stripe sets the cookies its checkout needs to process payment securely. If the site turns on analytics later, this page will list them here first."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "cookies-control",
-      "title": "Controlling cookies",
-      "body": "Your browser controls cookies. You can block or delete them in its settings; checkout may not complete if you block Stripe's cookies. See also the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie policy",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Face Geneartor"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Geneartor"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-15"
   }
 }

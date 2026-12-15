@@ -7,8 +7,8 @@
 // portrait lives in lib/face-svg.ts.
 
 export type Sex = "female" | "male";
-export type AgeBand = "child" | "teen" | "young-adult" | "adult" | "senior";
-export type Ethnicity = "african" | "east-asian" | "south-asian" | "latin" | "european" | "middle-eastern";
+export type AgeBand = "0-2" | "3-12" | "13-17" | "18-29" | "30-44" | "45-59" | "60+";
+export type Ethnicity = "African" | "East Asian" | "South Asian" | "Latino" | "European" | "Middle Eastern";
 export type EyeColor = "brown" | "blue" | "green" | "hazel" | "grey";
 export type HairColor = "black" | "brown" | "blonde" | "red" | "grey" | "white";
 export type HairLength = "short" | "medium" | "long";
@@ -26,20 +26,22 @@ export type FaceParams = {
 };
 
 export const AGE_RANGES: Record<AgeBand, string> = {
-  "child": "0-13",
-  "teen": "14-17",
-  "young-adult": "18-29",
-  "adult": "30-49",
-  "senior": "50+",
+  "0-2": "0–2",
+  "3-12": "3–12",
+  "13-17": "13–17",
+  "18-29": "18–29",
+  "30-44": "30–44",
+  "45-59": "45–59",
+  "60+": "60+",
 };
 
 export const ETHNICITY_CAPTIONS: Record<Ethnicity, string> = {
-  "african": "African",
-  "east-asian": "East Asian",
-  "south-asian": "South Asian",
-  "latin": "Latin",
-  "european": "European",
-  "middle-eastern": "Middle Eastern",
+  "African": "African",
+  "East Asian": "East Asian",
+  "South Asian": "South Asian",
+  "Latino": "Latino",
+  "European": "European",
+  "Middle Eastern": "Middle Eastern",
 };
 
 export const EMOTION_CAPTIONS: Record<Emotion, string> = {
@@ -113,12 +115,12 @@ export function tint(hex: string, t: number): string {
 // ---- Palettes ---------------------------------------------------------------
 
 const SKIN: Record<Ethnicity, readonly string[]> = {
-  "european": ["#F2CBA9", "#EDBD95", "#E3AC7E", "#F6D5B7"],
-  "east-asian": ["#F1CBA3", "#EABC90", "#E2AF80", "#F5D3AD"],
-  "south-asian": ["#D8A271", "#C98E5C", "#B97C4D", "#E1AF82"],
-  "african": ["#8E5C3E", "#7B4B30", "#693E26", "#9B6946"],
-  "latin": ["#E0A97B", "#D49B6A", "#C6895B", "#E8BB90"],
-  "middle-eastern": ["#DCA273", "#CF9463", "#C18354", "#E5B286"],
+  "European": ["#F2CBA9", "#EDBD95", "#E3AC7E", "#F6D5B7"],
+  "East Asian": ["#F1CBA3", "#EABC90", "#E2AF80", "#F5D3AD"],
+  "South Asian": ["#D8A271", "#C98E5C", "#B97C4D", "#E1AF82"],
+  "African": ["#8E5C3E", "#7B4B30", "#693E26", "#9B6946"],
+  "Latino": ["#E0A97B", "#D49B6A", "#C6895B", "#E8BB90"],
+  "Middle Eastern": ["#DCA273", "#CF9463", "#C18354", "#E5B286"],
 };
 
 const HAIR: Record<HairColor, { c: string; hi: string; lo: string }> = {
@@ -163,10 +165,10 @@ export type Persona = {
 /** The deterministic drawing geometry for one face: same params and seed, same portrait. */
 export function persona(face: FaceParams): Persona {
   const r = rng(face.seed * 48271 + 11);
-  const child = face.age === "child";
-  const senior = face.age === "senior";
+  const child = face.age === "0-2" || face.age === "3-12";
+  const senior = face.age === "60+";
   const male = face.sex === "male";
-  const adult = face.age === "adult";
+  const adult = face.age === "30-44" || face.age === "45-59";
 
   const skin = pickOne(SKIN[face.ethnicity], r());
   const hair = HAIR[face.hairColor];
@@ -181,7 +183,7 @@ export function persona(face: FaceParams): Persona {
   const browY = eyeY - 14 + r() * 2 - 1;
   const browT = (male ? 4.2 : 3.2) + r() * 0.8;
   const noseTip = eyeY + (child ? 46 : 58) + r() * 4 - 2;
-  const noseScale = face.ethnicity === "african" ? 1.25 : face.ethnicity === "east-asian" ? 0.85 : 1;
+  const noseScale = face.ethnicity === "African" ? 1.25 : face.ethnicity === "East Asian" ? 0.85 : 1;
   const noseW = ((male ? 12.5 : 10.5) + r() * 2 - 1) * noseScale;
   const mouthY = chinY - 27 + r() * 2 - 1;
   const mouthW = (male ? 27 : 31) + r() * 4 - 2;
@@ -194,10 +196,10 @@ export function persona(face: FaceParams): Persona {
   else if (face.hairLength === "medium") hairStyle = styleT < 0.5 ? 0 : styleT < 0.8 ? 2 : 1;
   else hairStyle = styleT < 0.45 ? 0 : styleT < 0.75 ? 1 : 3;
   const partSide = r() < 0.5 ? -1 : 1;
-  const freckles = (face.ethnicity === "european" || face.ethnicity === "latin") && r() < 0.28;
+  const freckles = (face.ethnicity === "European" || face.ethnicity === "Latino") && r() < 0.28;
   const stubble = male && (adult || senior) && r() < 0.5;
   const earrings = face.sex === "female" && !child && r() < 0.45;
-  const coils = face.ethnicity === "african" || r() < 0.08;
+  const coils = face.ethnicity === "African" || r() < 0.08;
   const shirt = pickOne(SHIRTS, r());
   const backdrop = pickOne(BACKDROPS, r());
   const freckleDots: Array<[number, number]> = [];
@@ -249,7 +251,7 @@ export function persona(face: FaceParams): Persona {
     freckleDots,
     stubble,
     earrings,
-    crease: face.ethnicity === "east-asian",
+    crease: face.ethnicity === "East Asian",
     lidHood: senior,
     wrinkle: senior ? 2 : adult ? 1 : 0,
     blush: face.sex === "female" || child || face.emotion === "smile",
@@ -259,17 +261,17 @@ export function persona(face: FaceParams): Persona {
 
 // ---- The built-in tagged library --------------------------------------------
 
-const ETHNICITIES: readonly Ethnicity[] = ["african", "east-asian", "south-asian", "latin", "european", "middle-eastern"];
+const ETHNICITIES: readonly Ethnicity[] = ["African", "East Asian", "South Asian", "Latino", "European", "Middle Eastern"];
 
 function eyeFor(ethnicity: Ethnicity, r: number): EyeColor {
   switch (ethnicity) {
-    case "european":
+    case "European":
       return pickWeighted<EyeColor>([["brown", 0.38], ["blue", 0.18], ["green", 0.16], ["hazel", 0.13], ["grey", 0.15]], r);
-    case "east-asian":
+    case "East Asian":
       return pickWeighted<EyeColor>([["brown", 0.82], ["hazel", 0.04], ["grey", 0.08], ["green", 0.03], ["blue", 0.03]], r);
-    case "south-asian":
+    case "South Asian":
       return pickWeighted<EyeColor>([["brown", 0.8], ["hazel", 0.12], ["green", 0.04], ["grey", 0.03], ["blue", 0.01]], r);
-    case "african":
+    case "African":
       return pickWeighted<EyeColor>([["brown", 0.85], ["hazel", 0.06], ["green", 0.04], ["grey", 0.03], ["blue", 0.02]], r);
     default:
       return pickWeighted<EyeColor>([["brown", 0.7], ["hazel", 0.12], ["green", 0.08], ["blue", 0.05], ["grey", 0.05]], r);
@@ -277,15 +279,16 @@ function eyeFor(ethnicity: Ethnicity, r: number): EyeColor {
 }
 
 function hairFor(ethnicity: Ethnicity, age: AgeBand, r: number): HairColor {
-  if (age === "senior") return pickWeighted<HairColor>([["grey", 0.45], ["white", 0.35], ["brown", 0.12], ["black", 0.08]], r);
+  if (age === "60+") return pickWeighted<HairColor>([["grey", 0.45], ["white", 0.35], ["brown", 0.12], ["black", 0.08]], r);
+  if (age === "45-59") return pickWeighted<HairColor>([["brown", 0.28], ["black", 0.22], ["grey", 0.2], ["white", 0.1], ["blonde", 0.1], ["red", 0.1]], r);
   switch (ethnicity) {
-    case "african":
+    case "African":
       return pickWeighted<HairColor>([["black", 0.8], ["brown", 0.15], ["red", 0.05]], r);
-    case "east-asian":
+    case "East Asian":
       return pickWeighted<HairColor>([["black", 0.8], ["brown", 0.18], ["red", 0.02]], r);
-    case "south-asian":
+    case "South Asian":
       return pickWeighted<HairColor>([["black", 0.72], ["brown", 0.24], ["red", 0.04]], r);
-    case "european":
+    case "European":
       return pickWeighted<HairColor>([["brown", 0.3], ["blonde", 0.25], ["black", 0.2], ["red", 0.12], ["grey", 0.07], ["white", 0.06]], r);
     default:
       return pickWeighted<HairColor>([["black", 0.5], ["brown", 0.32], ["red", 0.1], ["blonde", 0.08]], r);
@@ -302,7 +305,7 @@ function lengthFor(sex: Sex, r: number): HairLength {
 export function libraryFace(seed: number): FaceParams {
   const r = rng(seed * 1013904223 + 12345);
   const sex: Sex = r() < 0.5 ? "female" : "male";
-  const age = pickWeighted<AgeBand>([["child", 0.1], ["teen", 0.08], ["young-adult", 0.34], ["adult", 0.28], ["senior", 0.2]], r());
+  const age = pickWeighted<AgeBand>([["0-2", 0.04], ["3-12", 0.07], ["13-17", 0.09], ["18-29", 0.34], ["30-44", 0.24], ["45-59", 0.14], ["60+", 0.08]], r());
   const ethnicity = pickOne(ETHNICITIES, r());
   const eyeColor = eyeFor(ethnicity, r());
   const hairColor = hairFor(ethnicity, age, r());
@@ -371,19 +374,25 @@ export function parseDescription(input: string): ParsedFace {
     else parsed.sex = "male";
   }
 
-  if (/\b(child|children|kid|kids|toddler)\b/.test(text)) parsed.age = "child";
-  if (/\b(teen|teenage|teenager|adolescent)\b/.test(text)) parsed.age = "teen";
-  if (/\b(middle[- ]aged?|mid[- ]?twenties|mid[- ]?thirties|mid[- ]?forties|forties|thirties|fifties|adult)\b/.test(text)) parsed.age = /\b(fifties)\b/.test(text) ? "senior" : "adult";
-  else if (/\b(elderly|older|old|senior|mature|aged)\b/.test(text.replace(/middle[- ]?aged/g, ""))) parsed.age = "senior";
-  if (/\byoung\b/.test(text) && parsed.age === undefined) parsed.age = "young-adult";
-  if (parsed.age === undefined && /\b(girl|boys?)\b/.test(text)) parsed.age = "young-adult";
+  if (/\b(baby|babies|infants?|toddler)\b/.test(text)) parsed.age = "0-2";
+  if (/\b(child|children|kid|kids)\b/.test(text)) parsed.age = "3-12";
+  if (/\b(teen|teens|teenage|teenager|adolescent)\b/.test(text)) parsed.age = "13-17";
+  if (/\b(twenties|20s)\b/.test(text)) parsed.age = "18-29";
+  if (/\b(thirt(y|ies)|30s)\b/.test(text)) parsed.age = "30-44";
+  if (/\b(fort(y|ies)|40s)\b/.test(text)) parsed.age = "30-44";
+  if (/\b(fift(y|ies)|50s)\b/.test(text)) parsed.age = "45-59";
+  if (/\b(sixt(y|ies)|60s|sevent(y|ies)|70s|eight(y|ies))\b/.test(text)) parsed.age = "60+";
+  if (/\bmiddle[- ]aged?\b/.test(text)) parsed.age = "45-59";
+  else if (/\b(elderly|older|old|senior|mature|aged)\b/.test(text.replace(/middle[- ]?aged/g, ""))) parsed.age = "60+";
+  if (/\byoung\b/.test(text) && parsed.age === undefined) parsed.age = "18-29";
+  if (parsed.age === undefined && /\b(girl|boys?)\b/.test(text)) parsed.age = "18-29";
 
-  if (/\b(east[- ]?asian|asian|chinese|japanese|korean|vietnamese)\b/.test(text)) parsed.ethnicity = "east-asian";
-  if (/\b(south[- ]?asian|indian|pakistani|sri[- ]?lankan)\b/.test(text)) parsed.ethnicity = "south-asian";
-  if (/\b(african|africa)\b/.test(text)) parsed.ethnicity = "african";
-  if (/\b(latina?|latino|hispanic)\b/.test(text)) parsed.ethnicity = "latin";
-  if (/\b(european|caucasian)\b/.test(text)) parsed.ethnicity = "european";
-  if (/\b(middle[- ]?eastern|arab|persian|turkish)\b/.test(text)) parsed.ethnicity = "middle-eastern";
+  if (/\b(east[- ]?asian|asian|chinese|japanese|korean|vietnamese)\b/.test(text)) parsed.ethnicity = "East Asian";
+  if (/\b(south[- ]?asian|indian|pakistani|sri[- ]?lankan)\b/.test(text)) parsed.ethnicity = "South Asian";
+  if (/\b(african|africa)\b/.test(text)) parsed.ethnicity = "African";
+  if (/\b(latina?|latino|hispanic)\b/.test(text)) parsed.ethnicity = "Latino";
+  if (/\b(european|caucasian)\b/.test(text)) parsed.ethnicity = "European";
+  if (/\b(middle[- ]?eastern|arab|persian|turkish)\b/.test(text)) parsed.ethnicity = "Middle Eastern";
 
   if (/\bsmil|smiling|happy|cheerful|laughing|joyful|joyous|beaming|grinning|grin\b/.test(text)) parsed.emotion = "smile";
   else if (/\b(serious|stern|grim|frowning|sombre|somber|deadpan|grave)\b/.test(text)) parsed.emotion = "serious";

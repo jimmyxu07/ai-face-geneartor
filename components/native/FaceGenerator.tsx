@@ -10,12 +10,13 @@
 //   - [data-face-frame][data-state="ready"] appears within seconds of load
 //     and the canvas's pixels change after every chip press and Random;
 //   - the caption lives in figcaption[data-parse][data-tool-output].
+//
+// The optional choices (hair colour, hair length, emotion) fold under the
+// "More options" disclosure, exactly as the approved comp draws it.
 
 import { useEffect, useRef, useState } from "react";
 import { drawFace, downloadFacePng } from "@/lib/face-export";
 import {
-  AGE_RANGES,
-  ETHNICITY_CAPTIONS,
   faceCaption,
   type AgeBand,
   type Emotion,
@@ -30,8 +31,8 @@ import type { FaceGeneratorStrings } from "@/lib/ui-strings";
 
 const DEFAULT_FACE: FaceParams = {
   sex: "female",
-  age: "young-adult",
-  ethnicity: "european",
+  age: "18-29",
+  ethnicity: "European",
   eyeColor: "green",
   hairColor: "brown",
   hairLength: "long",
@@ -39,22 +40,17 @@ const DEFAULT_FACE: FaceParams = {
   seed: 101,
 };
 
-const AGE_ORDER: readonly AgeBand[] = ["child", "teen", "young-adult", "adult", "senior"];
+// The radio values are the tool-spec value strings; the chip labels are the
+// display forms ("18–29") from the strings table.
+const AGE_ORDER: readonly AgeBand[] = ["0-2", "3-12", "13-17", "18-29", "30-44", "45-59", "60+"];
+const ETHNICITY_ORDER: readonly Ethnicity[] = ["African", "East Asian", "South Asian", "Latino", "European", "Middle Eastern"];
 const EYE_COLORS: readonly EyeColor[] = ["brown", "blue", "green", "hazel", "grey"];
 const HAIR_COLORS: readonly HairColor[] = ["black", "brown", "blonde", "red", "grey"];
 const HAIR_LENGTHS: readonly HairLength[] = ["short", "medium", "long"];
-// Emotion radio values are the tool-spec strings; the internal spellings map
-// to the emotion the renderer draws.
-const EMOTION_EXTERNAL: readonly string[] = ["neutral", "smiling", "serious", "surprised"];
-const EMOTION_INTERNAL: Record<string, Emotion> = {
-  neutral: "neutral",
-  smiling: "smile",
-  serious: "serious",
-  surprised: "surprise",
-};
+const EMOTIONS: readonly Emotion[] = ["neutral", "smile", "serious", "surprise"];
 
 type AttrKey = Exclude<keyof FaceParams, "seed">;
-type ChipOption = { value: string; label: string; internal: string };
+type ChipOption = { value: string; label: string };
 
 function ChipField({
   inputId,
@@ -67,21 +63,21 @@ function ChipField({
   label: string;
   options: ReadonlyArray<ChipOption>;
   current: string;
-  onPick: (internal: string) => void;
+  onPick: (value: string) => void;
 }) {
   return (
     <div className="field">
       <span className="field-label">{label}</span>
       <div className="chip-group" role="radiogroup" aria-label={label} data-tool-input={inputId}>
         {options.map((option) => (
-          <label key={option.value} className={"chip" + (current === option.internal ? " is-on" : "")}>
+          <label key={option.value} className={"chip" + (current === option.value ? " is-on" : "")}>
             <input
               type="radio"
               className="chip-input"
               name={`aifg-${inputId}`}
               value={option.value}
-              checked={current === option.internal}
-              onChange={() => onPick(option.internal)}
+              checked={current === option.value}
+              onChange={() => onPick(option.value)}
             />
             {option.label}
           </label>
@@ -121,9 +117,9 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
 
   const pick =
     (attr: AttrKey) =>
-    (internal: string) => {
+    (value: string) => {
       setError(null);
-      setFace((f) => ({ ...f, [attr]: internal }) as FaceParams);
+      setFace((f) => ({ ...f, [attr]: value }) as FaceParams);
     };
 
   const randomize = () => {
@@ -146,39 +142,30 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
   const sexOptions: ChipOption[] = (["female", "male"] as Sex[]).map((value) => ({
     value,
     label: strings.sex[value],
-    internal: value,
   }));
   const ageOptions: ChipOption[] = AGE_ORDER.map((band) => ({
-    value: AGE_RANGES[band],
+    value: band,
     label: strings.ageBands[band],
-    internal: band,
   }));
-  const ethnicityOptions: ChipOption[] = (Object.keys(ETHNICITY_CAPTIONS) as Ethnicity[]).map(
-    (value) => ({
-      value: ETHNICITY_CAPTIONS[value],
-      label: strings.ethnicity[value],
-      internal: value,
-    }),
-  );
+  const ethnicityOptions: ChipOption[] = ETHNICITY_ORDER.map((value) => ({
+    value,
+    label: strings.ethnicity[value],
+  }));
   const eyeColorOptions: ChipOption[] = EYE_COLORS.map((value) => ({
     value,
     label: strings.eyeColor[value],
-    internal: value,
   }));
   const hairColorOptions: ChipOption[] = HAIR_COLORS.map((value) => ({
     value,
     label: strings.hairColor[value],
-    internal: value,
   }));
   const hairLengthOptions: ChipOption[] = HAIR_LENGTHS.map((value) => ({
     value,
     label: strings.hairLength[value],
-    internal: value,
   }));
-  const emotionOptions: ChipOption[] = EMOTION_EXTERNAL.map((value) => ({
+  const emotionOptions: ChipOption[] = EMOTIONS.map((value) => ({
     value,
-    label: strings.emotion[EMOTION_INTERNAL[value] ?? "neutral"],
-    internal: EMOTION_INTERNAL[value] ?? "neutral",
+    label: strings.emotion[value],
   }));
 
   return (
@@ -191,7 +178,7 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
       aria-label={strings.toolLabel}
     >
       <div className="tool-body">
-        <figure className="face-stage" data-face-frame data-state={ready ? "ready" : "empty"}>
+        <figure className="face-stage" data-face data-face-frame data-state={ready ? "ready" : "empty"}>
           <span className="stage-corner stage-corner-tl" aria-hidden />
           <span className="stage-corner stage-corner-tr" aria-hidden />
           <span className="stage-corner stage-corner-bl" aria-hidden />
@@ -238,6 +225,12 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
             current={face.eyeColor}
             onPick={pick("eyeColor")}
           />
+        </div>
+      </div>
+
+      <details className="more-options">
+        <summary>{strings.moreOptions}</summary>
+        <div className="more-fields">
           <ChipField
             inputId="hair-color"
             label={strings.hairColorLabel}
@@ -260,16 +253,17 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
             onPick={pick("emotion")}
           />
         </div>
-      </div>
+      </details>
 
       <div className="tool-actions capability-actions">
-        <button type="button" className="btn-secondary" data-random onClick={randomize}>
+        <button type="button" className="btn-secondary" data-action="random" onClick={randomize}>
           {strings.randomFace}
         </button>
         <button
           type="button"
           className="btn-primary primary"
           data-tool-action="primary"
+          data-action="download"
           data-download
           onClick={download}
           aria-busy={busy || undefined}

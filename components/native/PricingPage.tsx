@@ -4,6 +4,7 @@
 // is false in lib/site-config.json), so no checkout control is rendered —
 // the free browser tool stays the one action.
 
+import { Fragment } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
 import { siteConfig } from "@/lib/site-config";
@@ -18,48 +19,67 @@ type TableSpec = { caption: string; columns: string[]; rows: TableRow[] };
 const content = docJson as {
   h1: string;
   heroText: string;
+  ctas?: Array<{ label: string; href: string }>;
   sections: Array<{
     id: string;
     title: string;
     body: string;
     items?: Item[];
     table?: TableSpec;
+    lastCheckedAt?: string;
   }>;
   faq?: Array<{ question: string; answer: string }>;
   schema?: unknown;
 };
 
-type CardSpec = { index: number; figure: string; unit: string; was?: string; featured?: boolean };
+type CardSpec = { index: number; figure: string; unit: string; was?: string; featured?: boolean; comingSoon?: boolean; free?: boolean };
 
 // The big figures are the prices the pricing contract charges, split out of
 // the approved card copy so each plan reads at a glance.
 const MONTHLY_CARDS: CardSpec[] = [
-  { index: 0, figure: "$0", unit: "nothing to pay" },
-  { index: 1, figure: "$4", unit: "first month", was: "$9", featured: true },
-  { index: 3, figure: "$24", unit: "a month" },
+  { index: 0, figure: "$0", unit: "nothing to pay", free: true },
+  { index: 1, figure: "$4", unit: "first month", was: "$9", featured: true, comingSoon: true },
+  { index: 3, figure: "$24", unit: "a month", comingSoon: true },
 ];
 
 const YEARLY_CARDS: CardSpec[] = [
-  { index: 0, figure: "$0", unit: "nothing to pay" },
-  { index: 2, figure: "$7.50", unit: "a month", featured: true },
-  { index: 4, figure: "$20", unit: "a month" },
+  { index: 0, figure: "$0", unit: "nothing to pay", free: true },
+  { index: 2, figure: "$7.50", unit: "a month", featured: true, comingSoon: true },
+  { index: 4, figure: "$20", unit: "a month", comingSoon: true },
 ];
 
-const PACK_CARD: CardSpec = { index: 5, figure: "$29", unit: "once" };
+const PACK_CARD: CardSpec = { index: 5, figure: "$29", unit: "once", comingSoon: true };
 
 function planName(title: string): string {
   const dashAt = title.indexOf(" – ");
   return dashAt === -1 ? title : title.slice(0, dashAt);
 }
 
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+// "2026-12-14" -> "14 December 2026", for the price-check stamp beside the table.
+function formatDate(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  return year && month && day ? `${day} ${MONTH_NAMES[month - 1]} ${year}` : iso;
+}
+
 function PlanCard({
   item,
   spec,
   badge,
+  chip,
+  ctaHref,
+  ctaLabel,
 }: {
   item: Item;
   spec: CardSpec;
   badge?: string;
+  chip?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
 }) {
   return (
     <div className={`plan-card${spec.featured ? " is-featured" : ""}`}>
@@ -71,6 +91,14 @@ function PlanCard({
       </p>
       <p className="plan-unit">{spec.unit}</p>
       <div className="plan-body">{renderCopy(item.body, `plan-${spec.index}`)}</div>
+      <div className="plan-cta-row">
+        {ctaHref && ctaLabel ? (
+          <a className="btn-primary" href={ctaHref}>
+            {ctaLabel}
+          </a>
+        ) : null}
+        {chip ? <span className="plan-soon">{chip}</span> : null}
+      </div>
     </div>
   );
 }
@@ -86,12 +114,16 @@ export default function PricingPage() {
       {specs.map((spec) => {
         const item = items[spec.index];
         if (!item) return null;
+        const freeCta = content.ctas?.[0];
         return (
           <PlanCard
             key={item.title}
             item={item}
             spec={spec}
             badge={strings.billing.popularBadge}
+            chip={spec.comingSoon ? strings.billing.comingSoon : undefined}
+            ctaHref={spec.free ? freeCta?.href ?? "/" : undefined}
+            ctaLabel={spec.free ? freeCta?.label ?? strings.billing.freeCta : undefined}
           />
         );
       })}
@@ -123,7 +155,7 @@ export default function PricingPage() {
                 />
                 {pack ? (
                   <div className="plans-grid pack-grid">
-                    <PlanCard item={pack} spec={PACK_CARD} />
+                    <PlanCard item={pack} spec={PACK_CARD} chip={strings.billing.comingSoon} />
                   </div>
                 ) : null}
               </section>
@@ -166,36 +198,43 @@ export default function PricingPage() {
                     </tbody>
                   </table>
                 </div>
+                {section.lastCheckedAt ? (
+                  <p className="table-checked">
+                    {strings.billing.checkedLine}{" "}
+                    <time dateTime={section.lastCheckedAt}>
+                      {formatDate(section.lastCheckedAt)}
+                    </time>
+                  </p>
+                ) : null}
               </section>
             );
           }
           if (section.id === "cta") {
             return (
-              <section className="closing" id={section.id} key={section.id}>
-                <div className="closing-box">
-                  <h2>{section.title}</h2>
-                  <p>{renderCopy(section.body, "cta-body")}</p>
-                  <a className="btn-primary" href="/">
-                    {strings.billing.freeCta}
-                  </a>
-                </div>
-              </section>
-            );
-          }
-          if (section.id === "faq") {
-            return (
-              <section className="section" id={section.id} key={section.id}>
-                <h2>{section.title}</h2>
-                <p>{renderCopy(section.body, "faq-body")}</p>
-                <div className="qa-list">
-                  {(content.faq ?? []).map((entry) => (
-                    <details className="qa" key={entry.question}>
-                      <summary>{entry.question}</summary>
-                      <p>{renderCopy(entry.answer, `faq-${entry.question.slice(0, 12)}`)}</p>
-                    </details>
-                  ))}
-                </div>
-              </section>
+              <Fragment key={section.id}>
+                {content.faq?.length ? (
+                  <section className="section" id="faq">
+                    <h2>{strings.billing.faqTitle}</h2>
+                    <div className="qa-list">
+                      {content.faq.map((entry) => (
+                        <details className="qa" key={entry.question}>
+                          <summary>{entry.question}</summary>
+                          <p>{renderCopy(entry.answer, `faq-${entry.question.slice(0, 12)}`)}</p>
+                        </details>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+                <section className="closing" id={section.id}>
+                  <div className="closing-box">
+                    <h2>{section.title}</h2>
+                    <p>{renderCopy(section.body, "cta-body")}</p>
+                    <a className="btn-primary" href="/">
+                      {strings.billing.freeCta}
+                    </a>
+                  </div>
+                </section>
+              </Fragment>
             );
           }
           return (

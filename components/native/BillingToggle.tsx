@@ -18,7 +18,7 @@ export default function BillingToggle({
   monthly: ReactNode;
   yearly: ReactNode;
 }) {
-  const [period, setPeriod] = useState<Period>("yearly");
+  const [period, setPeriod] = useState<Period>("monthly");
 
   return (
     <div className="plans-block">

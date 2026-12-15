@@ -83,6 +83,9 @@ export function SiteHeader({
             >
               {strings.contact}
             </Link>
+            <Link className="header-cta" href="/" onClick={() => setOpen(false)}>
+              {strings.headerCta}
+            </Link>
             <button
               type="button"
               className="header-burger"
@@ -108,6 +111,9 @@ export function SiteHeader({
                   </Link>
                 ))}
               </nav>
+              <Link className="menu-cta" href="/" onClick={() => setOpen(false)}>
+                {strings.headerCta}
+              </Link>
             </div>
           ) : null}
         </div>

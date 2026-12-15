@@ -1275,16 +1275,12 @@
   },
   {
     "title": "Help",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund/"
-      }
-    ]
+   "links": [
+    {
+     "label": "Contact",
+     "href": "/contact/"
+    }
+   ]
   },
   {
     "title": "Legal",

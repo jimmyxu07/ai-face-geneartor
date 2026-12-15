@@ -41,6 +41,9 @@ export type BillingStrings = {
   yearly: string;
   popularBadge: string;
   freeCta: string;
+  comingSoon: string;
+  faqTitle: string;
+  checkedLine: string;
 };
 
 export type FaceGeneratorStrings = {
@@ -53,6 +56,7 @@ export type FaceGeneratorStrings = {
   hairColorLabel: string;
   hairLengthLabel: string;
   emotionLabel: string;
+  moreOptions: string;
   randomFace: string;
   downloadPng: string;
   downloading: string;
@@ -124,25 +128,28 @@ const en: UiStrings = {
     hairColorLabel: "Hair color",
     hairLengthLabel: "Hair length",
     emotionLabel: "Emotion",
+    moreOptions: "More options",
     randomFace: "Random face",
     downloadPng: "Download PNG",
     downloading: "Preparing PNG…",
     downloadError: "The download failed in this browser. Try again, or use a different browser.",
     sex: { female: "Female", male: "Male" },
     ageBands: {
-      "child": "0–13",
-      "teen": "14–17",
-      "young-adult": "18–29",
-      "adult": "30–49",
-      "senior": "50+",
+      "0-2": "0–2",
+      "3-12": "3–12",
+      "13-17": "13–17",
+      "18-29": "18–29",
+      "30-44": "30–44",
+      "45-59": "45–59",
+      "60+": "60+",
     },
     ethnicity: {
-      "african": "African",
-      "east-asian": "East Asian",
-      "south-asian": "South Asian",
-      "latin": "Latin",
-      "european": "European",
-      "middle-eastern": "Middle Eastern",
+      "African": "African",
+      "East Asian": "East Asian",
+      "South Asian": "South Asian",
+      "Latino": "Latino",
+      "European": "European",
+      "Middle Eastern": "Middle Eastern",
     },
     eyeColor: {
       "brown": "Brown",
@@ -166,9 +173,9 @@ const en: UiStrings = {
     },
     emotion: {
       "neutral": "Neutral",
-      "smile": "Smiling",
+      "smile": "Smile",
       "serious": "Serious",
-      "surprise": "Surprised",
+      "surprise": "Surprise",
     },
   },
   fromText: {
@@ -193,6 +200,7 @@ const en: UiStrings = {
     examplesLabel: "Try a description",
     examples: [
       "young woman, black hair, green eyes, smiling",
+      "Middle-aged man, grey hair, brown eyes",
       "older man, grey hair, serious",
       "child, brown hair, surprised",
     ],
@@ -225,6 +233,9 @@ const en: UiStrings = {
     yearly: "Yearly",
     popularBadge: "Most popular",
     freeCta: "Use the free face generator",
+    comingSoon: "Coming soon",
+    faqTitle: "Billing questions",
+    checkedLine: "Prices last checked",
   },
 };
 

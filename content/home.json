@@ -1,7 +1,7 @@
 {
   "title": "AI Face Generator – Free, No Sign-Up",
   "description": "Generate a realistic AI face of a person who doesn't exist, adjust it with sliders, and download it as a PNG. Free, no sign-up, runs in your browser.",
-  "h1": "AI Face Generator",
+  "h1": "AI Face Geneartor",
   "heroText": "Set the face parameters, watch the realistic AI faces update with each move, and download the result as a PNG. It is free, needs no sign-up, and the face is made on your own device.",
   "ctas": [
     {
@@ -98,10 +98,7 @@
           "price": "24",
           "priceCurrency": "USD"
         }
-      ],
-      "price": "0",
-      "offerCount": "3"
-    },
-    "url": "https://site.example/"
+      ]
+    }
   }
 }

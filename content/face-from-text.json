@@ -98,7 +98,6 @@
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
-    },
-    "url": "https://site.example/ai-face-generator-from-text/"
+    }
   }
 }

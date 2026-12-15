@@ -89,7 +89,7 @@ export default function FromTextFaceGenerator({
         </label>
         <textarea
           id="ftt-description"
-          data-tool-input="description"
+          data-tool-input="q"
           rows={3}
           placeholder={strings.placeholder}
           value={description}

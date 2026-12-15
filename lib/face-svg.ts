@@ -89,8 +89,8 @@ export function faceSvg(face: FaceParams, label?: string): string {
   s.push(`<ellipse cx="${n(cx)}" cy="${n(top + 34)}" rx="44" ry="24" fill="${p.skinLight}" opacity="0.35"/>`);
   s.push(`<ellipse cx="${n(cx)}" cy="${n(bot - 10)}" rx="20" ry="9" fill="${p.skinShade}" opacity="0.20"/>`);
   if (p.blush) {
-    s.push(`<ellipse cx="${n(cx - 44)}" cy="${n(cy + 38)}" rx="17" ry="10" fill="#D97B6C" opacity="${face.age === "child" ? 0.22 : 0.15}"/>`);
-    s.push(`<ellipse cx="${n(cx + 44)}" cy="${n(cy + 38)}" rx="17" ry="10" fill="#D97B6C" opacity="${face.age === "child" ? 0.22 : 0.15}"/>`);
+    s.push(`<ellipse cx="${n(cx - 44)}" cy="${n(cy + 38)}" rx="17" ry="10" fill="#D97B6C" opacity="${face.age === "0-2" || face.age === "3-12" ? 0.22 : 0.15}"/>`);
+    s.push(`<ellipse cx="${n(cx + 44)}" cy="${n(cy + 38)}" rx="17" ry="10" fill="#D97B6C" opacity="${face.age === "0-2" || face.age === "3-12" ? 0.22 : 0.15}"/>`);
   }
 
   // ---- brows ----------------------------------------------------------------
@@ -118,7 +118,7 @@ export function faceSvg(face: FaceParams, label?: string): string {
     s.push(`<path d="M ${n(ex - p.eyeRx)} ${n(p.eyeY - 1.5)} Q ${n(ex)} ${n(p.eyeY - eyeRy - 2.5)} ${n(ex + p.eyeRx)} ${n(p.eyeY - 1.5)}" fill="none" stroke="${p.skinDeep}" stroke-width="2.4" stroke-linecap="round"/>`);
     s.push(`<path d="M ${n(ex - p.eyeRx * 0.85)} ${n(p.eyeY + eyeRy * 0.55)} Q ${n(ex)} ${n(p.eyeY + eyeRy + (smiling ? -0.5 : 1.5))} ${n(ex + p.eyeRx * 0.85)} ${n(p.eyeY + eyeRy * 0.55)}" fill="none" stroke="${p.skinShade}" stroke-width="1.3" opacity="0.6"/>`);
     if (face.sex === "female") {
-      const w = face.age === "child" ? 1.4 : 1.8;
+      const w = face.age === "0-2" || face.age === "3-12" ? 1.4 : 1.8;
       s.push(`<path d="M ${n(ex + side * p.eyeRx * 0.7)} ${n(p.eyeY - eyeRy - 1.5)} L ${n(ex + side * (p.eyeRx + 5))} ${n(p.eyeY - eyeRy - 5)}" stroke="${p.browC}" stroke-width="${w}" stroke-linecap="round"/>`);
       s.push(`<path d="M ${n(ex + side * p.eyeRx * 0.95)} ${n(p.eyeY - eyeRy * 0.6)} L ${n(ex + side * (p.eyeRx + 6))} ${n(p.eyeY - eyeRy * 0.9)}" stroke="${p.browC}" stroke-width="${w}" stroke-linecap="round"/>`);
     }
