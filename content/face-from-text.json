@@ -1,0 +1,104 @@
+{
+  "title": "AI Face Generator from Text – Describe a Face",
+  "description": "Type a face description like \"young woman, black hair, green eyes, smiling\" and get matching photorealistic faces of people who don't exist, downloadable as PNG.",
+  "h1": "AI Face Generator from Text",
+  "heroText": "Describe the face in plain English, and the tool turns your words into attributes and shows the closest matching faces of people who do not exist, ready to download as PNG. It is free and runs on your device, with no sign-up.",
+  "ctas": [
+    {
+      "label": "Describe my face",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "Browse with sliders instead",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Describe a face",
+      "body": "The converter below takes your sentence, reads the attributes out of it, and shows the closest faces from the library."
+    },
+    {
+      "id": "examples",
+      "title": "Descriptions that work",
+      "body": "Write the way you would brief a colleague: who the person is, then the details that matter. The parser reads sex, age band, ethnicity, eye colour, hair colour and length, and emotion; anything it cannot map is ignored, so a longer description still returns the closest matches to the parts it understood.",
+      "items": [
+        {
+          "title": "Young woman, black hair, green eyes, smiling",
+          "body": "A cheerful portrait for a lifestyle mockup. Age band and hair colour come through first, the smile sets the emotion."
+        },
+        {
+          "title": "Middle-aged man, grey hair, brown eyes",
+          "body": "A believable professional face for a testimonial section or a doctor's-office mockup."
+        },
+        {
+          "title": "Teenage boy, short brown hair, blue eyes",
+          "body": "A school-age character face for a game prototype or a story illustration."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this tool does not do",
+      "body": "Honest limits, so you know what you are getting before you type.",
+      "items": [
+        {
+          "title": "Not from your photo",
+          "body": "This tool starts from a description, never from an uploaded picture. It does not swap faces or recreate a real person, which keeps the output clear of anyone's likeness."
+        },
+        {
+          "title": "A match, not a fresh render",
+          "body": "Your words are matched against a tagged library, so the result is the closest realistic AI face the library holds, not a one-off render. If no stored face carries the combination, the tool shows its nearest matches."
+        },
+        {
+          "title": "Faces only",
+          "body": "You get a portrait of the head and shoulders area, not a full body, a scene or a video."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "body": "Questions visitors ask that the sections above do not already answer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How closely does the result match my description?",
+      "answer": "The parser maps your words to the library's tags: sex, age band, ethnicity, eye colour, hair colour and length, and emotion. A description using those attributes returns close matches; unusual combinations return the nearest faces and a longer sentence is trimmed to the parts it understood."
+    },
+    {
+      "question": "Can I use the downloaded faces commercially?",
+      "answer": "Yes, the same as everywhere on this site: the faces depict people who do not exist, so downloads carry no model release and work in commercial projects. If you need a larger file, the paid plans add [high-definition downloads](/pricing/)."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. The tool runs on your device and the description you type never leaves it, so there is nothing to sign up for. Sign-in only appears if you buy a paid plan."
+    },
+    {
+      "question": "How is this different from the slider tool?",
+      "answer": "Both sit on the same tagged library. The [homepage generator](/) sets face parameters with sliders and shows the update live; this page starts from a written description and hands you the closest matches. Use whichever way you think faster, and you can switch between them."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "An independent site run by its owner, not affiliated with any stock-photo or AI image brand. If a result looks wrong or an attribute you need is missing, write through the form on the [contact page](/contact/) and include the description you used."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Face Generator from Text",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any (web browser)",
+    "description": "Turn a plain-English face description into matching photorealistic faces of people who do not exist, downloadable as PNG.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://site.example/ai-face-generator-from-text/"
+  }
+}

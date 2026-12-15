@@ -1,0 +1,16 @@
+{
+  "name": "AI Face Generator",
+  "short_name": "AI Face Generator",
+  "description": "Create realistic faces of people who don't exist. Free, no sign-up, no watermark, commercial-use-friendly, instant standard PNG download.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ecedef",
+  "theme_color": "#ecedef",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

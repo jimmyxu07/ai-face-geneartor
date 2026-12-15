@@ -1,0 +1,42 @@
+{
+  "title": "Terms of Service – AI Face Geneartor",
+  "description": "The terms for using AI Face Geneartor: what the service provides, how paid plans bill, and what you may do with the faces you download.",
+  "h1": "Terms of service",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "AI Face Geneartor generates portraits of people who do not exist. The free generator runs in your browser. Paid plans add cloud HD generations. We provide the service as it is and keep improving it; we do not guarantee a specific result for any input."
+    },
+    {
+      "id": "your-images",
+      "title": "What you may do with your downloads",
+      "body": "You may use the faces you download in your own projects, including commercial ones. Do not present a generated face as a photograph of a real person, and do not use it to mislead anyone. The faces are synthetic; treat them that way."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and cancellation",
+      "body": "Subscriptions renew each month or year until you cancel. You can cancel any time through the payment provider. Cancellation stops the next renewal and keeps your plan active until the end of the period you paid for. Refunds follow the [refund policy](/refund/)."
+    },
+    {
+      "id": "conduct",
+      "title": "Fair use",
+      "body": "Do not try to break the allowance limits, resell access to the service, or use it for anything illegal. We may suspend accounts that do."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of service",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

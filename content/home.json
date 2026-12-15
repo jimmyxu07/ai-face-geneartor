@@ -1,0 +1,107 @@
+{
+  "title": "AI Face Generator – Free, No Sign-Up",
+  "description": "Generate a realistic AI face of a person who doesn't exist, adjust it with sliders, and download it as a PNG. Free, no sign-up, runs in your browser.",
+  "h1": "AI Face Generator",
+  "heroText": "Set the face parameters, watch the realistic AI faces update with each move, and download the result as a PNG. It is free, needs no sign-up, and the face is made on your own device.",
+  "ctas": [
+    {
+      "label": "Generate a random face",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "See HD and paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "AI Face Generator",
+      "body": "The generator below is the whole product: sliders for the attributes, a random button when you want a surprise, and a download button when the face is right."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Every face here is a face of a person who does not exist. The tool works from a tagged library of AI faces plus your face parameters, and each change redraws the face on your device, so a new look takes one move and no waiting on a server.",
+      "steps": [
+        {
+          "title": "Or describe it in words",
+          "body": "If you would rather type what you want, the [text version](/ai-face-generator-from-text/) parses a plain-English description and shows the closest matching faces."
+        }
+      ]
+    },
+    {
+      "id": "license-summary",
+      "title": "What you can use the faces for",
+      "body": "The faces you download are of people who do not exist, so there is no model release to chase and no real person's likeness to clear. Use them in ads, mockups, game characters, novel visualisation or any other project, including commercial use; the [terms of service](/terms/) spell out the licence in full. Free downloads come in the tool's standard resolution, and the paid plans add high-definition downloads and cloud-generated faces on top. Paid plans are optional: the tool on this page stays free.",
+      "items": [
+        {
+          "title": "Ads and marketing",
+          "body": "A realistic AI face for a landing page or ad creative, without booking a model or scrolling stock photos for one that fits."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "body": "Questions visitors ask that the sections above do not already answer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these faces of real people?",
+      "answer": "No. Every face the tool shows belongs to a person who does not exist. The faces come from AI models trained on photographs, in the way researchers describe generative face models competing against a detector that tries to spot fakes ([MIT Technology Review](https://www.technologyreview.com/2021/10/12/1036844/ai-gan-fake-faces-data-privacy-security-leak/)). You are never publishing a real person's photo, which is what makes the images usable in client work."
+    },
+    {
+      "question": "What do the paid plans add?",
+      "answer": "The free tool on this page keeps working with no sign-up. Paid plans add 2048 px high-definition downloads and cloud-generated faces for looks the tagged library cannot match. Full plan details are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Where do my images go?",
+      "answer": "Nowhere: the free tool composes the face in your browser, so the image never leaves your device. Only a paid cloud generation sends your input to the site's server, and that happens only when you choose a paid plan. What the site itself records is set out in the [privacy policy](/privacy/)."
+    },
+    {
+      "question": "Can I use a generated face commercially?",
+      "answer": "Yes. The faces you download are free to use in commercial work because they depict nobody real. If a result looks wrong or an attribute is missing, send it through the [contact form](/contact/) with the settings you used."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Face Generator",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any (web browser)",
+    "description": "Generate a photorealistic face of a person who does not exist from parameter sliders and download it as a PNG.",
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "0",
+      "highPrice": "24",
+      "priceCurrency": "USD",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "9",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio",
+          "price": "24",
+          "priceCurrency": "USD"
+        }
+      ],
+      "price": "0",
+      "offerCount": "3"
+    },
+    "url": "https://site.example/"
+  }
+}

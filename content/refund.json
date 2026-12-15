@@ -1,0 +1,32 @@
+{
+  "title": "Refund Policy – AI Face Geneartor",
+  "description": "Refunds on AI Face Geneartor: what qualifies, how to ask, and how fast we answer. Write through the contact form with the charge date.",
+  "h1": "Refund policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "refund-rule",
+      "title": "When we refund",
+      "body": "We refund a charge when it is wrong, when a paid generation fails, or when the service cannot deliver what the plan sold. Tell us through the [contact form](/contact/) with the charge date and what happened, and we will fix the problem or return the payment."
+    },
+    {
+      "id": "refund-how",
+      "title": "How it comes back",
+      "body": "Refunds go back through Stripe to the card you paid with. You keep the plan's benefits until the end of the period you paid for if the plan itself stays active; a refunded plan closes at the refund."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

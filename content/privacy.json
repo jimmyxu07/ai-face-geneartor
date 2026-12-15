@@ -1,0 +1,42 @@
+{
+  "title": "Privacy Policy – AI Face Geneartor",
+  "description": "How AI Face Geneartor handles your data: free faces stay on your device, paid generations send your input to our server, and you can ask us to delete anything.",
+  "h1": "Privacy policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-use",
+      "title": "Free use stays on your device",
+      "body": "The free generator builds each face on your own device. That file never leaves your browser, so we receive nothing from a free session. We do not require an account and we do not track who uses the tool."
+    },
+    {
+      "id": "paid-use",
+      "title": "Paid generations send your input to us",
+      "body": "When you buy a cloud HD generation, the site sends your chosen attributes to our server so it can render the image. We keep only what the service needs to produce your result and to confirm your allowance. You can ask us to delete your data at any time through the [contact form](/contact/)."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Checkout runs on Stripe. We never see or store your card details; Stripe handles them under its own privacy policy."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "If this policy changes, we update this page and date the change at its top. You can also read the [terms of service](/terms/) and the [cookie notice](/cookies/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

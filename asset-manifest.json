@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/entities/plan-price.svg",
+    "/images/entities/plan-price-yearly.svg",
+    "/images/entities/plan-quota.svg",
+    "/images/entities/plan-where.svg",
+    "/images/entities/plan-signup.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Cookie Policy – AI Face Geneartor",
+  "description": "Which cookies AI Face Geneartor sets, what each one does, and how to control them in your browser.",
+  "h1": "Cookie policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-what",
+      "title": "What we set",
+      "body": "The free tool needs no cookies to work. When you buy a plan, Stripe sets the cookies its checkout needs to process payment securely. If the site turns on analytics later, this page will list them here first."
+    },
+    {
+      "id": "cookies-control",
+      "title": "Controlling cookies",
+      "body": "Your browser controls cookies. You can block or delete them in its settings; checkout may not complete if you block Stripe's cookies. See also the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

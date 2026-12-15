@@ -1,0 +1,48 @@
+{
+  "title": "Contact AI Face Geneartor",
+  "description": "Questions about a face result, a paid plan or your data? Write through the message form. Tell us what you entered and what you expected.",
+  "h1": "Contact",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Try the free face generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-us",
+      "title": "What to write about",
+      "body": "This site is run by one person, so every message is read by the same hands that built the random face generator. Use the form below for any of these: a result from the free face generator that looks wrong, a missing attribute or feature you hoped for, a question about a paid plan or a charge, or a request about your data."
+    },
+    {
+      "id": "include",
+      "title": "What helps us answer",
+      "body": "For a face result that looks wrong, paste the description you entered or the slider settings you chose, and say what you expected instead. For a payment question, include the date of the charge and the plan. The more precise the input, the faster the answer."
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "The generator makes portraits of people who do not exist. It cannot produce the likeness of a real, named person, and it will not advise on the legality of how you use an image in your country. Character faces for a game or a story, yes; a specific living individual, no."
+    },
+    {
+      "id": "form",
+      "title": "Send a message",
+      "body": "Write through the form below. Messages reach the owner directly, and you will usually hear back within a few days."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact AI Face Geneartor",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}
