@@ -47,10 +47,12 @@ function SectionBlock({ section }: { section: HomeSection }) {
             <h3>{section.items?.[0]?.title}</h3>
             <p>{renderCopy(section.items?.[0]?.body ?? "", "lic-free")}</p>
           </div>
-          <div className="license-paid">
-            <h3>{section.items?.[1]?.title}</h3>
-            <p>{renderCopy(section.items?.[1]?.body ?? "", "lic-paid")}</p>
-          </div>
+          {section.items?.[1] ? (
+            <div className="license-paid">
+              <h3>{section.items[1].title}</h3>
+              <p>{renderCopy(section.items[1].body, "lic-paid")}</p>
+            </div>
+          ) : null}
         </div>
       </section>
     );

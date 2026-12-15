@@ -286,6 +286,7 @@ body {
   .header-burger { display: inline-flex; align-items: center; gap: 6px; }
   .burger-text { font-size: 15px; }
   .header-contact { display: none; }
+  .header-cta { display: none; }
   .tool-body { grid-template-columns: 1fr; }
   .tool-controls { order: -1; }
   .face-stage { max-width: 420px; margin-inline: auto; width: 100%; }
@@ -366,9 +367,9 @@ body {
   position: relative; background: var(--surface); border-radius: 12px;
   padding: 24px 22px; display: flex; flex-direction: column; gap: 10px;
 }
-.plan-card.is-featured { border: 2px solid var(--accent); }
+.plan-card.is-featured { border: 2px solid var(--accent); padding-top: 36px; }
 .plan-flag {
-  position: absolute; top: -13px; left: 20px; background: var(--accent); color: var(--on-accent);
+  position: absolute; top: 12px; left: 22px; background: var(--accent); color: var(--on-accent);
   font-size: 12.5px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
 }
 .plan-name { font-size: 16.5px; font-weight: 700; margin: 0; }
