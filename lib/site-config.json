@@ -1,7 +1,7 @@
 {
-  "title": "AI Face Generator – Free Online Face Generator",
+  "title": "AI Face Geneartor – Free Online Face Generator",
   "description": "Create realistic faces of people who don't exist. Free, no sign-up, no watermark, commercial-use-friendly, instant standard PNG download.",
-  "brandName": "AI Face Generator",
+  "brandName": "AI Face Geneartor",
   "domain": "ai-face-geneartor.shipsite-preview.dev",
   "language": "en",
   "locales": [],
@@ -9,7 +9,7 @@
   {
     "path": "/",
     "contentKey": "home",
-    "title": "AI Face Generator – Free, No Sign-Up",
+    "title": "AI Face Geneartor – Free, No Sign-Up",
     "description": "Generate a realistic AI face of a person who doesn't exist, adjust it with sliders, and download it as a PNG. Free, no sign-up, runs in your browser.",
     "index": true,
     "canonical": "/",
@@ -76,7 +76,7 @@
   {
     "path": "/ai-face-generator-from-text/",
     "contentKey": "face-from-text",
-    "title": "AI Face Generator from Text – Describe a Face",
+    "title": "AI Face Geneartor from Text – Describe a Face",
     "description": "Type a face description like \"young woman, black hair, green eyes, smiling\" and get matching photorealistic faces of people who don't exist, downloadable as PNG.",
     "index": true,
     "canonical": "/ai-face-generator-from-text/",
@@ -1304,5 +1304,5 @@
     ]
   }
 ],
-  "footerNote": "AI Face Generator is an independent site, not affiliated with any photo or AI platform named on it. Every face depicts a person who does not exist; do not present a generated face as a photograph of a real person."
+  "footerNote": "AI Face Geneartor is an independent site, not affiliated with any photo or AI platform named on it. Every face depicts a person who does not exist; do not present a generated face as a photograph of a real person."
 }
