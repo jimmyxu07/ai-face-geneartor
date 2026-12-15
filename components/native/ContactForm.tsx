@@ -24,7 +24,6 @@ export default function ContactForm({ strings }: { strings: ContactStrings }) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          name: ((data.get("name") as string | null) ?? "").trim() || undefined,
           email: ((data.get("email") as string | null) ?? "").trim(),
           message: ((data.get("message") as string | null) ?? "").trim(),
         }),
@@ -49,11 +48,6 @@ export default function ContactForm({ strings }: { strings: ContactStrings }) {
 
   return (
     <form className="contact-form" data-shipsite-contact onSubmit={submit}>
-      <h2 className="contact-form-title">{strings.formLabel}</h2>
-      <div className="form-field">
-        <label htmlFor="contact-name">{strings.nameLabel}</label>
-        <input id="contact-name" name="name" type="text" autoComplete="name" />
-      </div>
       <div className="form-field">
         <label htmlFor="contact-email">{strings.emailLabel}</label>
         <input id="contact-email" name="email" type="email" required autoComplete="email" />

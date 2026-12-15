@@ -1,6 +1,6 @@
 {
   "title": "AI Face Generator – Free, No Sign-Up",
-  "description": "Generate a realistic AI face of a person who doesn't exist, adjust it with sliders, and download it as a PNG. Free, no sign-up, runs in your browser.",
+  "description": "Generate a realistic AI face of a person who doesn't exist, adjust it with parameter chips, and download it as a PNG. Free, no sign-up, runs in your browser.",
   "h1": "AI Face Geneartor",
   "heroText": "Set the face parameters, watch the realistic AI faces update with each move, and download the result as a PNG. It is free, needs no sign-up, and the face is made on your own device.",
   "ctas": [
@@ -19,12 +19,12 @@
     {
       "id": "tool",
       "title": "AI Face Generator",
-      "body": "The generator below is the whole product: sliders for the attributes, a random button when you want a surprise, and a download button when the face is right."
+      "body": "The generator below is the whole product: chip rows for sex, age band (from 0–2 to 60+), ethnicity and eye colour, a More options fold for hair colour, hair length and the expression, and a portrait that redraws the moment a chip moves. Random face rolls a new combination, and Download PNG saves the current face as a standard 680×800 PNG. Nothing is uploaded and no account is needed."
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Every face here is a face of a person who does not exist. The tool works from a tagged library of AI faces plus your face parameters, and each change redraws the face on your device, so a new look takes one move and no waiting on a server.",
+      "body": "Every face here is drawn from your parameters onto a canvas on your own device: the chips describe the person and the drawing routine renders the face that matches them, so the same parameters always give the same face and a new look takes one move with no waiting on a server.",
       "steps": [
         {
           "title": "Or describe it in words",
@@ -35,7 +35,7 @@
     {
       "id": "license-summary",
       "title": "What you can use the faces for",
-      "body": "The faces you download are of people who do not exist, so there is no model release to chase and no real person's likeness to clear. Use them in ads, mockups, game characters, novel visualisation or any other project, including commercial use; the [terms of service](/terms/) spell out the licence in full. Free downloads come in the tool's standard resolution, and the paid plans add high-definition downloads and cloud-generated faces on top. Paid plans are optional: the tool on this page stays free.",
+      "body": "The faces you download are of people who do not exist, so there is no model release to chase and no real person's likeness to clear. Use them in ads, mockups, game characters, novel visualisation or any other project, including commercial use; the [terms of service](/terms/) spell out the licence in full. Free downloads come in the tool's standard resolution, and the paid plans add high-definition downloads and cloud-generated faces on top — the [pricing page](/pricing/) lists them, marked Coming soon. Paid plans are optional: the tool on this page stays free.",
       "items": [
         {
           "title": "Ads and marketing",
@@ -56,11 +56,11 @@
     },
     {
       "question": "What do the paid plans add?",
-      "answer": "The free tool on this page keeps working with no sign-up. Paid plans add 2048 px high-definition downloads and cloud-generated faces for looks the tagged library cannot match. Full plan details are on the [pricing page](/pricing/)."
+      "answer": "The free tool on this page keeps working with no sign-up. Paid plans add high-definition downloads and cloud-generated faces — portraits rendered at a higher resolution on our servers. Sales are not open yet, so the [pricing page](/pricing/) lists every plan with its prices and marks each one Coming soon; there is nothing to buy here today."
     },
     {
       "question": "Where do my images go?",
-      "answer": "Nowhere: the free tool composes the face in your browser, so the image never leaves your device. Only a paid cloud generation sends your input to the site's server, and that happens only when you choose a paid plan. What the site itself records is set out in the [privacy policy](/privacy/)."
+      "answer": "Nowhere: the tool composes the face in your browser, so the image never leaves your device. Cloud generation belongs to the paid plans, and those are not on sale yet, so today no input ever reaches a server. What the site itself records is set out in the [privacy policy](/privacy/)."
     },
     {
       "question": "Can I use a generated face commercially?",

@@ -137,9 +137,11 @@ export default function PricingPage() {
         <div className="doc-head">
           <h1>{content.h1}</h1>
         </div>
-        <div className="hero-intro">
-          <p>{renderCopy(content.heroText, "pricing-hero")}</p>
-        </div>
+        {content.heroText ? (
+          <div className="hero-intro">
+            <p>{renderCopy(content.heroText, "pricing-hero")}</p>
+          </div>
+        ) : null}
 
         {content.sections.map((section) => {
           if (section.id === "plans" && plans) {

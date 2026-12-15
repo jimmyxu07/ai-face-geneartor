@@ -14,12 +14,12 @@
     {
       "id": "write-us",
       "title": "What to write about",
-      "body": "This site is run by one person, so every message is read by the same hands that built the random face generator. Use the form below for any of these: a result from the free face generator that looks wrong, a missing attribute or feature you hoped for, a question about a paid plan or a charge, or a request about your data."
+      "body": "This site is run by one person, so every message is read by the same hands that built the random face generator. Use the form below for any of these: a result from the free face generator that looks wrong, a missing attribute or feature you hoped for, a question about a paid plan (they are listed as coming soon on the pricing page), or a request about your data."
     },
     {
       "id": "include",
       "title": "What helps us answer",
-      "body": "For a face result that looks wrong, paste the description you entered or the slider settings you chose, and say what you expected instead. For a payment question, include the date of the charge and the plan. The more precise the input, the faster the answer."
+      "body": "For a face result that looks wrong, paste the description you entered or the chip settings you chose, and say what you expected instead. For a plan question, name the plan and the pricing page line you are asking about. The more precise the input, the faster the answer."
     },
     {
       "id": "limits",

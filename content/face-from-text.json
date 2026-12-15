@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "Browse with sliders instead",
+      "label": "Browse with chips instead",
       "href": "/",
       "primary": false
     }
@@ -19,24 +19,24 @@
     {
       "id": "tool",
       "title": "Describe a face",
-      "body": "The converter below takes your sentence, reads the attributes out of it, and shows the closest faces from the library."
+      "body": "The converter above takes your sentence and parses it on your device: it reads the sex, age band, ethnicity, eye colour, hair colour and length, and emotion out of the words, prints a line naming exactly what it matched, and lays out the six closest faces from the tagged library — each with its own caption and a Download PNG button. The results follow your typing, so edit a word and the grid moves with you."
     },
     {
       "id": "examples",
       "title": "Descriptions that work",
-      "body": "Write the way you would brief a colleague: who the person is, then the details that matter. The parser reads sex, age band, ethnicity, eye colour, hair colour and length, and emotion; anything it cannot map is ignored, so a longer description still returns the closest matches to the parts it understood.",
+      "body": "Write the way you would brief a colleague: who the person is, then the details that matter. The parser reads sex, age band, ethnicity, eye colour, hair colour and length, and emotion; words it cannot map are listed under the match line and skipped, so a longer description still returns the closest matches to the parts it understood.",
       "items": [
         {
           "title": "Young woman, black hair, green eyes, smiling",
-          "body": "A cheerful portrait for a lifestyle mockup. Age band and hair colour come through first, the smile sets the emotion."
+          "body": "A cheerful portrait for a lifestyle mockup: female, 18–29, black hair, green eyes, smiling."
         },
         {
           "title": "Middle-aged man, grey hair, brown eyes",
-          "body": "A believable professional face for a testimonial section or a doctor's-office mockup."
+          "body": "Reads as male, 45–59, grey hair, brown eyes — a believable professional face for a testimonial section or a doctor's-office mockup."
         },
         {
           "title": "Teenage boy, short brown hair, blue eyes",
-          "body": "A school-age character face for a game prototype or a story illustration."
+          "body": "Reads as male, 13–17, short brown hair, blue eyes — a school-age character face for a game prototype or a story illustration."
         }
       ]
     },
@@ -72,15 +72,15 @@
     },
     {
       "question": "Can I use the downloaded faces commercially?",
-      "answer": "Yes, the same as everywhere on this site: the faces depict people who do not exist, so downloads carry no model release and work in commercial projects. If you need a larger file, the paid plans add [high-definition downloads](/pricing/)."
+      "answer": "Yes, the same as everywhere on this site: the faces depict people who do not exist, so downloads carry no model release and work in commercial projects. If you need a larger file, the [pricing page](/pricing/) lists paid plans with high-definition downloads; they are not on sale yet."
     },
     {
       "question": "Do I need an account?",
-      "answer": "No. The tool runs on your device and the description you type never leaves it, so there is nothing to sign up for. Sign-in only appears if you buy a paid plan."
+      "answer": "No. The tool runs on your device and the description you type never leaves it, so there is nothing to sign up for — no account exists anywhere on this site today."
     },
     {
-      "question": "How is this different from the slider tool?",
-      "answer": "Both sit on the same tagged library. The [homepage generator](/) sets face parameters with sliders and shows the update live; this page starts from a written description and hands you the closest matches. Use whichever way you think faster, and you can switch between them."
+      "question": "How is this different from the homepage generator?",
+      "answer": "Both sit on the same attribute set. The [homepage generator](/) sets sex, age band, ethnicity and the rest as chip rows and redraws the portrait live; this page starts from a written description and hands you the closest matches. Use whichever way you think faster."
     },
     {
       "question": "Who runs this site?",

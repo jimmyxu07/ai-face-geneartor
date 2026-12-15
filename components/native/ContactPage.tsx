@@ -1,7 +1,7 @@
-// components/native/ContactPage.tsx — the contact page: the message form is
-// the main column with "what to write about" beside it, then the remaining
-// section below. Posting goes to the site's own Worker, which stores the
-// message in D1.
+// components/native/ContactPage.tsx — the contact page, composed to the
+// approved drawing: the "what to write about" lead, then what helps us answer
+// beside what the site cannot help with, then the working message form.
+// Posting goes to the site's own Worker, which stores the message in D1.
 
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
@@ -22,8 +22,11 @@ const content = docJson as {
 export default function ContactPage() {
   const strings = uiStringsFor(siteConfig.language);
   const heroCta = content.ctas[0];
-  const whatToWrite = content.sections[0];
-  const rest = content.sections.slice(1);
+  const byId = (id: string) => content.sections.find((s) => s.id === id);
+  const writeUs = byId("write-us");
+  const include = byId("include");
+  const limits = byId("limits");
+  const form = byId("form");
 
   return (
     <>
@@ -31,42 +34,44 @@ export default function ContactPage() {
       <main id="main" className="page">
         <div className="doc-head">
           <h1>{content.h1}</h1>
+          {heroCta ? (
+            <p className="doc-ctas">
+              <a href={heroCta.href}>{heroCta.label}</a>
+            </p>
+          ) : null}
         </div>
-        <div className="hero-intro">
-          <p>{renderCopy(content.heroText, "contact-hero")}</p>
-        </div>
-        {heroCta ? (
-          <p className="doc-ctas">
-            <a href={heroCta.href}>{heroCta.label}</a>
-          </p>
+        {content.heroText ? (
+          <div className="hero-intro">
+            <p>{renderCopy(content.heroText, "contact-hero")}</p>
+          </div>
         ) : null}
 
-        <div className="contact-grid">
-          <ContactForm strings={strings.contact} />
-          <aside className="contact-topics">
-            {whatToWrite ? (
-              <>
-                <h2>{whatToWrite.title}</h2>
-                <p className="contact-topics-intro">
-                  {renderCopy(whatToWrite.body, "what-to-write-body")}
-                </p>
-                {(whatToWrite.items ?? []).map((item, index) => (
-                  <div className="topic" key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{renderCopy(item.body, `what-to-write-${index}`)}</p>
-                  </div>
-                ))}
-              </>
-            ) : null}
-          </aside>
+        {writeUs ? (
+          <section className="section section-lead" id={writeUs.id}>
+            <h2>{writeUs.title}</h2>
+            <p>{renderCopy(writeUs.body, "write-us-body")}</p>
+          </section>
+        ) : null}
+
+        <div className="contact-row">
+          {[include, limits].map(
+            (section) =>
+              section ? (
+                <section className="contact-col" id={section.id} key={section.id}>
+                  <h2>{section.title}</h2>
+                  <p>{renderCopy(section.body, `${section.id}-body`)}</p>
+                </section>
+              ) : null
+          )}
         </div>
 
-        {rest.map((section) => (
-          <section className="section" id={section.id} key={section.id}>
-            <h2>{section.title}</h2>
-            <p>{renderCopy(section.body, `${section.id}-body`)}</p>
+        {form ? (
+          <section className="section contact-form-section" id={form.id}>
+            <h2>{form.title}</h2>
+            <p>{renderCopy(form.body, "form-body")}</p>
+            <ContactForm strings={strings.contact} />
           </section>
-        ))}
+        ) : null}
       </main>
       <SiteFooter config={siteConfig} />
     </>

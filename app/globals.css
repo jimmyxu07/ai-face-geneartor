@@ -137,7 +137,7 @@ body {
 .tool {
   max-width: 1200px; margin: 14px auto 0;
   background: var(--surface);
-  border-radius: var(--radius); padding: 20px;
+  border-radius: var(--radius); padding: 20px 24px;
 }
 .tool-body {
   display: grid; grid-template-columns: 340px minmax(0, 1fr);
@@ -215,6 +215,9 @@ body {
   margin-top: 16px; background: var(--surface-alt); border-radius: 10px; padding: 14px 16px;
 }
 .capability-actions > .btn-primary { margin-left: auto; }
+/* The from-text actions band holds one button, so it anchors left where a
+   right-floated button would leave the band half empty. */
+.tool-fromtext .capability-actions > .btn-primary { margin-left: 0; }
 .capability-actions > .tool-status { flex-basis: 100%; margin: 0; }
 .btn-primary, .btn-secondary {
   appearance: none; font: inherit; font-size: 15.5px; font-weight: 600;
@@ -239,12 +242,12 @@ body {
 .section { max-width: 1200px; margin-inline: auto; padding: 56px 24px 0; }
 .section > h2 { font-size: 28px; line-height: 1.2; font-weight: 700; margin: 0 0 14px; }
 .section > p { max-width: 74ch; margin: 0 0 16px; font-size: 16.5px; }
-.section a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.section a:not(.btn-primary) { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
 .step { background: var(--surface); border-radius: 12px; padding: 20px; }
 .step h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
 .step p { font-size: 15px; color: var(--text-muted); margin: 0; }
-.license-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.license-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
 .license-panels > div { border-radius: 12px; padding: 22px; }
 .license-free { background: var(--surface-alt); }
 .license-paid { background: var(--accent-soft); border: 1px solid var(--accent-line); }
@@ -296,16 +299,16 @@ body {
 }
 @media (max-width: 560px) {
   .header-row { padding: 0 16px; }
-  .tool { padding: 16px; border-radius: 12px; margin-inline: 12px; }
-  .tool-head { padding: 0 16px; margin-top: 16px; }
+  .tool { padding: 16px; border-radius: 12px; margin-inline: 0; }
+  .tool-head { padding: 0; margin-top: 16px; }
   .tool-head h1 { font-size: 26px; }
-  .hero-intro { padding: 0 16px; margin-top: 20px; }
-  .section { padding: 40px 16px 0; }
-  .closing { padding: 32px 16px 48px; margin-top: 40px; }
+  .hero-intro { padding: 0; margin-top: 20px; }
+  .section { padding: 40px 0 0; }
+  .closing { padding: 32px 0 48px; margin-top: 40px; }
   .closing-box { padding: 24px; }
   .steps-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; padding: 36px 16px 0; }
-  .footer-smallprint { padding: 20px 16px 28px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 0; }
+  .footer-smallprint { padding: 20px 0 28px; }
   .tool-actions { flex-direction: column; }
   .tool-actions .btn-primary, .tool-actions .btn-secondary { width: 100%; }
 }
@@ -367,7 +370,7 @@ body {
   position: relative; background: var(--surface); border-radius: 12px;
   padding: 24px 22px; display: flex; flex-direction: column; gap: 10px;
 }
-.plan-card.is-featured { border: 2px solid var(--accent); padding-top: 36px; }
+.plan-card.is-featured { border: 2px solid var(--accent); padding-top: 44px; }
 .plan-flag {
   position: absolute; top: 12px; left: 22px; background: var(--accent); color: var(--on-accent);
   font-size: 12.5px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
@@ -404,16 +407,17 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 14.5px; min-w
 .compare tr.is-featured th { color: var(--accent-ink); }
 
 /* ---- Contact ------------------------------------------------------------------ */
-.contact-grid {
-  max-width: 1200px; margin: 30px auto 0; padding: 0 24px;
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+.contact-row {
+  max-width: 1200px; margin: 0 auto; padding: 56px 24px 0;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 32px; align-items: start;
 }
+.contact-col h2 { font-size: 28px; line-height: 1.2; font-weight: 700; margin: 0 0 14px; }
+.contact-col p { margin: 0; max-width: 65ch; font-size: 16px; line-height: 1.6; }
 .contact-form {
   background: var(--surface); border-radius: 12px; padding: 28px;
-  display: flex; flex-direction: column; gap: 16px;
+  display: flex; flex-direction: column; gap: 16px; max-width: 640px;
 }
-.contact-form-title { font-size: 20px; font-weight: 700; margin: 0; }
 .form-field label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 8px; }
 .form-field input, .form-field textarea {
   appearance: none; font: inherit; font-size: 15.5px; color: var(--text);
@@ -428,9 +432,6 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 14.5px; min-w
 .contact-topics { display: flex; flex-direction: column; gap: 14px; }
 .contact-topics h2 { font-size: 22px; font-weight: 700; margin: 0 0 2px; }
 .contact-topics-intro { margin: 0; font-size: 15px; color: var(--text-muted); max-width: 52ch; }
-.topic { background: var(--surface); border-radius: 12px; padding: 18px 20px; }
-.topic h3 { font-size: 15.5px; font-weight: 700; margin: 0 0 6px; }
-.topic p { margin: 0; font-size: 14.5px; color: #3d434c; }
 
 /* ---- Legal / document pages ------------------------------------------------------ */
 .doc-head { max-width: 1200px; margin: 24px auto 0; padding: 0 24px; }
@@ -442,7 +443,7 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 14.5px; min-w
 @media (max-width: 980px) {
   .ftt-grid { grid-template-columns: 1fr 1fr; }
   .plans-grid { grid-template-columns: 1fr 1fr; }
-  .contact-grid { grid-template-columns: 1fr; }
+  .contact-row { grid-template-columns: 1fr; }
   .pack-grid .plan-card { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 560px) {
