@@ -1,0 +1,42 @@
+{
+  "title": "Privacy Policy – AI Face Generator",
+  "description": "How AI Face Generator handles your data: the free generator runs on your device, cloud renders send only your inputs to the server, and payments go through Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is built to need very little of your data. Here is exactly what is collected, where it goes, and how to have it removed.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-tool",
+      "title": "The free generator",
+      "body": "The free face generator runs entirely in your browser, on your own device. The sliders you move and the descriptions you type never leave your device, and no account is required, so there is nothing to sign up for and nothing to trace back to you."
+    },
+    {
+      "id": "cloud-lane",
+      "title": "Paid cloud renders",
+      "body": "When a paid plan makes a render on the site's server, your inputs for that render (the parameters or the written description) are sent to the server to produce the image. Only what the render needs is sent, and the resulting image and inputs are kept only as long as needed to deliver your download and handle billing questions."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Paid plans are billed through Stripe, a payment provider. The site never sees or stores your card details; Stripe processes them under its own privacy policy."
+    },
+    {
+      "id": "requests",
+      "title": "Questions or deletion requests",
+      "body": "Write through the form on the contact page, naming what you want removed. Because the free tool collects nothing, most requests concern a paid plan, and those are handled against the billing records the payment provider holds."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Contact AI Face Generator",
+  "description": "Reach AI Face Generator through the message form: wrong results, missing features, billing questions and privacy requests, with what to include for a fast answer.",
+  "h1": "Contact AI Face Generator",
+  "heroText": "This form goes straight to the person who runs the site. Messages are read and answered in the order they arrive, usually within a couple of business days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Pick the kind of message that fits, and include what it asks for — that is what makes an answer possible.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us what you asked the tool for and what it returned. Include the exact description or the slider settings you used, and the result you expected instead."
+        },
+        {
+          "title": "A missing feature or an idea",
+          "body": "Say what you were trying to do when the tool fell short. A concrete task (“I needed three faces of the same character, older”) is more useful than a general wish."
+        },
+        {
+          "title": "A billing or plan question",
+          "body": "Name the plan and roughly when you paid. For cancellations and refunds, the refund policy page answers the common cases first."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and what you used the tool for. The privacy policy explains what the site keeps in the first place — usually very little."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "The site makes faces of people who do not exist. It cannot identify a real person from a photo, restore or retouch your own photos, or produce images of a real, named individual."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact AI Face Generator",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Refunds – AI Face Generator",
+  "description": "How cancellations and refunds work at AI Face Generator: cancel anytime from your plan, unused pack renders never expire, and refund requests go through the contact form.",
+  "h1": "Refunds and cancellations",
+  "heroText": "How to stop a subscription, and what happens to money already paid.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel a Pro or Studio plan at any time. Cancelling stops the next charge, and your plan — including its remaining monthly renders — stays active until the end of the period you already paid for. Unused monthly renders do not carry into a cancelled period."
+    },
+    {
+      "id": "refunds",
+      "title": "Refund requests",
+      "body": "There is no automatic refund on cancel. If a purchase went wrong — a double charge, a render that never delivered — write through the form on the contact page with the plan, the date and what happened, and the request is reviewed directly. Unused renders from the one-time 25 HD Faces pack make the clearest case for a refund, because their value is easy to count."
+    },
+    {
+      "id": "packs",
+      "title": "The one-time pack",
+      "body": "The 25 HD Faces pack is not a subscription: it charges once, its 25 renders never expire, and there is nothing to cancel. If you bought it by mistake, say so in a message through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds and cancellations",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

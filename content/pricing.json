@@ -1,0 +1,241 @@
+{
+  "title": "Pricing – AI Face Generator Plans",
+  "description": "AI Face Generator plans: the free face generator runs in your browser with no sign-up, and paid plans add cloud renders with no watermark and commercial use rights.",
+  "h1": "AI Face Generator pricing",
+  "heroText": "The free face generator works in your browser with no sign-up and no daily count: it makes faces on your own device and downloads them as PNG. The paid plans are for people who need more than that: cloud renders on a stronger server, batches of random face generator results in one go, character faces for a game, story or ad project, and photos with no watermark that are cleared for commercial use.",
+  "ctas": [
+    {
+      "label": "See the free tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Use the free generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every price below is what you pay, taken from the plan itself. Monthly and yearly plans carry the same monthly allowance of cloud renders; the yearly option costs less per month.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The generator runs on your device: adjust the sliders or press the random face generator button, describe a face in plain English, and download PNG files. No sign-up, no count, no watermark on the free result."
+        },
+        {
+          "title": "Pro",
+          "body": "$4 for your first month (launch offer for new customers), then $9/mo. 10 cloud renders a month, no watermark, commercial use, results on a stronger server than your device."
+        },
+        {
+          "title": "Pro (yearly)",
+          "body": "$7.50/mo, billed $90 yearly. Save 17% against the monthly plan. Same 10 cloud renders a month, no watermark, commercial use."
+        },
+        {
+          "title": "Studio",
+          "body": "$24/mo. 30 cloud renders a month, no watermark, commercial use — sized for character faces across a whole cast: a game roster, comic panels, a campaign."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$20/mo, billed $240 yearly. Save 17% against the monthly plan. Same 30 cloud renders a month."
+        },
+        {
+          "title": "25 HD Faces",
+          "body": "$29 once. 25 cloud renders that never expire — not a month, a one-time pack. Buy it when you need a fixed set of faces and no subscription."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row per difference, so you can pick at a glance.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "25 HD Faces"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9/mo (first month $4)",
+              "$24/mo"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Cloud renders per month",
+              "none",
+              "10",
+              "30"
+            ],
+            "status": "working",
+            "recordKey": "cmp-quota",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Runs on",
+              "your device",
+              "site server",
+              "site server"
+            ],
+            "status": "working",
+            "recordKey": "cmp-runs",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "No watermark",
+              "yes (free result)",
+              "yes",
+              "yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-watermark",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Commercial use",
+              "see license",
+              "yes",
+              "yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-commercial",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Face dataset download",
+              "no",
+              "no",
+              "no"
+            ],
+            "status": "working",
+            "recordKey": "cmp-dataset",
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "cta",
+      "title": "Ready when you are",
+      "body": "Checkout is handled over a secure connection and you can cancel a subscription anytime. Try the free tool first — it needs no account."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "How paying, cancelling and the monthly allowance work."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I have to pay to generate a face?",
+      "answer": "No. The free generator runs in your browser on your own device, with no sign-up and no daily count. A paid plan only buys cloud renders: results made on the site's server, which are also the ones you can use commercially with no watermark."
+    },
+    {
+      "question": "What is a cloud render, and when would I need one?",
+      "answer": "A cloud render is one face the site's server makes for you instead of your device. The free tool already covers sliders, the random face generator button and plain-English descriptions. You need a plan when you want renders produced off your device, such as character faces for a larger project."
+    },
+    {
+      "question": "What happens when I use up my monthly renders?",
+      "answer": "The tool tells you plainly that this month's allowance is used. You can wait for it to reset on your billing date, upgrade to Studio for more renders, or keep using the free on-device generator, which has no count."
+    },
+    {
+      "question": "Can I cancel, and what happens to my renders?",
+      "answer": "Yes, cancel anytime and your plan stays active to the end of the period you paid for. Renders reset each billing cycle and unused ones do not roll over. The 25 HD Faces pack is a one-time purchase, and its 25 renders never expire."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refund requests are reviewed through the form on the contact page — describe what you bought and what went wrong. Pack renders that were never used make the simplest case; see the refund policy for the details."
+    },
+    {
+      "question": "Do the paid plans include the full face dataset?",
+      "answer": "No plan sells a bulk face dataset download. Paid plans are per-render: each cloud render gives you one finished PNG you can use commercially. If you need many faces, the 25 HD Faces pack is the cheapest fixed set."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "AI Face Generator Pro",
+        "description": "Paid plan for AI Face Generator: 10 cloud renders a month, no watermark, commercial use.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Face Geneartor"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "9.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "AI Face Generator Studio",
+        "description": "Paid plan for AI Face Generator: 30 cloud renders a month, no watermark, commercial use.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Face Geneartor"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "24.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "AI Face Generator 25 HD Faces",
+        "description": "One-time pack: 25 cloud renders that never expire, no watermark, commercial use.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Face Geneartor"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "29.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I have to pay to generate a face?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free generator runs in your browser with no sign-up; paid plans buy cloud renders."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel, and what happens to my renders?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel anytime; your plan stays active to the end of the paid period. Pack renders never expire."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Cookies – AI Face Generator",
+  "description": "What AI Face Generator stores in your browser: local settings for the free tool, a session for paid accounts, and Stripe's checkout cookies.",
+  "h1": "Cookies",
+  "heroText": "The site sets as few cookies and browser-storage entries as it can, and each one has a job.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-stored",
+      "title": "What is stored, and why",
+      "body": "Three kinds of storage exist here, none of them for advertising.",
+      "items": [
+        {
+          "title": "Tool settings",
+          "body": "The free generator keeps your last settings in your browser's local storage so the tool looks the same when you come back. This never leaves your device and is not a tracking cookie."
+        },
+        {
+          "title": "Your session",
+          "body": "If you buy a plan, a session cookie keeps you signed in so the tool knows your allowance. Without a purchase, this cookie is never set."
+        },
+        {
+          "title": "Checkout",
+          "body": "Payment runs on Stripe's pages, which set their own cookies to process the purchase securely. Their policy governs those."
+        }
+      ]
+    },
+    {
+      "id": "managing",
+      "title": "Clearing them",
+      "body": "Everything here is ordinary browser storage, so clearing your browser's cookies and site data removes all of it. The only cost is that the free tool starts again from its default settings."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookies",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-quota.svg",
+    "/images/entities/cmp-runs.svg",
+    "/images/entities/cmp-watermark.svg",
+    "/images/entities/cmp-commercial.svg",
+    "/images/entities/cmp-dataset.svg"
+  ],
+  "missing": []
+}
