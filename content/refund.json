@@ -1,6 +1,6 @@
 {
-  "title": "Refunds – AI Face Geneartor",
-  "description": "How cancellations and refunds work at AI Face Geneartor: cancel anytime from your plan, unused pack renders never expire, and refund requests go through the contact form.",
+  "title": "Refunds – AI Face Generator",
+  "description": "How cancellations and refunds work at AI Face Generator: cancel anytime from your plan, unused pack renders never expire, and refund requests go through the contact form.",
   "h1": "Refunds and cancellations",
   "heroText": "How to stop a subscription, and what happens to money already paid.",
   "ctas": [],
@@ -27,11 +27,11 @@
     "headline": "Refunds and cancellations",
     "author": {
       "@type": "Organization",
-      "name": "AI Face Geneartor"
+      "name": "AI Face Generator"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AI Face Geneartor"
+      "name": "AI Face Generator"
     }
   }
 }

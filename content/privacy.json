@@ -1,6 +1,6 @@
 {
-  "title": "Privacy Policy – AI Face Geneartor",
-  "description": "How AI Face Geneartor handles your data: the free generator runs on your device, cloud renders send only your inputs to the server, and payments go through Stripe.",
+  "title": "Privacy Policy – AI Face Generator",
+  "description": "How AI Face Generator handles your data: the free generator runs on your device, cloud renders send only your inputs to the server, and payments go through Stripe.",
   "h1": "Privacy Policy",
   "heroText": "This site is built to need very little of your data. Here is exactly what is collected, where it goes, and how to have it removed.",
   "ctas": [],
@@ -37,11 +37,11 @@
     "headline": "Privacy Policy",
     "author": {
       "@type": "Organization",
-      "name": "AI Face Geneartor"
+      "name": "AI Face Generator"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AI Face Geneartor"
+      "name": "AI Face Generator"
     }
   }
 }

@@ -19,24 +19,24 @@
     {
       "id": "tool",
       "title": "Describe a face",
-      "body": "The converter below takes your sentence, reads the attributes out of it, and shows the closest faces from the library."
+      "body": "The tool below reads your sentence on your own device and matches it against the tagged library. Type a description into the box — for example “young woman, black hair, green eyes, smiling” — and the parser picks out sex, age band, ethnicity, eye colour, hair colour and length, and emotion, showing what it matched on while you type. Six closest faces appear in a grid, the nearest one labelled, each with its own Download PNG button that saves a standard 680 × 800 file. The description never leaves your device and no account is needed."
     },
     {
       "id": "examples",
       "title": "Descriptions that work",
-      "body": "Write the way you would brief a colleague: who the person is, then the details that matter. The parser reads sex, age band, ethnicity, eye colour, hair colour and length, and emotion; anything it cannot map is ignored, so a longer description still returns the closest matches to the parts it understood.",
+      "body": "Write the way you would brief a colleague: who the person is, then the details that matter — hair and eye colour, age, an expression. Words the parser cannot map are listed as unused rather than guessed at, so a longer description still returns the closest matches to the parts it understood.",
       "items": [
         {
           "title": "Young woman, black hair, green eyes, smiling",
-          "body": "A cheerful portrait for a lifestyle mockup. Age band and hair colour come through first, the smile sets the emotion."
+          "body": "A cheerful portrait for a lifestyle mockup. The parser reads this as female, 18–29, black hair, green eyes, smiling, and the grid's closest match carries every one of those tags."
         },
         {
           "title": "Middle-aged man, grey hair, brown eyes",
-          "body": "A believable professional face for a testimonial section or a doctor's-office mockup."
+          "body": "A believable professional face for a testimonial section or a doctor's-office mockup. “Middle-aged” lands in the 30–49 band, and grey is read as the hair colour, not the eyes."
         },
         {
           "title": "Teenage boy, short brown hair, blue eyes",
-          "body": "A school-age character face for a game prototype or a story illustration."
+          "body": "A school-age character face for a game prototype or a story illustration. Hair length is a tag of its own, so “short” is matched as well as the colour."
         }
       ]
     },
@@ -51,7 +51,7 @@
         },
         {
           "title": "A match, not a fresh render",
-          "body": "Your words are matched against a tagged library, so the result is the closest realistic AI face the library holds, not a one-off render. If no stored face carries the combination, the tool shows its nearest matches."
+          "body": "Your words are scored against a tagged library of 640 faces, so you get the closest matches the library holds, not a one-off render. If no stored face carries the exact combination, the grid shows the nearest faces and the readout says which words went unused."
         },
         {
           "title": "Faces only",
@@ -68,19 +68,19 @@
   "faq": [
     {
       "question": "How closely does the result match my description?",
-      "answer": "The parser maps your words to the library's tags: sex, age band, ethnicity, eye colour, hair colour and length, and emotion. A description using those attributes returns close matches; unusual combinations return the nearest faces and a longer sentence is trimmed to the parts it understood."
+      "answer": "The parser maps your words to the library's tags, and every one of the 640 library faces is scored on them — matching tags add points, mismatched ones subtract. A description using those attributes returns close matches; unusual combinations return the nearest faces, and the readout lists the words that were not used."
     },
     {
       "question": "Can I use the downloaded faces commercially?",
-      "answer": "Yes, the same as everywhere on this site: the faces depict people who do not exist, so downloads carry no model release and work in commercial projects. If you need a larger file, the paid plans add [high-definition downloads](/pricing/)."
+      "answer": "Yes, the same as everywhere on this site: the faces depict people who do not exist, so downloads carry no model release and work in commercial projects. If you need renders made off your device, the paid plans add [cloud renders](/pricing/)."
     },
     {
       "question": "Do I need an account?",
       "answer": "No. The tool runs on your device and the description you type never leaves it, so there is nothing to sign up for. Sign-in only appears if you buy a paid plan."
     },
     {
-      "question": "How is this different from the slider tool?",
-      "answer": "Both sit on the same tagged library. The [homepage generator](/) sets face parameters with sliders and shows the update live; this page starts from a written description and hands you the closest matches. Use whichever way you think faster, and you can switch between them."
+      "question": "How is this different from the chip tool?",
+      "answer": "Both sit on the same tagged library. The [homepage generator](/) sets face parameters with chips and a Random button and redraws the portrait live; this page starts from a written description and hands you the closest matches. Use whichever way you think faster — each links to the other."
     },
     {
       "question": "Who runs this site?",

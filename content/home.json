@@ -18,13 +18,13 @@
   "sections": [
     {
       "id": "tool",
-      "title": "AI Face Geneartor",
-      "body": "The generator below is the whole product: sliders for the attributes, a random button when you want a surprise, and a download button when the face is right."
+      "title": "AI Face Generator",
+      "body": "The generator above is the whole product. Seven chip groups set the face — sex, age band, ethnicity, eye colour, hair colour, hair length and emotion — and each press redraws the portrait straight away, on your own device. A Random face button hands you a new seed when you would rather browse, and Download PNG saves the finished portrait as a standard 680 × 800 file. A caption under the face names its attributes, so you can note the exact settings that made it."
     },
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Every face here is a face of a person who does not exist. The tool works from a tagged library of AI faces plus your face parameters, and each change redraws the face on your device, so a new look takes one move and no waiting on a server.",
+      "body": "Every face here belongs to a person who does not exist. The tool composes each portrait from a tagged library of 640 face seeds plus the attributes you set, and the site's own renderer draws the same portrait from the same seed every time — a look you note down is a look you can get back. Downloads are standard 680 × 800 PNG files named after the face's seed, such as ai-face-7g2k.png, and open in any image editor.",
       "steps": [
         {
           "title": "Or describe it in words",
@@ -35,11 +35,15 @@
     {
       "id": "license-summary",
       "title": "What you can use the faces for",
-      "body": "The faces you download are of people who do not exist, so there is no model release to chase and no real person's likeness to clear. Use them in ads, mockups, game characters, novel visualisation or any other project, including commercial use; the [terms of service](/terms/) spell out the licence in full. Free downloads come in the tool's standard resolution, and the paid plans add high-definition downloads and cloud-generated faces on top. Paid plans are optional: the tool on this page stays free.",
+      "body": "The faces you download are of people who do not exist, so there is no model release to chase and no real person's likeness to clear. Use them in ads, mockups, game characters, novel visualisation or any other project, including commercial use; the [terms of service](/terms/) spell out the licence in full. Free downloads are the tool's standard 680 × 800 PNG. The paid plans add cloud renders — portraits made on the site's server rather than your device — and they stay optional: the tool on this page remains free.",
       "items": [
         {
           "title": "Ads and marketing",
-          "body": "A realistic AI face for a landing page or ad creative, without booking a model or scrolling stock photos for one that fits."
+          "body": "A realistic face for a landing page or ad creative, without booking a model or scrolling stock photos for one that fits."
+        },
+        {
+          "title": "Paid plans, when you need more",
+          "body": "Pro adds 10 cloud renders a month, Studio 30, and the 25 HD Faces pack is a one-time purchase whose renders never expire. Paid results carry no watermark and are cleared for commercial use. Prices and details are on the [pricing page](/pricing/)."
         }
       ]
     },
@@ -52,15 +56,15 @@
   "faq": [
     {
       "question": "Are these faces of real people?",
-      "answer": "No. Every face the tool shows belongs to a person who does not exist. The faces come from AI models trained on photographs, in the way researchers describe generative face models competing against a detector that tries to spot fakes ([MIT Technology Review](https://www.technologyreview.com/2021/10/12/1036844/ai-gan-fake-faces-data-privacy-security-leak/)). You are never publishing a real person's photo, which is what makes the images usable in client work."
+      "answer": "No. Every face the tool shows belongs to a person who does not exist. The portraits are composed by the site's own face renderer from a tagged library of face seeds, so no photograph of a real person is used, stored or reproduced. You are never publishing a real person's photo, which is what makes the images usable in client work."
     },
     {
       "question": "What do the paid plans add?",
-      "answer": "The free tool on this page keeps working with no sign-up. Paid plans add 2048 px high-definition downloads and cloud-generated faces for looks the tagged library cannot match. Full plan details are on the [pricing page](/pricing/)."
+      "answer": "The free tool keeps working here with no sign-up. Paid plans add cloud renders made on the site's server: Pro is $9 a month (first month $4) for 10 renders, Studio is $24 a month for 30, and a one-time $29 pack holds 25 renders that never expire. Full details are on the [pricing page](/pricing/)."
     },
     {
       "question": "Where do my images go?",
-      "answer": "Nowhere: the free tool composes the face in your browser, so the image never leaves your device. Only a paid cloud generation sends your input to the site's server, and that happens only when you choose a paid plan. What the site itself records is set out in the [privacy policy](/privacy/)."
+      "answer": "Nowhere: the free tool composes the face in your browser, so the image never leaves your device. Only a paid cloud render sends your input to the site's server, and that happens only when you choose a paid plan. What the site itself records is set out in the [privacy policy](/privacy/)."
     },
     {
       "question": "Can I use a generated face commercially?",
