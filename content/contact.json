@@ -1,7 +1,7 @@
 {
-  "title": "Contact AI Face Generator",
-  "description": "Reach AI Face Generator through the message form: wrong results, missing features, billing questions and privacy requests, with what to include for a fast answer.",
-  "h1": "Contact AI Face Generator",
+  "title": "Contact AI Face Geneartor",
+  "description": "Reach AI Face Geneartor through the message form: wrong results, missing features, billing questions and privacy requests, with what to include for a fast answer.",
+  "h1": "Contact AI Face Geneartor",
   "heroText": "This form goes straight to the person who runs the site. Messages are read and answered in the order they arrive, usually within a couple of business days.",
   "ctas": [],
   "sections": [
@@ -37,14 +37,14 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact AI Face Generator",
+    "headline": "Contact AI Face Geneartor",
     "author": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Geneartor"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Geneartor"
     }
   }
 }

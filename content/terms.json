@@ -1,6 +1,6 @@
 {
-  "title": "Terms of Service – AI Face Generator",
-  "description": "The terms of AI Face Generator: the service is offered as is, paid plans renew monthly or yearly until cancelled, and generated faces depict people who do not exist.",
+  "title": "Terms of Service – AI Face Geneartor",
+  "description": "The terms of AI Face Geneartor: the service is offered as is, paid plans renew monthly or yearly until cancelled, and generated faces depict people who do not exist.",
   "h1": "Terms of Service",
   "heroText": "The short version of what you can expect from this site and what the site expects of you.",
   "ctas": [],
@@ -8,7 +8,7 @@
     {
       "id": "the-service",
       "title": "The service",
-      "body": "AI Face Generator produces photorealistic faces of people who do not exist, on your device for free or on the site's server on a paid plan. Every face the site produces is synthetic: no real person is depicted, and the images are made with generative adversarial network models (GAN faces), the same family of models behind the face dataset projects you may know from research."
+      "body": "AI Face Geneartor produces photorealistic faces of people who do not exist, on your device for free or on the site's server on a paid plan. Every face the site produces is synthetic: no real person is depicted, and the images are made with generative adversarial network models (GAN faces), the same family of models behind the face dataset projects you may know from research."
     },
     {
       "id": "your-content",
@@ -32,11 +32,11 @@
     "headline": "Terms of Service",
     "author": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Geneartor"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Geneartor"
     }
   }
 }
