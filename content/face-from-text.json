@@ -1,7 +1,7 @@
 {
-  "title": "AI Face Generator from Text – Describe a Face",
+  "title": "AI Face Geneartor from Text – Describe a Face",
   "description": "Type a face description like \"young woman, black hair, green eyes, smiling\" and get matching photorealistic faces of people who don't exist, downloadable as PNG.",
-  "h1": "AI Face Generator from Text",
+  "h1": "AI Face Geneartor from Text",
   "heroText": "Describe the face in plain English, and the tool turns your words into attributes and shows the closest matching faces of people who do not exist, ready to download as PNG. It is free and runs on your device, with no sign-up.",
   "ctas": [
     {
@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "Browse with sliders instead",
+      "label": "Browse with chips instead",
       "href": "/",
       "primary": false
     }
@@ -90,7 +90,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "AI Face Generator from Text",
+    "name": "AI Face Geneartor from Text",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Any (web browser)",
     "description": "Turn a plain-English face description into matching photorealistic faces of people who do not exist, downloadable as PNG.",

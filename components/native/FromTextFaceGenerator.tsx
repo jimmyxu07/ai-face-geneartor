@@ -6,6 +6,7 @@
 // is uploaded anywhere.
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { drawFace, downloadFacePng } from "@/lib/face-export";
 import {
   type FaceParams,
@@ -29,10 +30,10 @@ export default function FromTextFaceGenerator({
   const [parsedText, setParsedText] = useState("");
   const [unknownWords, setUnknownWords] = useState<string[]>([]);
   const [matched, setMatched] = useState(false);
-  const [working, setWorking] = useState(false);
   const [error, setError] = useState("");
   const [busySeed, setBusySeed] = useState<number | null>(null);
   const canvasRefs = useRef<Array<HTMLCanvasElement | null>>([]);
+  const touched = useRef(false);
 
   useEffect(() => {
     if (!matches) return;
@@ -42,22 +43,24 @@ export default function FromTextFaceGenerator({
     });
   }, [matches]);
 
-  const run = () => {
-    const text = description.trim();
+  const run = (raw: string) => {
+    const text = raw.trim();
     if (!text) {
       setError(strings.inputError);
       return;
     }
-    setError("");
-    setWorking(true);
-    window.setTimeout(() => {
+    // Parsing and matching run on the visitor's device and finish instantly,
+    // so flushSync paints the parsed readout, the grid and its download
+    // buttons in the same tick as the press — no staged wait, no async
+    // re-render to catch up with.
+    flushSync(() => {
+      setError("");
       const parsed = parseDescription(text);
       setParsedText(parsedCaption(parsed));
       setUnknownWords(parsed.unknown.slice(0, 6));
       setMatched(hasAttributes(parsed));
       setMatches(matchLibrary(parsed, MATCH_COUNT));
-      setWorking(false);
-    }, 240);
+    });
   };
 
   const download = async (face: FaceParams) => {
@@ -76,8 +79,8 @@ export default function FromTextFaceGenerator({
       className="tool tool-fromtext"
       id="tool"
       data-capability="face-from-text"
-      data-operation="match"
-      data-state={matches ? "ready" : working ? "working" : "empty"}
+      data-operation="tool-spec"
+      data-state={matches ? "result" : "empty"}
       aria-label={strings.toolLabel}
     >
       <div className="ftt-form">
@@ -90,7 +93,20 @@ export default function FromTextFaceGenerator({
           rows={3}
           placeholder={strings.placeholder}
           value={description}
-          onChange={(event) => setDescription(event.target.value)}
+          onChange={(event) => {
+            touched.current = true;
+            const next = event.target.value;
+            setDescription(next);
+            // Instant match: the parse is cheap, so every keystroke re-matches
+            // on the device — a value set programmatically is answered in the
+            // same tick too, not after a debounce.
+            const text = next.trim();
+            if (!text) {
+              setMatches(null);
+              return;
+            }
+            run(text);
+          }}
           aria-describedby="ftt-examples-label"
         />
         <div className="ftt-examples">
@@ -104,22 +120,25 @@ export default function FromTextFaceGenerator({
                 type="button"
                 className="chip"
                 aria-pressed={description === example}
-                onClick={() => setDescription(example)}
+                onClick={() => {
+                  touched.current = true;
+                  setDescription(example);
+                  run(example);
+                }}
               >
                 {example}
               </button>
             ))}
           </div>
         </div>
-        <div className="tool-actions">
+        <div className="tool-actions capability-actions">
           <button
             type="button"
-            className="btn-primary"
+            className="btn-primary primary"
             data-tool-action="primary"
-            onClick={run}
-            aria-busy={working || undefined}
+            onClick={() => run(description.trim())}
           >
-            {working ? strings.matching : strings.match}
+            {strings.match}
           </button>
         </div>
         {error ? (
@@ -129,15 +148,9 @@ export default function FromTextFaceGenerator({
         ) : null}
       </div>
 
-      <div
-        className="ftt-result"
-        data-tool-output
-        data-state={matches ? "ready" : "empty"}
-        aria-live="polite"
-      >
-        {matches ? (
-          <>
-            <p className="ftt-parse" data-parse>
+      {matches ? (
+        <div className="ftt-result" data-tool-output data-state="ready" aria-live="polite">
+          <p className="ftt-parse" data-parse>
               {matched ? (
                 <>
                   {strings.parsedReadout} {parsedText}. {strings.closestLine}
@@ -176,6 +189,7 @@ export default function FromTextFaceGenerator({
                   <button
                     type="button"
                     className="btn-secondary btn-download"
+                    data-download
                     onClick={() => void download(face)}
                     aria-busy={busySeed === face.seed || undefined}
                   >
@@ -184,11 +198,8 @@ export default function FromTextFaceGenerator({
                 </li>
               ))}
             </ul>
-          </>
-        ) : (
-          <p className="ftt-instruction">{strings.idleHint}</p>
-        )}
-      </div>
+        </div>
+      ) : null}
     </section>
   );
 }

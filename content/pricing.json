@@ -1,7 +1,7 @@
 {
-  "title": "Pricing – AI Face Generator Plans",
-  "description": "AI Face Generator plans: the free face generator runs in your browser with no sign-up, and paid plans add cloud renders with no watermark and commercial use rights.",
-  "h1": "AI Face Generator pricing",
+  "title": "Pricing – AI Face Geneartor Plans",
+  "description": "AI Face Geneartor plans: the free face generator runs in your browser with no sign-up, and paid plans add cloud renders with no watermark and commercial use rights.",
+  "h1": "AI Face Geneartor pricing",
   "heroText": "The free face generator works in your browser with no sign-up and no daily count: it makes faces on your own device and downloads them as PNG. The paid plans are for people who need more than that: cloud renders on a stronger server, batches of random face generator results in one go, character faces for a game, story or ad project, and photos with no watermark that are cleared for commercial use.",
   "ctas": [
     {
@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. The generator runs on your device: adjust the sliders or press the random face generator button, describe a face in plain English, and download PNG files. No sign-up, no count, no watermark on the free result."
+          "body": "$0. The generator runs on your device: press the attribute chips or the random face generator button, describe a face in plain English, and download PNG files. No sign-up, no count, no watermark on the free result."
         },
         {
           "title": "Pro",
@@ -148,7 +148,7 @@
     },
     {
       "question": "What is a cloud render, and when would I need one?",
-      "answer": "A cloud render is one face the site's server makes for you instead of your device. The free tool already covers sliders, the random face generator button and plain-English descriptions. You need a plan when you want renders produced off your device, such as character faces for a larger project."
+      "answer": "A cloud render is one face the site's server makes for you instead of your device. The free tool already covers the attribute chips, the random face generator button and plain-English descriptions. You need a plan when you want renders produced off your device, such as character faces for a larger project."
     },
     {
       "question": "What happens when I use up my monthly renders?",
@@ -172,8 +172,8 @@
     "@graph": [
       {
         "@type": "Product",
-        "name": "AI Face Generator Pro",
-        "description": "Paid plan for AI Face Generator: 10 cloud renders a month, no watermark, commercial use.",
+        "name": "AI Face Geneartor Pro",
+        "description": "Paid plan for AI Face Geneartor: 10 cloud renders a month, no watermark, commercial use.",
         "brand": {
           "@type": "Brand",
           "name": "AI Face Geneartor"
@@ -187,8 +187,8 @@
       },
       {
         "@type": "Product",
-        "name": "AI Face Generator Studio",
-        "description": "Paid plan for AI Face Generator: 30 cloud renders a month, no watermark, commercial use.",
+        "name": "AI Face Geneartor Studio",
+        "description": "Paid plan for AI Face Geneartor: 30 cloud renders a month, no watermark, commercial use.",
         "brand": {
           "@type": "Brand",
           "name": "AI Face Geneartor"
@@ -202,7 +202,7 @@
       },
       {
         "@type": "Product",
-        "name": "AI Face Generator 25 HD Faces",
+        "name": "AI Face Geneartor 25 HD Faces",
         "description": "One-time pack: 25 cloud renders that never expire, no watermark, commercial use.",
         "brand": {
           "@type": "Brand",

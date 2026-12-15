@@ -1,7 +1,7 @@
 {
-  "title": "AI Face Generator – Free, No Sign-Up",
-  "description": "Generate a realistic AI face of a person who doesn't exist, adjust it with sliders, and download it as a PNG. Free, no sign-up, runs in your browser.",
-  "h1": "AI Face Generator",
+  "title": "AI Face Geneartor – Free, No Sign-Up",
+  "description": "Generate a realistic AI face of a person who doesn't exist, adjust it with the attribute chips, and download it as a PNG. Free, no sign-up, runs in your browser.",
+  "h1": "AI Face Geneartor",
   "heroText": "Set the face parameters, watch the realistic AI faces update with each move, and download the result as a PNG. It is free, needs no sign-up, and the face is made on your own device.",
   "ctas": [
     {
@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "tool",
-      "title": "AI Face Generator",
+      "title": "AI Face Geneartor",
       "body": "The generator below is the whole product: sliders for the attributes, a random button when you want a surprise, and a download button when the face is right."
     },
     {
@@ -70,10 +70,10 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "AI Face Generator",
+    "name": "AI Face Geneartor",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Any (web browser)",
-    "description": "Generate a photorealistic face of a person who does not exist from parameter sliders and download it as a PNG.",
+    "description": "Generate a photorealistic face of a person who does not exist from attribute chips and download it as a PNG.",
     "offers": {
       "@type": "AggregateOffer",
       "lowPrice": "0",

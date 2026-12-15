@@ -19,7 +19,9 @@ export type ChromeStrings = {
   menu: string;
   closeMenu: string;
   contact: string;
+  headerCta: string;
   home: string;
+  smallprint: string;
 };
 
 export type ContactStrings = {
@@ -51,7 +53,6 @@ export type FaceGeneratorStrings = {
   hairColorLabel: string;
   hairLengthLabel: string;
   emotionLabel: string;
-  moreOptions: string;
   randomFace: string;
   downloadPng: string;
   downloading: string;
@@ -88,6 +89,8 @@ export type FaceFromTextStrings = {
   examples: readonly string[];
   sexLabel: string;
   sex: Record<Sex, string>;
+  castLabels: { who: string; ageBand: string; ethnicity: string; hair: string; eyes: string; expression: string };
+  castCaption: string;
 };
 
 export type UiStrings = {
@@ -107,7 +110,9 @@ const en: UiStrings = {
     menu: "Menu",
     closeMenu: "Close menu",
     contact: "Contact",
+    headerCta: "Generate a face",
     home: "AI Face Geneartor home",
+    smallprint: "Every face on this site shows a person who does not exist.",
   },
   face: {
     toolLabel: "AI face generator",
@@ -119,14 +124,14 @@ const en: UiStrings = {
     hairColorLabel: "Hair color",
     hairLengthLabel: "Hair length",
     emotionLabel: "Emotion",
-    moreOptions: "More options",
     randomFace: "Random face",
     downloadPng: "Download PNG",
     downloading: "Preparing PNG…",
     downloadError: "The download failed in this browser. Try again, or use a different browser.",
     sex: { female: "Female", male: "Male" },
     ageBands: {
-      "child": "0–17",
+      "child": "0–13",
+      "teen": "14–17",
       "young-adult": "18–29",
       "adult": "30–49",
       "senior": "50+",
@@ -193,6 +198,16 @@ const en: UiStrings = {
     ],
     sexLabel: "Sex",
     sex: { female: "Female", male: "Male" },
+    castLabels: {
+      who: "Who",
+      ageBand: "Age band",
+      ethnicity: "Ethnicity",
+      hair: "Hair",
+      eyes: "Eyes",
+      expression: "Expression",
+    },
+    castCaption:
+      "How the parser reads the first example: each attribute becomes a tag the library is built on, and the closest matches share every tag.",
   },
   contact: {
     formLabel: "Send a message",

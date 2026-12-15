@@ -146,7 +146,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         ))}
       </div>
       <div className="footer-smallprint">
-        <p>© {year} {config.brandName}. Every face on this site shows a person who does not exist.</p>
+        <p>© {year} {config.brandName}. {strings.smallprint}</p>
       </div>
       <SiteEvents />
     </footer>

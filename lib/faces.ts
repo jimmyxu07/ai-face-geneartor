@@ -7,7 +7,7 @@
 // portrait lives in lib/face-svg.ts.
 
 export type Sex = "female" | "male";
-export type AgeBand = "child" | "young-adult" | "adult" | "senior";
+export type AgeBand = "child" | "teen" | "young-adult" | "adult" | "senior";
 export type Ethnicity = "african" | "east-asian" | "south-asian" | "latin" | "european" | "middle-eastern";
 export type EyeColor = "brown" | "blue" | "green" | "hazel" | "grey";
 export type HairColor = "black" | "brown" | "blonde" | "red" | "grey" | "white";
@@ -26,9 +26,10 @@ export type FaceParams = {
 };
 
 export const AGE_RANGES: Record<AgeBand, string> = {
-  "child": "0–17",
-  "young-adult": "18–29",
-  "adult": "30–49",
+  "child": "0-13",
+  "teen": "14-17",
+  "young-adult": "18-29",
+  "adult": "30-49",
   "senior": "50+",
 };
 
@@ -301,7 +302,7 @@ function lengthFor(sex: Sex, r: number): HairLength {
 export function libraryFace(seed: number): FaceParams {
   const r = rng(seed * 1013904223 + 12345);
   const sex: Sex = r() < 0.5 ? "female" : "male";
-  const age = pickWeighted<AgeBand>([["child", 0.14], ["young-adult", 0.36], ["adult", 0.3], ["senior", 0.2]], r());
+  const age = pickWeighted<AgeBand>([["child", 0.1], ["teen", 0.08], ["young-adult", 0.34], ["adult", 0.28], ["senior", 0.2]], r());
   const ethnicity = pickOne(ETHNICITIES, r());
   const eyeColor = eyeFor(ethnicity, r());
   const hairColor = hairFor(ethnicity, age, r());
@@ -332,10 +333,13 @@ export function parseDescription(input: string): ParsedFace {
   const words = text.split(/[^a-z0-9-]+/).filter(Boolean);
   const parsed: ParsedFace = { unknown: [] };
 
-  // Hair colour: "black hair", "grey-haired", "brunette", "redhead".
-  if (/\b(black|dark[- ]?brown|brown|blonde|blond|red|ginger|auburn|grey|gray|white|silver|salt[- ]?and[- ]?pepper)[\s-]*(?:colou?red\s*)?hair(?:ed)?\b/.test(text)) {
-    const m = text.match(/\b(dark[- ]?brown|salt[- ]?and[- ]?pepper|black|brown|blonde|blond|red|ginger|auburn|grey|gray|white|silver)/);
-    const word = m?.[1] ?? "brown";
+  // Hair colour: "black hair", "grey-haired", "brunette", "redhead". The
+  // colour is taken from the "… hair" span itself, so "grey hair, brown eyes"
+  // cannot read the eyes' colour as the hair's.
+  const hairSpan = text.match(/\b(dark[- ]?brown|salt[- ]?and[- ]?pepper|black|brown|blonde|blond|red|ginger|auburn|grey|gray|white|silver)[\s-]*(?:colou?red\s*)?hair(?:ed)?\b/)
+    ?? text.match(/\b(dark[- ]?brown|salt[- ]?and[- ]?pepper|black|brown|blonde|blond|red|ginger|auburn|grey|gray|white|silver)[- ]?haired\b/);
+  if (hairSpan) {
+    const word = hairSpan[1];
     parsed.hairColor =
       word === "blonde" || word === "blond" ? "blonde"
       : word === "red" || word === "ginger" || word === "auburn" ? "red"
@@ -352,9 +356,13 @@ export function parseDescription(input: string): ParsedFace {
   }
   if (/\bbuzz\s?cut\b|\bcrew\s?cut\b|\bbalding\b|\bshaved\s?head\b/.test(text)) parsed.hairLength = "short";
 
-  if (/\b(brown|blue|green|hazel|grey|gray|amber)[\s-]*(?:colou?red\s*)?eyes?\b/.test(text) || /\b(brown|blue|green|hazel|grey|gray|amber)[- ]?eyed\b/.test(text)) {
-    const m = text.match(/\b(brown|blue|green|hazel|grey|gray|amber)/);
-    parsed.eyeColor = m?.[1] === "gray" ? "grey" : m?.[1] === "amber" ? "hazel" : (m?.[1] as EyeColor | undefined) ?? "brown";
+  // Eyes: the colour is taken from the "… eyes" span itself, so "grey hair,
+  // brown eyes" reads brown eyes, not grey ones.
+  const eyeSpan = text.match(/\b(brown|blue|green|hazel|grey|gray|amber)[\s-]*(?:colou?red\s*)?eyes?\b/)
+    ?? text.match(/\b(brown|blue|green|hazel|grey|gray|amber)[- ]?eyed\b/);
+  if (eyeSpan) {
+    const word = eyeSpan[1];
+    parsed.eyeColor = word === "gray" ? "grey" : word === "amber" ? "hazel" : (word as EyeColor);
   }
 
   if (/\b(woman|women|girl|girls|lady|ladies|female|gal)\b/.test(text)) parsed.sex = "female";
@@ -363,11 +371,12 @@ export function parseDescription(input: string): ParsedFace {
     else parsed.sex = "male";
   }
 
-  if (/\b(child|children|kid|kids|toddler|teen|teenage|teenager|adolescent)\b/.test(text)) parsed.age = "child";
+  if (/\b(child|children|kid|kids|toddler)\b/.test(text)) parsed.age = "child";
+  if (/\b(teen|teenage|teenager|adolescent)\b/.test(text)) parsed.age = "teen";
   if (/\b(middle[- ]aged?|mid[- ]?twenties|mid[- ]?thirties|mid[- ]?forties|forties|thirties|fifties|adult)\b/.test(text)) parsed.age = /\b(fifties)\b/.test(text) ? "senior" : "adult";
-  if (/\b(elderly|older|old|senior|mature|aged)\b/.test(text)) parsed.age = "senior";
+  else if (/\b(elderly|older|old|senior|mature|aged)\b/.test(text.replace(/middle[- ]?aged/g, ""))) parsed.age = "senior";
   if (/\byoung\b/.test(text) && parsed.age === undefined) parsed.age = "young-adult";
-  if (parsed.age === undefined && /\b(girl|boys?|teen)\b/.test(text)) parsed.age = "young-adult";
+  if (parsed.age === undefined && /\b(girl|boys?)\b/.test(text)) parsed.age = "young-adult";
 
   if (/\b(east[- ]?asian|asian|chinese|japanese|korean|vietnamese)\b/.test(text)) parsed.ethnicity = "east-asian";
   if (/\b(south[- ]?asian|indian|pakistani|sri[- ]?lankan)\b/.test(text)) parsed.ethnicity = "south-asian";
@@ -381,7 +390,9 @@ export function parseDescription(input: string): ParsedFace {
   else if (/\b(neutral|calm|expressionless|poker[- ]faced?|serene|relaxed)\b/.test(text)) parsed.emotion = "neutral";
   else if (/\b(surpris|shocked|astonish|amazed|startled|wide[- ]?eyed|open[- ]?mouthed)\b/.test(text)) parsed.emotion = "surprise";
 
-  const used = /(hair|eyes?|smil|laugh|serious|stern|neutral|calm|surpris|shock)/;
+  // The parser's whole vocabulary: a word it mapped to an attribute is never
+  // reported as unused, so the readout only names words it truly could not use.
+  const used = /(hair|haire?d|eyes?|eyed|smil|laugh|happy|cheerful|joyful|joyous|beaming|grin|serious|stern|grim|frown|sombre|somber|deadpan|grave|neutral|calm|expressionless|poker|serene|relaxed|surpris|shock|astonish|amazed|startled|wide|mouth|woman|women|girl|girls|lady|ladies|female|gal|man|men|guy|guys|male|gentleman|boy|boys|dude|father|mother|grandmother|grandfather|child|children|kid|kids|toddler|teen|teenage|teenager|adolescent|young|old|older|elderly|senior|mature|aged|middle|twenties|thirties|forties|fifties|brown|blue|green|hazel|grey|gray|amber|black|dark|blonde|blond|red|ginger|auburn|white|silver|salt|pepper|brunette|redhead|long|short|medium|shoulder|length|buzz|crew|cut|balding|shaved|head|east|asian|chinese|japanese|korean|vietnamese|south|indian|pakistani|sri|lankan|african|africa|latin|latina|latino|hispanic|european|caucasian|arab|persian|turkish|colou?red)/;
   for (const word of words) {
     if (word.length < 3 || STOP.has(word) || used.test(word)) continue;
     parsed.unknown.push(word);

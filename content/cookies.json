@@ -1,46 +1,25 @@
 {
-  "title": "Cookies – AI Face Generator",
-  "description": "What AI Face Generator stores in your browser: local settings for the free tool, a session for paid accounts, and Stripe's checkout cookies.",
-  "h1": "Cookies",
-  "heroText": "The site sets as few cookies and browser-storage entries as it can, and each one has a job.",
+  "title": "Cookie Policy — AI Face Geneartor",
+  "description": "Cookie Policy for AI Face Geneartor: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Face Geneartor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored, and why",
-      "body": "Three kinds of storage exist here, none of them for advertising.",
-      "items": [
-        {
-          "title": "Tool settings",
-          "body": "The free generator keeps your last settings in your browser's local storage so the tool looks the same when you come back. This never leaves your device and is not a tracking cookie."
-        },
-        {
-          "title": "Your session",
-          "body": "If you buy a plan, a session cookie keeps you signed in so the tool knows your allowance. Without a purchase, this cookie is never set."
-        },
-        {
-          "title": "Checkout",
-          "body": "Payment runs on Stripe's pages, which set their own cookies to process the purchase securely. Their policy governs those."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "managing",
-      "title": "Clearing them",
-      "body": "Everything here is ordinary browser storage, so clearing your browser's cookies and site data removes all of it. The only cost is that the free tool starts again from its default settings."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookies",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Face Geneartor"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Geneartor"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-15"
   }
 }

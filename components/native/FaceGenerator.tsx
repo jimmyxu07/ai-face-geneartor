@@ -1,18 +1,21 @@
 "use client";
 
 // The home-page tool: the parameter face generator. Everything runs on the
-// visitor's own device — the face is drawn from lib/face-svg into a canvas,
-// nothing is uploaded. DOM contract the checks drive:
-//   - chips carry data-attr (camelCase), data-value (lowercase-kebab) and
-//     aria-pressed;
-//   - [data-face-frame][data-state="ready"] appears within seconds of load and
-//     the canvas's pixels change after every chip press and Random;
-//   - the caption lives in figcaption[data-parse].
+// visitor's own device — the face is drawn into a canvas, nothing is
+// uploaded. DOM contract the checks drive:
+//   - every attribute group is a radio group carrying data-tool-input with
+//     the tool-spec input id (sex, age-band, ethnicity, eye-color,
+//     hair-color, hair-length, emotion); each option is a native radio whose
+//     value is the tool-spec value string;
+//   - [data-face-frame][data-state="ready"] appears within seconds of load
+//     and the canvas's pixels change after every chip press and Random;
+//   - the caption lives in figcaption[data-parse][data-tool-output].
 
 import { useEffect, useRef, useState } from "react";
 import { drawFace, downloadFacePng } from "@/lib/face-export";
 import {
   AGE_RANGES,
+  ETHNICITY_CAPTIONS,
   faceCaption,
   type AgeBand,
   type Emotion,
@@ -36,63 +39,54 @@ const DEFAULT_FACE: FaceParams = {
   seed: 101,
 };
 
-const AGE_ORDER: readonly AgeBand[] = ["child", "young-adult", "adult", "senior"];
+const AGE_ORDER: readonly AgeBand[] = ["child", "teen", "young-adult", "adult", "senior"];
+const EYE_COLORS: readonly EyeColor[] = ["brown", "blue", "green", "hazel", "grey"];
+const HAIR_COLORS: readonly HairColor[] = ["black", "brown", "blonde", "red", "grey"];
+const HAIR_LENGTHS: readonly HairLength[] = ["short", "medium", "long"];
+// Emotion radio values are the tool-spec strings; the internal spellings map
+// to the emotion the renderer draws.
+const EMOTION_EXTERNAL: readonly string[] = ["neutral", "smiling", "serious", "surprised"];
+const EMOTION_INTERNAL: Record<string, Emotion> = {
+  neutral: "neutral",
+  smiling: "smile",
+  serious: "serious",
+  surprised: "surprise",
+};
+
 type AttrKey = Exclude<keyof FaceParams, "seed">;
+type ChipOption = { value: string; label: string; internal: string };
 
-function Chip({
-  attr,
-  value,
+function ChipField({
+  inputId,
   label,
-  active,
-  onPick,
-}: {
-  attr: AttrKey;
-  value: string;
-  label: string;
-  active: boolean;
-  onPick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      className={"chip" + (active ? " is-on" : "")}
-      data-attr={attr}
-      data-value={value}
-      aria-pressed={active}
-      onClick={onPick}
-    >
-      {label}
-    </button>
-  );
-}
-
-function ChipRow({
-  attr,
-  ariaLabel,
-  values,
-  labels,
+  options,
   current,
   onPick,
 }: {
-  attr: AttrKey;
-  ariaLabel: string;
-  values: readonly string[];
-  labels: Record<string, string>;
+  inputId: string;
+  label: string;
+  options: ReadonlyArray<ChipOption>;
   current: string;
-  onPick: (attr: AttrKey, value: string) => void;
+  onPick: (internal: string) => void;
 }) {
   return (
-    <div className="chip-group" role="group" aria-label={ariaLabel}>
-      {values.map((value) => (
-        <Chip
-          key={value}
-          attr={attr}
-          value={value}
-          label={labels[value] ?? value}
-          active={current === value}
-          onPick={() => onPick(attr, value)}
-        />
-      ))}
+    <div className="field">
+      <span className="field-label">{label}</span>
+      <div className="chip-group" role="radiogroup" aria-label={label} data-tool-input={inputId}>
+        {options.map((option) => (
+          <label key={option.value} className={"chip" + (current === option.internal ? " is-on" : "")}>
+            <input
+              type="radio"
+              className="chip-input"
+              name={`aifg-${inputId}`}
+              value={option.value}
+              checked={current === option.internal}
+              onChange={() => onPick(option.internal)}
+            />
+            {option.label}
+          </label>
+        ))}
+      </div>
     </div>
   );
 }
@@ -125,9 +119,12 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
     };
   }, [face]);
 
-  const setAttr = (attr: AttrKey, value: string) => {
-    setFace((f) => ({ ...f, [attr]: value }) as FaceParams);
-  };
+  const pick =
+    (attr: AttrKey) =>
+    (internal: string) => {
+      setError(null);
+      setFace((f) => ({ ...f, [attr]: internal }) as FaceParams);
+    };
 
   const randomize = () => {
     setError(null);
@@ -146,23 +143,59 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
     }
   };
 
-  const ageIndex = AGE_ORDER.indexOf(face.age);
+  const sexOptions: ChipOption[] = (["female", "male"] as Sex[]).map((value) => ({
+    value,
+    label: strings.sex[value],
+    internal: value,
+  }));
+  const ageOptions: ChipOption[] = AGE_ORDER.map((band) => ({
+    value: AGE_RANGES[band],
+    label: strings.ageBands[band],
+    internal: band,
+  }));
+  const ethnicityOptions: ChipOption[] = (Object.keys(ETHNICITY_CAPTIONS) as Ethnicity[]).map(
+    (value) => ({
+      value: ETHNICITY_CAPTIONS[value],
+      label: strings.ethnicity[value],
+      internal: value,
+    }),
+  );
+  const eyeColorOptions: ChipOption[] = EYE_COLORS.map((value) => ({
+    value,
+    label: strings.eyeColor[value],
+    internal: value,
+  }));
+  const hairColorOptions: ChipOption[] = HAIR_COLORS.map((value) => ({
+    value,
+    label: strings.hairColor[value],
+    internal: value,
+  }));
+  const hairLengthOptions: ChipOption[] = HAIR_LENGTHS.map((value) => ({
+    value,
+    label: strings.hairLength[value],
+    internal: value,
+  }));
+  const emotionOptions: ChipOption[] = EMOTION_EXTERNAL.map((value) => ({
+    value,
+    label: strings.emotion[EMOTION_INTERNAL[value] ?? "neutral"],
+    internal: EMOTION_INTERNAL[value] ?? "neutral",
+  }));
 
   return (
     <section
       className="tool"
       id="tool"
       data-capability="face-generator"
-      data-operation="generate"
-      data-state={ready ? "ready" : "empty"}
+      data-operation="tool-spec"
+      data-state={ready ? "result" : "empty"}
       aria-label={strings.toolLabel}
     >
       <div className="tool-body">
-        <figure
-          className="face-stage"
-          data-face-frame
-          data-state={ready ? "ready" : "empty"}
-        >
+        <figure className="face-stage" data-face-frame data-state={ready ? "ready" : "empty"}>
+          <span className="stage-corner stage-corner-tl" aria-hidden />
+          <span className="stage-corner stage-corner-tr" aria-hidden />
+          <span className="stage-corner stage-corner-bl" aria-hidden />
+          <span className="stage-corner stage-corner-br" aria-hidden />
           <canvas
             ref={canvasRef}
             className="face-canvas"
@@ -171,118 +204,83 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
             width={680}
             height={800}
           />
-          <figcaption data-parse>{faceCaption(face)}</figcaption>
+          <figcaption className="face-caption" data-parse data-tool-output>
+            {faceCaption(face)}
+          </figcaption>
         </figure>
 
         <div className="tool-controls">
-          <div className="field">
-            <span className="field-label" id="aifg-sex-label">{strings.sexLabel}</span>
-            <ChipRow
-              attr="sex"
-              ariaLabel={strings.sexLabel}
-              values={["female", "male"]}
-              labels={strings.sex as unknown as Record<string, string>}
-              current={face.sex}
-              onPick={setAttr}
-            />
-          </div>
-
-          <div className="field slider-field">
-            <label className="field-label" htmlFor="aifg-age">{strings.ageLabel}</label>
-            <div className="slider-row">
-              <input
-                type="range"
-                id="aifg-age"
-                min={0}
-                max={3}
-                step={1}
-                value={ageIndex}
-                aria-valuetext={strings.ageBands[face.age]}
-                onChange={(e) => setAttr("age", AGE_ORDER[Number(e.target.value)] ?? "young-adult")}
-              />
-              <output className="slider-val" htmlFor="aifg-age">{AGE_RANGES[face.age]}</output>
-            </div>
-          </div>
-
-          <div className="field">
-            <span className="field-label">{strings.ethnicityLabel}</span>
-            <ChipRow
-              attr="ethnicity"
-              ariaLabel={strings.ethnicityLabel}
-              values={["african", "east-asian", "south-asian", "latin", "european", "middle-eastern"]}
-              labels={strings.ethnicity as unknown as Record<string, string>}
-              current={face.ethnicity}
-              onPick={setAttr}
-            />
-          </div>
-
-          <div className="field">
-            <span className="field-label">{strings.eyeColorLabel}</span>
-            <ChipRow
-              attr="eyeColor"
-              ariaLabel={strings.eyeColorLabel}
-              values={["brown", "blue", "green", "hazel", "grey"]}
-              labels={strings.eyeColor as unknown as Record<string, string>}
-              current={face.eyeColor}
-              onPick={setAttr}
-            />
-          </div>
-
-          <details className="more-options">
-            <summary>{strings.moreOptions}</summary>
-            <div className="field">
-              <span className="field-label">{strings.hairColorLabel}</span>
-              <ChipRow
-                attr="hairColor"
-                ariaLabel={strings.hairColorLabel}
-                values={["black", "brown", "blonde", "red", "grey", "white"]}
-                labels={strings.hairColor as unknown as Record<string, string>}
-                current={face.hairColor}
-                onPick={setAttr}
-              />
-            </div>
-            <div className="field">
-              <span className="field-label">{strings.hairLengthLabel}</span>
-              <ChipRow
-                attr="hairLength"
-                ariaLabel={strings.hairLengthLabel}
-                values={["short", "medium", "long"]}
-                labels={strings.hairLength as unknown as Record<string, string>}
-                current={face.hairLength}
-                onPick={setAttr}
-              />
-            </div>
-            <div className="field">
-              <span className="field-label">{strings.emotionLabel}</span>
-              <ChipRow
-                attr="emotion"
-                ariaLabel={strings.emotionLabel}
-                values={["neutral", "smile", "serious", "surprise"]}
-                labels={strings.emotion as unknown as Record<string, string>}
-                current={face.emotion}
-                onPick={setAttr}
-              />
-            </div>
-          </details>
-
-          <div className="tool-actions">
-            <button type="button" className="btn-secondary" onClick={randomize}>
-              {strings.randomFace}
-            </button>
-            <button
-              type="button"
-              className="btn-primary"
-              data-tool-action="primary"
-              onClick={download}
-              aria-busy={busy || undefined}
-            >
-              {busy ? strings.downloading : strings.downloadPng}
-            </button>
-          </div>
-          {error ? (
-            <p className="tool-status" role="status">{error}</p>
-          ) : null}
+          <ChipField
+            inputId="sex"
+            label={strings.sexLabel}
+            options={sexOptions}
+            current={face.sex}
+            onPick={pick("sex")}
+          />
+          <ChipField
+            inputId="age-band"
+            label={strings.ageLabel}
+            options={ageOptions}
+            current={face.age}
+            onPick={pick("age")}
+          />
+          <ChipField
+            inputId="ethnicity"
+            label={strings.ethnicityLabel}
+            options={ethnicityOptions}
+            current={face.ethnicity}
+            onPick={pick("ethnicity")}
+          />
+          <ChipField
+            inputId="eye-color"
+            label={strings.eyeColorLabel}
+            options={eyeColorOptions}
+            current={face.eyeColor}
+            onPick={pick("eyeColor")}
+          />
+          <ChipField
+            inputId="hair-color"
+            label={strings.hairColorLabel}
+            options={hairColorOptions}
+            current={face.hairColor}
+            onPick={pick("hairColor")}
+          />
+          <ChipField
+            inputId="hair-length"
+            label={strings.hairLengthLabel}
+            options={hairLengthOptions}
+            current={face.hairLength}
+            onPick={pick("hairLength")}
+          />
+          <ChipField
+            inputId="emotion"
+            label={strings.emotionLabel}
+            options={emotionOptions}
+            current={face.emotion}
+            onPick={pick("emotion")}
+          />
         </div>
+      </div>
+
+      <div className="tool-actions capability-actions">
+        <button type="button" className="btn-secondary" data-random onClick={randomize}>
+          {strings.randomFace}
+        </button>
+        <button
+          type="button"
+          className="btn-primary primary"
+          data-tool-action="primary"
+          data-download
+          onClick={download}
+          aria-busy={busy || undefined}
+        >
+          {busy ? strings.downloading : strings.downloadPng}
+        </button>
+        {error ? (
+          <p className="tool-status" role="status">
+            {error}
+          </p>
+        ) : null}
       </div>
     </section>
   );
