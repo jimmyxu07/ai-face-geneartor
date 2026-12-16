@@ -1,0 +1,33 @@
+{
+  "title": "Cookie Policy – AI Face Geneartor",
+  "description": "How AI Face Geneartor uses cookies and browser storage: what the tool keeps on your device and what the payment provider sets.",
+  "h1": "Cookie Policy",
+  "heroText": "What this site stores in your browser, and why.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What the site sets",
+      "body": "The free tool keeps your current attribute settings in your browser so a reload does not lose them. This storage stays on your device and holds no personal identity data."
+    },
+    {
+      "id": "third-party",
+      "title": "What third parties set",
+      "body": "Stripe, which processes payments, may set cookies needed to run checkout securely. The site does not run advertising or cross-site tracking cookies."
+    },
+    {
+      "id": "control",
+      "title": "Your control",
+      "body": "You can clear site data in your browser settings at any time. The free tool works with storage disabled; it simply forgets your last settings between visits."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Terms of Service – AI Face Geneartor",
+  "description": "The terms of AI Face Geneartor: what the service makes, what you may use the faces for, and what the site is not responsible for.",
+  "h1": "Terms of Service",
+  "heroText": "The rules for using AI Face Geneartor and the faces it makes.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "AI Face Geneartor makes photorealistic faces of people who do not exist: from sliders in your browser, from a text description matched against its tagged library, or as paid cloud generations. Every face shows a person who is not real. The faces are made by generative models of the kind research papers call gan faces."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not present a generated face as a real, named person, and do not use the images to deceive, harass, or for unlawful purposes. The site is independent and not affiliated with any studio, stock library or model provider named anywhere on it."
+    },
+    {
+      "id": "your-rights",
+      "title": "What you may do with the faces",
+      "body": "Faces you export are yours to use in your own projects, including commercial ones, subject to the acceptable-use rule above. Subscriptions renew until cancelled; packs are one-time purchases whose generations do not expire."
+    },
+    {
+      "id": "liability",
+      "title": "No warranty",
+      "body": "The service is provided as is. The site does not guarantee that a generated face is unique across all images ever produced, and is not liable for how you use the faces. Refund requests follow the [refund policy](/refund/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

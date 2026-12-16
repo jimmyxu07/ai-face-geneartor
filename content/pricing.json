@@ -1,0 +1,156 @@
+{
+  "title": "Pricing – AI Face Geneartor",
+  "description": "Plans for AI face generation: a free in-browser tool, monthly cloud generations from $9, or one-time packs that never expire. Compare Pro and Studio.",
+  "h1": "AI Face Geneartor pricing",
+  "heroText": "The face tool in your browser is a free face generator: sliders, a random face generator button and PNG downloads, with no sign-up. The paid plans sell cloud generations for higher-volume work, character faces for design projects and larger batches.",
+  "ctas": [
+    {
+      "label": "Start free in the browser",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every price below is what you pay today. A discount is shown beside it, never hidden.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The in-browser face tool: parameter sliders, a random button, and the faces you export download as standard PNG files. No account, no count."
+        },
+        {
+          "title": "Pro",
+          "body": "$4 for your first month, then $9/mo. New customers only, one per customer. 60 cloud generations a month, made on our server from your attribute settings."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$7.50/mo, save 17%, billed $90 yearly. The same 60 cloud generations a month at the lower rate."
+        },
+        {
+          "title": "Studio",
+          "body": "$29/mo. 250 cloud generations a month for heavier design and marketing work."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$24.17/mo, save 17%, billed $290 yearly. The same 250 cloud generations a month at the lower rate."
+        },
+        {
+          "title": "25 HD Faces Pack",
+          "body": "$12 once. 25 generations that never expire, not a monthly quota."
+        },
+        {
+          "title": "100 HD Faces Pack",
+          "body": "$39 once. 100 generations that never expire, for campaigns and face dataset builds."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The differences in one place.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Pro",
+          "Studio",
+          "Packs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Watermarks on downloads",
+              "None",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "plan-diff-watermark",
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "cta",
+      "title": "Ready when you are",
+      "body": "Secure checkout through Stripe. Cancel anytime; your plan stays active to the end of the paid period. Questions first? [Write to us](/contact/). Full terms are on the [refund policy](/refund/) page."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, as the terms state them. One competitor note: Generated Photos' face subscription lists no watermarks and commercial use at $199/year [as read on 14 Dec 2026](https://generated.photos/pricing); the plans here are priced for individuals and small teams."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do the paid generations come back every month?",
+      "answer": "Subscription generations reset at the start of each billing cycle. Pack generations never expire: a pack bought today still works next year, and packs are a one-time payment, not a subscription."
+    },
+    {
+      "question": "What happens when I cancel?",
+      "answer": "Cancelling stops the next charge. Your plan stays active until the end of the period you already paid for, and pack generations you bought separately stay yours."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refund requests go through the form on the contact page; the refund policy page states when one applies. Subscriptions can be cancelled anytime and remain active to the end of the paid period."
+    },
+    {
+      "question": "Do downloads carry a watermark?",
+      "answer": "No watermark: every face you export, free or paid, downloads as a plain PNG file. There is no paid-only image quality step on the download itself."
+    },
+    {
+      "question": "I need faces in bulk. Which plan?",
+      "answer": "For a fixed batch, the 100-pack is usually the cheapest route. For ongoing needs, compare Studio's monthly allowance with the per-face cost of packs. For training data rather than finished images, contact us and describe the set you need."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "AI Face Geneartor plans",
+    "description": "Cloud face generation plans: monthly and yearly subscriptions, one-time packs, and a free in-browser tool.",
+    "brand": {
+      "@type": "Brand",
+      "name": "AI Face Geneartor"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "category": "subscription"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "29.00",
+        "priceCurrency": "USD",
+        "category": "subscription"
+      },
+      {
+        "@type": "Offer",
+        "name": "25 HD Faces Pack",
+        "price": "12.00",
+        "priceCurrency": "USD",
+        "category": "one-time"
+      },
+      {
+        "@type": "Offer",
+        "name": "100 HD Faces Pack",
+        "price": "39.00",
+        "priceCurrency": "USD",
+        "category": "one-time"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Privacy Policy – AI Face Geneartor",
+  "description": "What AI Face Geneartor stores and does not: the free tool runs on your device, cloud generations send your input to the site's server, payments run through Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "How AI Face Geneartor handles your data, stated plainly.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-lane",
+      "title": "The free tool",
+      "body": "The free tool runs entirely on your own device. Your settings and the faces you export never leave your browser, and no file you make there is uploaded anywhere."
+    },
+    {
+      "id": "cloud-lane",
+      "title": "Paid generations",
+      "body": "A paid cloud generation sends the attribute settings you chose to the site's server so the face can be made there. That input is used to produce your result; it is not sold or shared with advertisers."
+    },
+    {
+      "id": "payments",
+      "title": "Payments and accounts",
+      "body": "Payments are processed by Stripe. Card details go to Stripe, not to this site. Buying a plan creates the account needed to use it; the site keeps the purchase record attached to the email you used at checkout."
+    },
+    {
+      "id": "contact-messages",
+      "title": "Messages you send",
+      "body": "Messages sent through the contact form are kept so they can be answered. To have yours deleted, say so in a reply or send a new message naming the request."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "If this policy changes materially, the change is dated on this page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

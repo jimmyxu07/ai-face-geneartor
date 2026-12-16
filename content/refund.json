@@ -1,0 +1,33 @@
+{
+  "title": "Refund Policy – AI Face Geneartor",
+  "description": "When AI Face Geneartor refunds a purchase, how to request one, and what cancelling a subscription does.",
+  "h1": "Refund Policy",
+  "heroText": "When a refund applies, and how to ask for one.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "when-refund",
+      "title": "When a refund applies",
+      "body": "If a purchase did not work as described, write through the [contact form](/contact/) within 14 days of the charge and it will be refunded. Charges for generations already delivered are refunded at the owner's discretion, and a charge made in error is always refunded in full."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel anytime. Cancelling stops the next charge; the plan stays active until the end of the period you paid for, and what is already delivered is not refunded. Pack purchases are one-time and their generations never expire."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Send one message with the email used at checkout and the date of the charge. Refunds go back through Stripe to the original payment method."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

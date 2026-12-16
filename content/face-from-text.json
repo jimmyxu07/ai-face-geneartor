@@ -1,0 +1,150 @@
+{
+  "title": "AI Face Geneartor from Text – Describe a Face",
+  "description": "Type a description like \"young woman, black hair, green eyes, smiling\" and get matching realistic faces, free to download as standard PNG files. No sign-up.",
+  "h1": "AI Face Geneartor from Text",
+  "heroText": "Type a plain-English description — \"young woman, black hair, green eyes, smiling\" — and this page parses it into face parameters, matches it against the site's tagged library, and shows the closest faces of people who do not exist. Every match downloads as a standard PNG, free, no sign-up, assembled on your device. If you would rather turn the dials yourself, the [slider tool](/) gives you direct control of every feature.",
+  "ctas": [
+    {
+      "label": "Describe a face",
+      "href": "/ai-face-generator-from-text/",
+      "primary": true
+    },
+    {
+      "label": "Try the slider tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "From sentence to face",
+      "body": "The parser reads your sentence, pulls out the attributes it understands, and searches the tagged face library. You get the closest matches as download-ready PNGs.",
+      "steps": [
+        {
+          "title": "Describe the face",
+          "body": "Write it the way you would say it out loud: age, sex, ethnicity, eye colour, hair color and length, and expression. Plain sentences work — there is no prompt syntax to learn."
+        },
+        {
+          "title": "Get the closest matches",
+          "body": "The tool compares your description against every tagged face in the library and shows the nearest matches first, so the top result is usually close enough to use."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "Pick a match and export it as a standard PNG. The file is made on your device and nothing you typed or downloaded is uploaded."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Descriptions that work",
+      "body": "Three sentences in, three downloads out — these are the kinds of descriptions the parser handles well.",
+      "items": [
+        {
+          "title": "\"young man, short black hair, brown eyes, serious\"",
+          "body": "A grounded lead character for a game portrait or a comic cover. Serious reads as a neutral, confident expression that suits both."
+        },
+        {
+          "title": "\"middle-aged woman, grey hair, green eyes, smiling\"",
+          "body": "A trustworthy face for a testimonial-style marketing visual or a landing-page quote, with no model release to arrange."
+        },
+        {
+          "title": "\"elderly man, white hair, blue eyes\"",
+          "body": "A calm senior character for a storyboard, an illustration reference or an educational scenario. Short sentences leave the parser nothing to misread."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this page will not do",
+      "body": "The text tool is honest about its edges, and knowing them gets you a better result.",
+      "items": [
+        {
+          "title": "It matches, it does not draw",
+          "body": "The page searches an existing tagged library rather than inventing a brand-new face from your words. For full control of every attribute, tune the sliders on the home tool instead."
+        },
+        {
+          "title": "Attributes it understands",
+          "body": "Sex, age band, ethnicity, eye colour, hair color and length, and emotion. Words outside that list — build, clothing, background — are ignored, so leave them out of the sentence."
+        },
+        {
+          "title": "No real people",
+          "body": "It cannot recreate a specific person, living or fictional, from a name or a description of them. That limit is what keeps the [commercial-use licence](/commercial-use/) clean for every download."
+        },
+        {
+          "title": "English descriptions",
+          "body": "The parser reads plain English reliably; sentences in other languages may not parse into attributes. Unlike ad-supported random-face sites that run on overloaded servers and stall for minutes ([Perchance AI Face Generator](https://perchance.org/ai-face-generator), read 2026-12-14), this library is served with the page itself."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "What visitors ask about the text tool."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to sign up or pay?",
+      "answer": "No for this page: describing a face and downloading the matches runs free in your browser with no account and no count. The only paid thing on this site is the HD option: it renders a tuned face in photorealistic HD, priced well under the $199-a-year commercial-use subscription Generated Photos charges (read 2026-12-14)."
+    },
+    {
+      "question": "How detailed can my description be?",
+      "answer": "Cover the attributes the parser knows: sex, age band, ethnicity, eye colour, hair color and length, and emotion. A sentence with just those parses cleanly; extra detail about pose, clothing or setting is dropped. If four attributes do not pin the face down, take the closest match and fine-tune it."
+    },
+    {
+      "question": "Where do the matched faces come from?",
+      "answer": "From the site's own tagged library of generated faces of people who do not exist. Each face is labelled with its attributes so the text search can rank matches. [How these AI faces are generated](/how-are-ai-faces-generated/) explains the process behind the library."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Face Geneartor from Text",
+        "url": "https://aifacegeneartoronline.com/ai-face-generator-from-text/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Describe a face in plain English and get the closest matches from a tagged library of generated faces, downloadable as PNG.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free text-description face matching and PNG download."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to sign up or pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Describing a face and downloading the matches runs free in your browser with no account and no count."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How detailed can my description be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cover sex, age band, ethnicity, eye colour, hair color and length, and emotion; extra detail about pose or clothing is dropped."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do the matched faces come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "From the site's tagged library of generated faces of people who do not exist."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

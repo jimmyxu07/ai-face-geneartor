@@ -1,0 +1,52 @@
+{
+  "title": "Contact AI Face Geneartor",
+  "description": "Reach AI Face Geneartor through the message form: report a wrong result, suggest a feature, or ask about billing and privacy.",
+  "h1": "Contact AI Face Geneartor",
+  "heroText": "AI Face Geneartor is an independent site run by its owner. Use the form below; every message reaches the owner directly.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One place for each kind of message, with what to include so it can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the description or attribute settings you entered and the result you expected, so the mismatch can be reproduced."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where the tool fell short. Feature requests shape what gets built next."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Include the email address used at checkout and roughly when the charge happened. Most billing answers are on the [pricing page](/pricing/) and its FAQ."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and the email used at checkout. What the site stores is described on the [privacy policy](/privacy/) page."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What the site cannot help with",
+      "body": "The site makes faces of people who do not exist. It cannot remove a face of a real person, restore or retouch your own photos, or advise on using generated images where a named person's likeness is claimed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact AI Face Geneartor",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor"
+    }
+  }
+}

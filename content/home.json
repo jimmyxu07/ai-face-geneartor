@@ -1,0 +1,175 @@
+{
+  "title": "AI Face Geneartor – Free, No Sign-Up",
+  "description": "Free AI face geneartor: realistic faces of people who don't exist. Tune age, eyes, hair and expression, then download a watermark-free PNG. No sign-up.",
+  "h1": "AI Face Geneartor",
+  "heroText": "This free AI face geneartor creates realistic faces of people who do not exist, right in your browser. Set the face parameters — sex, age band, ethnicity, eye colour, hair color and length, emotion — or press the random button and watch the face update as each slider moves. Download any face as a standard PNG: no sign-up, no watermark, no daily count. If you would rather describe a face in words, [the text version](/ai-face-generator-from-text/) matches your sentence against the same tagged library.",
+  "ctas": [
+    {
+      "label": "Make a face now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Describe a face in words",
+      "href": "/ai-face-generator-from-text/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What you control",
+      "body": "The generator on this page is the whole product, not a demo: every control below works before any account exists.",
+      "items": [
+        {
+          "title": "Face parameters",
+          "body": "Set sex, age band, ethnicity, eye colour, hair color and length, and emotion. The face re-renders the moment a slider moves, so tuning a character takes seconds instead of new searches."
+        },
+        {
+          "title": "Random button",
+          "body": "One click gives you a complete stranger and a starting point. Keep the features you like and adjust the rest with the sliders."
+        },
+        {
+          "title": "PNG download",
+          "body": "The face you settled on exports as a standard PNG that opens in any design tool. The picture is assembled on your device, so the file is yours the instant it appears."
+        },
+        {
+          "title": "Text descriptions",
+          "body": "Prefer words to sliders? [Describe a face](/ai-face-generator-from-text/) in plain English and the tool finds the closest matches in the same tagged library."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "What creators use it for",
+      "body": "Faces of people who do not exist solve one recurring problem: a picture of a real person always belongs to somebody. These are the jobs visitors bring here.",
+      "items": [
+        {
+          "title": "Ad and marketing visuals",
+          "body": "Generate a fresh face per campaign instead of licensing the same stock photos every competitor can buy, with no model release to chase and no per-image fee."
+        },
+        {
+          "title": "Game and comic characters",
+          "body": "Cast a whole roster quickly. The [tagged face library](/faces/) lets you browse by feature when you want to pick from finished faces rather than tune your own."
+        },
+        {
+          "title": "Fiction and role-play characters",
+          "body": "Writers use the sliders to fix a character's look before drafting, so the face stays consistent across chapters and reference sheets."
+        },
+        {
+          "title": "Profile pictures",
+          "body": "A presentable face for public accounts that is not a photo of you, downloaded in seconds and safe to post because nobody owns it."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Nothing leaves your device. The tagged face library ships with the site, and the picture is assembled in your browser.",
+      "steps": [
+        {
+          "title": "Pick or randomise",
+          "body": "Start with the random button or set the face parameters yourself. Every slider updates the face live, so you see the effect of each change immediately."
+        },
+        {
+          "title": "Fine-tune",
+          "body": "Adjust eye colour, hair color, length and emotion until the stranger looks right for your project. There is no wrong order — change one feature or all of them."
+        },
+        {
+          "title": "Download",
+          "body": "Export the finished face as a standard PNG straight from your browser. Nothing is uploaded, so the file never passes through a server."
+        },
+        {
+          "title": "Under the hood",
+          "body": "Curious about the method? [How these AI faces are generated](/how-are-ai-faces-generated/) explains where the faces in the library come from and why no two are the same person."
+        }
+      ]
+    },
+    {
+      "id": "license-summary",
+      "title": "Commercial use, in one paragraph",
+      "body": "Every face here belongs to someone who does not exist, so there is no rights holder to clear. The [commercial-use licence](/commercial-use/) covers ads, design layouts, marketing material, game characters and fiction, and it applies to the free browser faces as well as the paid ones. Unlike stock photos, where the same model can surface in a rival's campaign next month, each face comes from a parameter combination you chose. Subscription competitors charge heavily for the same access: [Generated Photos](https://generated.photos/pricing) sells commercial-use face downloads at $199 a year (read 2026-12-14). If you need sharper, photorealistic HD renders of a face you tuned, the [paid plans](/pricing/) add exactly that; the free generation on this page stays free."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Questions people ask before their first download."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these real people?",
+      "answer": "No. Every face is generated, and the person in the picture does not exist anywhere. No photograph of a real person appears on the site, which is exactly why the licence situation is simple: there is no one to recognise, no one to credit, and no one who could ask you to take the picture down."
+    },
+    {
+      "question": "Can I use the faces in paid client work?",
+      "answer": "Yes. The commercial-use licence covers client deliverables, ads, print, product packaging, games and fiction, and it applies from the free in-browser faces upward. The licence page lists the few things it does not cover, such as reselling the faces as face images themselves."
+    },
+    {
+      "question": "How realistic are the faces?",
+      "answer": "This page renders photorealistic faces of non-existent people at standard resolution, consistent across the whole tagged library. For higher-resolution work the paid plans render the same tuned face in HD. Browsing the [existing tagged library](/faces/) first is the fastest way to judge the quality yourself."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "AI Face Geneartor is an independent site run by its owner. It is not affiliated with any of the face libraries or design suites it mentions. If a result looks wrong or a feature you need is missing, write through the form on the [contact page](/contact/) and describe what you set and what you expected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Face Geneartor",
+        "url": "https://aifacegeneartoronline.com/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free AI face geneartor that creates realistic faces of people who do not exist, with face parameters, a random button and PNG download in the browser.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free browser-based face generation and PNG download."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are these real people?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every face is generated, and the person in the picture does not exist anywhere."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the faces in paid client work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The commercial-use licence covers client deliverables, ads, print, product packaging, games and fiction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How realistic are the faces?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The in-browser generation renders photorealistic faces of non-existent people at standard resolution; a paid option renders the same face in HD."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI Face Geneartor is an independent site run by its owner, not affiliated with the face libraries or design suites it mentions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
