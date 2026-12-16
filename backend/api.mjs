@@ -267,11 +267,13 @@ function clearSession() {
   return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 }
 
-// POST /api/render — the paid cloud-render lane: signed-in, metered per
-// account per month in usage_counters BEFORE any provider call, and the
-// provider's key degrades to the contract's 503 when the owner has not
-// connected it yet.
-async function render(env, request) {
+// POST /api/generate/hd — the paid cloud HD lane the backend contract names:
+// signed-in only, metered per account per month in usage_counters BEFORE any
+// provider call, generated on the plan's provider (OpenAI images, model
+// gpt-image-1) with the owner's key; the b64 PNG goes straight back to the
+// visitor and is never stored. While the owner has not connected the key the
+// route answers the contract's 503 openai_not_connected.
+async function generateHd(env, request) {
   let body;
   try {
     body = await request.json();
@@ -279,10 +281,11 @@ async function render(env, request) {
     return json({ error: "bad_request" }, 400);
   }
   const user = await currentUser(env, request);
-  if (!user) return json({ error: "sign_in_required" }, 401);
+  if (!user)
+    return json({ error: "auth_required", detail: "Sign in to use cloud HD generations.", next: "/pricing/" }, 401);
+  if (await rateLimited(env, request, "generate-hd", 10, 60)) return json({ error: "rate_limited" }, 429);
+  if (!env.OPENAI_API_KEY) return json({ error: "openai_not_connected", detail: "Cloud HD is not connected yet." }, 503);
   const tier = await tierFor(env, user.user_id);
-  if (!((tier.cloud_generations_per_month ?? 0) > 0)) return json({ error: "plan_upgrade_required" }, 403);
-  if (!env.REPLICATE_API_TOKEN) return json({ error: "replicate_not_connected" }, 503);
 
   const description = typeof body?.description === "string" ? body.description.trim().slice(0, 400) : "";
   const allowed = ["sex", "age_band", "ethnicity", "eye_color", "hair_color", "hair_length", "emotion"];
@@ -300,38 +303,40 @@ async function render(env, request) {
   ].filter(Boolean).join(", ");
   const prompt = [description || attrs, attrs, "photorealistic portrait photograph of one person, head and shoulders, natural skin texture, soft studio lighting, looking at the camera"].filter(Boolean).join(", ");
 
-  const limit = tier.cloud_generations_per_month;
+  const limit = tier.cloud_generations_per_month ?? 0;
   const used = await monthUsage(env, user.user_id);
-  if (used >= limit) return json({ error: "quota_exceeded" }, 429);
-  await bumpCounter(env, "", user.user_id, "render", monthKey());
+  if (limit <= 0 || used >= limit)
+    return json({ error: "quota_exhausted", detail: "This month's HD allowance is used up.", next: "/pricing/" }, 402);
+  await bumpCounter(env, "", user.user_id, "generate-hd", monthKey());
 
   try {
-    const res = await fetch("https://api.replicate.com/v1/models/black-forest-labs/flux-dev/predictions", {
+    const res = await fetch("https://api.openai.com/v1/images/generations", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`,
+        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
         "Content-Type": "application/json",
-        Prefer: "wait",
       },
-      body: JSON.stringify({ input: { prompt, aspect_ratio: "3:4", output_format: "png", safety_tolerance: 2 } }),
+      body: JSON.stringify({ model: "gpt-image-1", prompt, size: "1024x1024", quality: "high", n: 1 }),
     });
     if (!res.ok) {
       await env.DB.prepare(
         `UPDATE usage_counters SET count = MAX(0, count - 1)
-         WHERE visitor_id = '' AND account_id = ?1 AND route = 'render' AND period = ?2`
+         WHERE visitor_id = '' AND account_id = ?1 AND route = 'generate-hd' AND period = ?2`
       ).bind(user.user_id, monthKey()).run();
       return json({ error: "render_failed" }, 502);
     }
     const data = await res.json();
+    const b64 = data?.data?.[0]?.b64_json;
+    if (typeof b64 !== "string" || !b64) return json({ error: "render_failed" }, 502);
     return json({
-      id: typeof data.id === "string" ? data.id : crypto.randomUUID(),
-      status: typeof data.status === "string" ? data.status : "succeeded",
-      output_urls: Array.isArray(data.output) ? data.output.filter((u) => typeof u === "string") : null,
+      id: crypto.randomUUID(),
+      status: "succeeded",
+      b64_png: b64,
     });
   } catch {
     await env.DB.prepare(
       `UPDATE usage_counters SET count = MAX(0, count - 1)
-       WHERE visitor_id = '' AND account_id = ?1 AND route = 'render' AND period = ?2`
+       WHERE visitor_id = '' AND account_id = ?1 AND route = 'generate-hd' AND period = ?2`
     ).bind(user.user_id, monthKey()).run();
     return json({ error: "render_failed" }, 502);
   }
@@ -579,7 +584,7 @@ export async function handleApiRequest(request, env, ctx) {
     case "GET /api/auth/google/callback": response = await authCallback(env, request); break;
     case "GET /api/auth/me": response = await authMe(env, request); break;
     case "POST /api/auth/logout": response = await authLogout(env, request); break;
-    case "POST /api/render": response = await render(env, request); break;
+    case "POST /api/generate/hd": response = await generateHd(env, request); break;
     case "GET /api/pay/plan": response = await payPlan(env, request); break;
     case "GET /api/pay/checkout": response = await payCheckout(env, request); break;
     case "GET /api/pay/return": response = await payReturn(env, request); break;

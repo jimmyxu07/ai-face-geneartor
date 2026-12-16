@@ -1,7 +1,8 @@
-// components/native/ContactPage.tsx — the contact page, composed to the
-// approved drawing: the "what to write about" lead, then what helps us answer
-// beside what the site cannot help with, then the working message form.
-// Posting goes to the site's own Worker, which stores the message in D1.
+// components/native/ContactPage.tsx — the contact page composed to the
+// approved drawing: the working message form leads (the page's one primary
+// surface), the "what to write about" guide sits beside it, what the site
+// cannot help with closes the page. Posting goes to the site's own Worker,
+// which stores the message in the site's D1 database.
 
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
@@ -21,24 +22,23 @@ const content = docJson as {
 
 export default function ContactPage() {
   const strings = uiStringsFor(siteConfig.language);
-  const heroCta = content.ctas[0];
   const byId = (id: string) => content.sections.find((s) => s.id === id);
-  const writeUs = byId("write-us");
-  const include = byId("include");
+  const whatToWrite = byId("what-to-write");
   const limits = byId("limits");
-  const form = byId("form");
 
   return (
     <>
-      <SiteHeader config={siteConfig} />
+      <SiteHeader config={siteConfig} currentPath="/contact/" />
       <main id="main" className="page">
         <div className="doc-head">
           <h1>{content.h1}</h1>
-          {heroCta ? (
-            <p className="doc-ctas">
-              <a href={heroCta.href}>{heroCta.label}</a>
-            </p>
-          ) : null}
+          {(content.ctas ?? []).map((cta) =>
+            cta.href !== "/contact/" ? (
+              <p className="doc-ctas" key={cta.href}>
+                <a href={cta.href}>{cta.label}</a>
+              </p>
+            ) : null
+          )}
         </div>
         {content.heroText ? (
           <div className="hero-intro">
@@ -46,30 +46,38 @@ export default function ContactPage() {
           </div>
         ) : null}
 
-        {writeUs ? (
-          <section className="section section-lead" id={writeUs.id}>
-            <h2>{writeUs.title}</h2>
-            <p>{renderCopy(writeUs.body, "write-us-body")}</p>
-          </section>
-        ) : null}
-
         <div className="contact-row">
-          {[include, limits].map(
-            (section) =>
-              section ? (
-                <section className="contact-col" id={section.id} key={section.id}>
-                  <h2>{section.title}</h2>
-                  <p>{renderCopy(section.body, `${section.id}-body`)}</p>
-                </section>
-              ) : null
-          )}
+          <section
+            className="contact-col contact-form-section"
+            id="message-form"
+            aria-labelledby="message-form-title"
+          >
+            <h2 id="message-form-title">{strings.contact.formLabel}</h2>
+            <ContactForm strings={strings.contact} />
+          </section>
+
+          {whatToWrite ? (
+            <aside className="contact-col contact-guide" id={whatToWrite.id}>
+              <h2>{whatToWrite.title}</h2>
+              <p>{renderCopy(whatToWrite.body, "what-to-write-body")}</p>
+              {whatToWrite.items ? (
+                <ul className="guide-list">
+                  {whatToWrite.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <span>{renderCopy(item.body, `guide-${item.title}`)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </aside>
+          ) : null}
         </div>
 
-        {form ? (
-          <section className="section contact-form-section" id={form.id}>
-            <h2>{form.title}</h2>
-            <p>{renderCopy(form.body, "form-body")}</p>
-            <ContactForm strings={strings.contact} />
+        {limits ? (
+          <section className="section" id={limits.id}>
+            <h2>{limits.title}</h2>
+            <p>{renderCopy(limits.body, "limits-body")}</p>
           </section>
         ) : null}
       </main>

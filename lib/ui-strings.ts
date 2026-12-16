@@ -4,14 +4,17 @@
 // to client components as props; client components never import site config.
 
 import type {
-  AgeBand,
-  Emotion,
   Ethnicity,
   EyeColor,
   HairColor,
   HairLength,
   Sex,
 } from "./faces";
+
+// The generator's control values follow the tool spec exactly (lowercase slugs,
+// consolidated age bands); the renderer's own vocabulary lives in lib/faces.
+export type GeneratorAge = "0-17" | "18-29" | "30-44" | "45-59" | "60-plus";
+export type GeneratorEmotion = "neutral" | "smiling" | "serious" | "surprised";
 
 export type ChromeStrings = {
   skipToContent: string;
@@ -62,12 +65,12 @@ export type FaceGeneratorStrings = {
   downloading: string;
   downloadError: string;
   sex: Record<Sex, string>;
-  ageBands: Record<AgeBand, string>;
+  ageBands: Record<GeneratorAge, string>;
   ethnicity: Record<Ethnicity, string>;
   eyeColor: Record<EyeColor, string>;
   hairColor: Record<HairColor, string>;
   hairLength: Record<HairLength, string>;
-  emotion: Record<Emotion, string>;
+  emotion: Record<GeneratorEmotion, string>;
 };
 
 export type FaceFromTextStrings = {
@@ -135,13 +138,11 @@ const en: UiStrings = {
     downloadError: "The download failed in this browser. Try again, or use a different browser.",
     sex: { female: "Female", male: "Male" },
     ageBands: {
-      "0-2": "0–2",
-      "3-12": "3–12",
-      "13-17": "13–17",
+      "0-17": "0–17",
       "18-29": "18–29",
       "30-44": "30–44",
       "45-59": "45–59",
-      "60+": "60+",
+      "60-plus": "60+",
     },
     ethnicity: {
       "African": "African",
@@ -173,9 +174,9 @@ const en: UiStrings = {
     },
     emotion: {
       "neutral": "Neutral",
-      "smile": "Smile",
+      "smiling": "Smiling",
       "serious": "Serious",
-      "surprise": "Surprise",
+      "surprised": "Surprised",
     },
   },
   fromText: {
@@ -193,7 +194,7 @@ const en: UiStrings = {
     inputError: "Describe the face in a few words first, then press Find matching faces.",
     download: "Download PNG",
     downloading: "Preparing PNG…",
-    partialIntro: "No attributes recognised — showing the closest faces in the library instead.",
+    partialIntro: "Could not read a face from that description — showing the closest faces in the library instead.",
     closestLine: "The faces below are the closest matches in the tagged library.",
     idleHint: "Describe the face above, then press Find matching faces — the closest library faces appear here.",
     downloadError: "The download failed in this browser. Try again, or use a different browser.",

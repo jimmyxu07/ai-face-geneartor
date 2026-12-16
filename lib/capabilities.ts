@@ -46,7 +46,7 @@ export const capabilityContracts: CapabilityContract[] = [
     "states": {
       "idle": "The form waits with its fields empty.",
       "working": "A short 'Sending…' state on the submit button.",
-      "success": "The status line reads 'Message sent — we reply within two business days.'",
+      "success": "The status line reads 'Message stored — thank you. We usually reply within a few days.'",
       "error": "The status line names the field that is missing.",
       "empty": "The form is empty."
     },

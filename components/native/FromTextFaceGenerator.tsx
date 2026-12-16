@@ -80,7 +80,7 @@ export default function FromTextFaceGenerator({
       id="tool"
       data-capability="face-from-text"
       data-operation="tool-spec"
-      data-state={matches ? "result" : "empty"}
+      data-state={matches ? (matched ? "result" : "error") : "empty"}
       aria-label={strings.toolLabel}
     >
       <div className="ftt-form">
@@ -89,7 +89,7 @@ export default function FromTextFaceGenerator({
         </label>
         <textarea
           id="ftt-description"
-          data-tool-input="q"
+          data-tool-input="description"
           rows={3}
           placeholder={strings.placeholder}
           value={description}
@@ -149,7 +149,7 @@ export default function FromTextFaceGenerator({
       </div>
 
       {matches ? (
-        <div className="ftt-result" data-tool-output data-state="ready" aria-live="polite">
+        <div className="ftt-result" data-tool-output data-state={matched ? "ready" : "error"} aria-live="polite">
           <p className="ftt-parse" data-parse>
               {matched ? (
                 <>

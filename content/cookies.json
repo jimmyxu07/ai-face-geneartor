@@ -1,33 +1,25 @@
 {
-  "title": "Cookie Policy – AI Face Geneartor",
-  "description": "How AI Face Geneartor uses cookies and browser storage: what the tool keeps on your device and what the payment provider sets.",
+  "title": "Cookie Policy — AI Face Geneartor",
+  "description": "Cookie Policy for AI Face Geneartor: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "What this site stores in your browser, and why.",
+  "heroText": "This page states the cookie policy for AI Face Geneartor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What the site sets",
-      "body": "The free tool keeps your current attribute settings in your browser so a reload does not lose them. This storage stays on your device and holds no personal identity data."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "third-party",
-      "title": "What third parties set",
-      "body": "Stripe, which processes payments, may set cookies needed to run checkout securely. The site does not run advertising or cross-site tracking cookies."
-    },
-    {
-      "id": "control",
-      "title": "Your control",
-      "body": "You can clear site data in your browser settings at any time. The free tool works with storage disabled; it simply forgets your last settings between visits."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Geneartor"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-16"
   }
 }

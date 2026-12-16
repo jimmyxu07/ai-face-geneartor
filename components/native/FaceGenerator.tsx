@@ -4,12 +4,12 @@
 // visitor's own device — the face is drawn into a canvas, nothing is
 // uploaded. DOM contract the checks drive:
 //   - every attribute group is a radio group carrying data-tool-input with
-//     the tool-spec input id (sex, age-band, ethnicity, eye-color,
-//     hair-color, hair-length, emotion); each option is a native radio whose
-//     value is the tool-spec value string;
+//     the tool-spec input id (sex, age, ethnicity, eye-color, hair-color,
+//     hair-length, emotion); each option is a native radio whose value is
+//     the tool-spec value string (lowercase slugs, consolidated age bands);
 //   - [data-face-frame][data-state="ready"] appears within seconds of load
 //     and the canvas's pixels change after every chip press and Random;
-//   - the caption lives in figcaption[data-parse][data-tool-output].
+//   - the caption lives in figcaption[data-face-attrs][data-tool-output].
 //
 // The optional choices (hair colour, hair length, emotion) fold under the
 // "More options" disclosure, exactly as the approved comp draws it.
@@ -17,7 +17,6 @@
 import { useEffect, useRef, useState } from "react";
 import { drawFace, downloadFacePng } from "@/lib/face-export";
 import {
-  faceCaption,
   type AgeBand,
   type Emotion,
   type Ethnicity,
@@ -29,27 +28,108 @@ import {
 } from "@/lib/faces";
 import type { FaceGeneratorStrings } from "@/lib/ui-strings";
 
-const DEFAULT_FACE: FaceParams = {
+// The control values are the tool-spec value strings; the renderer's own
+// vocabulary lives in lib/faces, so a spec value is mapped to its renderer
+// form right before drawing.
+type SpecAge = "0-17" | "18-29" | "30-44" | "45-59" | "60-plus";
+type SpecEthnicity =
+  | "african"
+  | "east-asian"
+  | "south-asian"
+  | "latino"
+  | "european"
+  | "middle-eastern";
+type SpecEmotion = "neutral" | "smiling" | "serious" | "surprised";
+
+type SpecFace = {
+  sex: Sex;
+  age: SpecAge;
+  ethnicity: SpecEthnicity;
+  eyeColor: EyeColor;
+  hairColor: HairColor;
+  hairLength: HairLength;
+  emotion: SpecEmotion;
+  seed: number;
+};
+
+const DEFAULT_FACE: SpecFace = {
   sex: "female",
   age: "18-29",
-  ethnicity: "European",
+  ethnicity: "european",
   eyeColor: "green",
   hairColor: "brown",
   hairLength: "long",
-  emotion: "smile",
+  emotion: "smiling",
   seed: 101,
 };
 
-// The radio values are the tool-spec value strings; the chip labels are the
-// display forms ("18–29") from the strings table.
-const AGE_ORDER: readonly AgeBand[] = ["0-2", "3-12", "13-17", "18-29", "30-44", "45-59", "60+"];
-const ETHNICITY_ORDER: readonly Ethnicity[] = ["African", "East Asian", "South Asian", "Latino", "European", "Middle Eastern"];
+const AGE_ORDER: readonly SpecAge[] = ["0-17", "18-29", "30-44", "45-59", "60-plus"];
+const ETHNICITY_ORDER: readonly SpecEthnicity[] = [
+  "african",
+  "east-asian",
+  "south-asian",
+  "latino",
+  "european",
+  "middle-eastern",
+];
 const EYE_COLORS: readonly EyeColor[] = ["brown", "blue", "green", "hazel", "grey"];
 const HAIR_COLORS: readonly HairColor[] = ["black", "brown", "blonde", "red", "grey"];
 const HAIR_LENGTHS: readonly HairLength[] = ["short", "medium", "long"];
-const EMOTIONS: readonly Emotion[] = ["neutral", "smile", "serious", "surprise"];
+const EMOTION_ORDER: readonly SpecEmotion[] = ["neutral", "smiling", "serious", "surprised"];
 
-type AttrKey = Exclude<keyof FaceParams, "seed">;
+const ETHNICITY_TO_ENGINE: Record<SpecEthnicity, Ethnicity> = {
+  "african": "African",
+  "east-asian": "East Asian",
+  "south-asian": "South Asian",
+  "latino": "Latino",
+  "european": "European",
+  "middle-eastern": "Middle Eastern",
+};
+const EMOTION_TO_ENGINE: Record<SpecEmotion, Emotion> = {
+  "neutral": "neutral",
+  "smiling": "smile",
+  "serious": "serious",
+  "surprised": "surprise",
+};
+
+// "0–17" renders as a child inside that band, chosen by the seed; the caption
+// says "0–17", which the drawn face sits within. The other consolidated band
+// is "60-plus" → "60+".
+function engineAge(age: SpecAge, seed: number): AgeBand {
+  if (age === "0-17") {
+    const childBands: readonly AgeBand[] = ["0-2", "3-12", "13-17"];
+    return childBands[seed % childBands.length];
+  }
+  if (age === "60-plus") return "60+";
+  return age;
+}
+
+function engineFace(face: SpecFace): FaceParams {
+  return {
+    sex: face.sex,
+    seed: face.seed,
+    age: engineAge(face.age, face.seed),
+    ethnicity: ETHNICITY_TO_ENGINE[face.ethnicity],
+    eyeColor: face.eyeColor,
+    hairColor: face.hairColor,
+    hairLength: face.hairLength,
+    emotion: EMOTION_TO_ENGINE[face.emotion],
+  };
+}
+
+// The readout under the face: the chosen values in their display forms, so
+// what a visitor picked is exactly what the caption says.
+function specCaption(face: SpecFace, strings: FaceGeneratorStrings): string {
+  return [
+    face.sex,
+    strings.ageBands[face.age],
+    strings.ethnicity[ETHNICITY_TO_ENGINE[face.ethnicity]],
+    `${strings.hairColor[face.hairColor].toLowerCase()} hair`,
+    `${strings.eyeColor[face.eyeColor].toLowerCase()} eyes`,
+    strings.emotion[face.emotion].toLowerCase(),
+  ].join(", ");
+}
+
 type ChipOption = { value: string; label: string };
 
 function ChipField({
@@ -88,7 +168,7 @@ function ChipField({
 }
 
 export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrings }) {
-  const [face, setFace] = useState<FaceParams>(DEFAULT_FACE);
+  const [face, setFace] = useState<SpecFace>(DEFAULT_FACE);
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -98,7 +178,7 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
     const canvas = canvasRef.current;
     if (!canvas) return;
     let cancelled = false;
-    drawFace(canvas, face)
+    drawFace(canvas, engineFace(face))
       .then(() => {
         if (cancelled) return;
         // Restart the redraw animation so the change is visible, not a flicker.
@@ -116,10 +196,10 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
   }, [face]);
 
   const pick =
-    (attr: AttrKey) =>
+    (attr: Exclude<keyof SpecFace, "seed">) =>
     (value: string) => {
       setError(null);
-      setFace((f) => ({ ...f, [attr]: value }) as FaceParams);
+      setFace((f) => ({ ...f, [attr]: value }) as SpecFace);
     };
 
   const randomize = () => {
@@ -131,7 +211,7 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
     setBusy(true);
     setError(null);
     try {
-      await downloadFacePng(face, `ai-face-${face.seed.toString(36)}.png`);
+      await downloadFacePng(engineFace(face), `ai-face-${face.seed.toString(36)}.png`);
     } catch {
       setError(strings.downloadError);
     } finally {
@@ -149,7 +229,7 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
   }));
   const ethnicityOptions: ChipOption[] = ETHNICITY_ORDER.map((value) => ({
     value,
-    label: strings.ethnicity[value],
+    label: strings.ethnicity[ETHNICITY_TO_ENGINE[value]],
   }));
   const eyeColorOptions: ChipOption[] = EYE_COLORS.map((value) => ({
     value,
@@ -163,7 +243,7 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
     value,
     label: strings.hairLength[value],
   }));
-  const emotionOptions: ChipOption[] = EMOTIONS.map((value) => ({
+  const emotionOptions: ChipOption[] = EMOTION_ORDER.map((value) => ({
     value,
     label: strings.emotion[value],
   }));
@@ -191,8 +271,8 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
             width={680}
             height={800}
           />
-          <figcaption className="face-caption" data-parse data-tool-output>
-            {faceCaption(face)}
+          <figcaption className="face-caption" data-face-attrs data-parse data-tool-output>
+            {specCaption(face, strings)}
           </figcaption>
         </figure>
 
@@ -205,7 +285,7 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
             onPick={pick("sex")}
           />
           <ChipField
-            inputId="age-band"
+            inputId="age"
             label={strings.ageLabel}
             options={ageOptions}
             current={face.age}

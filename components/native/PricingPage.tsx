@@ -1,10 +1,11 @@
-// components/native/PricingPage.tsx — the pricing page: the plans side by
-// side with the contract's prices, a monthly/yearly switch, one comparison
-// table and a billing FAQ. Sales are paused for this site (publicSalesAllowed
-// is false in lib/site-config.json), so no checkout control is rendered —
-// the free browser tool stays the one action.
+// components/native/PricingPage.tsx — the pricing page drawn to the approved
+// design: the Free card, the subscription column with the monthly/yearly
+// toggle, and the one-time packs as size rows with their per-face prices,
+// then the comparison table, the closing action and the billing FAQ. Sales
+// are paused for this site (publicSalesAllowed is false in
+// lib/site-config.json), so no checkout control is rendered — paid plans
+// carry a coming-soon chip and the free browser tool stays the one action.
 
-import { Fragment } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
 import { siteConfig } from "@/lib/site-config";
@@ -32,23 +33,37 @@ const content = docJson as {
   schema?: unknown;
 };
 
-type CardSpec = { index: number; figure: string; unit: string; was?: string; featured?: boolean; comingSoon?: boolean; free?: boolean };
+type CardSpec = {
+  index: number;
+  figure: string;
+  unit: string;
+  was?: string;
+  perFace?: string;
+  featured?: boolean;
+  comingSoon?: boolean;
+};
 
 // The big figures are the prices the pricing contract charges, split out of
 // the approved card copy so each plan reads at a glance.
+const FREE_CARD: CardSpec = { index: 0, figure: "$0", unit: "nothing to pay" };
+
 const MONTHLY_CARDS: CardSpec[] = [
-  { index: 0, figure: "$0", unit: "nothing to pay", free: true },
   { index: 1, figure: "$4", unit: "first month", was: "$9", featured: true, comingSoon: true },
-  { index: 3, figure: "$24", unit: "a month", comingSoon: true },
+  { index: 3, figure: "$29", unit: "a month", comingSoon: true },
 ];
 
 const YEARLY_CARDS: CardSpec[] = [
-  { index: 0, figure: "$0", unit: "nothing to pay", free: true },
   { index: 2, figure: "$7.50", unit: "a month", featured: true, comingSoon: true },
-  { index: 4, figure: "$20", unit: "a month", comingSoon: true },
+  { index: 4, figure: "$24.17", unit: "a month", comingSoon: true },
 ];
 
-const PACK_CARD: CardSpec = { index: 5, figure: "$29", unit: "once", comingSoon: true };
+// One-time packs as size rows: the contract's totals with the per-face price
+// each works out to ($12 / 25, $39 / 100). Sales are paused for this site, so
+// the rows carry the coming-soon chip, not a buy button.
+const PACKS: CardSpec[] = [
+  { index: 5, figure: "$12", unit: "once", perFace: "$0.48 per face", comingSoon: true },
+  { index: 6, figure: "$39", unit: "once", perFace: "$0.39 per face", comingSoon: true },
+];
 
 function planName(title: string): string {
   const dashAt = title.indexOf(" – ");
@@ -90,6 +105,7 @@ function PlanCard({
         {spec.was ? <s className="plan-was">{spec.was}</s> : null}
       </p>
       <p className="plan-unit">{spec.unit}</p>
+      {spec.perFace ? <p className="plan-unit">{spec.perFace}</p> : null}
       <div className="plan-body">{renderCopy(item.body, `plan-${spec.index}`)}</div>
       <div className="plan-cta-row">
         {ctaHref && ctaLabel ? (
@@ -106,15 +122,19 @@ function PlanCard({
 export default function PricingPage() {
   const strings = uiStringsFor(siteConfig.language);
   const plans = content.sections.find((section) => section.id === "plans");
+  const comparison = content.sections.find((section) => section.id === "comparison");
+  const table = comparison?.table;
+  const lastChecked = comparison?.lastCheckedAt;
+  const cta = content.sections.find((section) => section.id === "cta");
   const items = plans?.items ?? [];
-  const pack = items[5];
+  const byIndex = (index: number) => items[index];
+  const freeCta = content.ctas?.[0];
 
-  const cards = (specs: CardSpec[]) => (
-    <div className="plans-grid">
+  const cardSet = (specs: CardSpec[]) => (
+    <div className="plans-grid plans-sub">
       {specs.map((spec) => {
-        const item = items[spec.index];
+        const item = byIndex(spec.index);
         if (!item) return null;
-        const freeCta = content.ctas?.[0];
         return (
           <PlanCard
             key={item.title}
@@ -122,8 +142,6 @@ export default function PricingPage() {
             spec={spec}
             badge={strings.billing.popularBadge}
             chip={spec.comingSoon ? strings.billing.comingSoon : undefined}
-            ctaHref={spec.free ? freeCta?.href ?? "/" : undefined}
-            ctaLabel={spec.free ? freeCta?.label ?? strings.billing.freeCta : undefined}
           />
         );
       })}
@@ -143,110 +161,124 @@ export default function PricingPage() {
           </div>
         ) : null}
 
-        {content.sections.map((section) => {
-          if (section.id === "plans" && plans) {
-            return (
-              <section className="section" id={plans.id} key={section.id}>
-                <h2>{section.title}</h2>
-                <p>{renderCopy(section.body, "plans-body")}</p>
+        {plans ? (
+          <section className="section" id="plans">
+            <h2>{plans.title}</h2>
+            <p>{renderCopy(plans.body, "plans-body")}</p>
+            <div className="plans-cols">
+              <div className="plans-free">
+                {items[0] ? (
+                  <PlanCard
+                    item={items[0]}
+                    spec={FREE_CARD}
+                    ctaHref={freeCta?.href ?? "/"}
+                    ctaLabel={freeCta?.label ?? strings.billing.freeCta}
+                  />
+                ) : null}
+              </div>
+              <div className="plans-sub-col">
                 <BillingToggle
                   monthlyLabel={strings.billing.monthly}
                   yearlyLabel={strings.billing.yearly}
-                  monthly={cards(MONTHLY_CARDS)}
-                  yearly={cards(YEARLY_CARDS)}
+                  monthly={cardSet(MONTHLY_CARDS)}
+                  yearly={cardSet(YEARLY_CARDS)}
                 />
-                {pack ? (
-                  <div className="plans-grid pack-grid">
-                    <PlanCard item={pack} spec={PACK_CARD} chip={strings.billing.comingSoon} />
-                  </div>
-                ) : null}
-              </section>
-            );
-          }
-          if (section.id === "comparison" && section.table) {
-            return (
-              <section className="section" id={section.id} key={section.id}>
-                <h2>{section.title}</h2>
-                <p>{renderCopy(section.body, "comparison-body")}</p>
-                <div className="table-wrap">
-                  <table className="compare">
-                    <caption>{section.table.caption}</caption>
-                    <thead>
-                      <tr>
-                        {section.table.columns.map((column) => (
-                          <th key={column} scope="col">
-                            {column}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {section.table.rows.map((row, rowIndex) => (
-                        <tr
-                          key={row.cells[0] ?? rowIndex}
-                          className={rowIndex === 1 || rowIndex === 2 ? "is-featured" : undefined}
-                        >
-                          {row.cells.map((cell, cellIndex) =>
-                            cellIndex === 0 ? (
-                              <th key={cellIndex} scope="row">
-                                {cell}
-                              </th>
-                            ) : (
-                              <td key={cellIndex}>{cell}</td>
-                            ),
-                          )}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+              </div>
+              <div className="plans-packs">
+                <div className="pack-grid">
+                  {PACKS.map((spec) => {
+                    const item = byIndex(spec.index);
+                    if (!item) return null;
+                    return (
+                      <PlanCard
+                        key={item.title}
+                        item={item}
+                        spec={spec}
+                        chip={strings.billing.comingSoon}
+                      />
+                    );
+                  })}
                 </div>
-                {section.lastCheckedAt ? (
-                  <p className="table-checked">
-                    {strings.billing.checkedLine}{" "}
-                    <time dateTime={section.lastCheckedAt}>
-                      {formatDate(section.lastCheckedAt)}
-                    </time>
-                  </p>
-                ) : null}
-              </section>
-            );
-          }
-          if (section.id === "cta") {
-            return (
-              <Fragment key={section.id}>
-                {content.faq?.length ? (
-                  <section className="section" id="faq">
-                    <h2>{strings.billing.faqTitle}</h2>
-                    <div className="qa-list">
-                      {content.faq.map((entry) => (
-                        <details className="qa" key={entry.question}>
-                          <summary>{entry.question}</summary>
-                          <p>{renderCopy(entry.answer, `faq-${entry.question.slice(0, 12)}`)}</p>
-                        </details>
-                      ))}
-                    </div>
-                  </section>
-                ) : null}
-                <section className="closing" id={section.id}>
-                  <div className="closing-box">
-                    <h2>{section.title}</h2>
-                    <p>{renderCopy(section.body, "cta-body")}</p>
-                    <a className="btn-primary" href="/">
-                      {strings.billing.freeCta}
-                    </a>
-                  </div>
-                </section>
-              </Fragment>
-            );
-          }
-          return (
-            <section className="section" id={section.id} key={section.id}>
-              <h2>{section.title}</h2>
-              <p>{renderCopy(section.body, `${section.id}-body`)}</p>
-            </section>
-          );
-        })}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
+        {table ? (
+          <section className="section" id="comparison">
+            <h2>{comparison?.title}</h2>
+            <p>{renderCopy(comparison?.body ?? "", "comparison-body")}</p>
+            <div className="table-wrap">
+              <table className="compare">
+                <caption>{table.caption}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" />
+                    {table.columns.map((column) => (
+                      <th key={column} scope="col">
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((row, rowIndex) => (
+                    <tr key={row.cells[0] ?? rowIndex}>
+                      {row.cells.map((cell, cellIndex) =>
+                        cellIndex === 0 ? (
+                          <th key={cellIndex} scope="row">
+                            {cell}
+                          </th>
+                        ) : (
+                          <td key={cellIndex}>{cell}</td>
+                        ),
+                      )}
+                      {Array.from({
+                        length: Math.max(0, table.columns.length + 1 - row.cells.length),
+                      }).map((_, padIndex) => (
+                        <td key={`pad-${padIndex}`} />
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {lastChecked ? (
+              <p className="table-checked">
+                {strings.billing.checkedLine}{" "}
+                <time dateTime={lastChecked}>
+                  {formatDate(lastChecked)}
+                </time>
+              </p>
+            ) : null}
+          </section>
+        ) : null}
+
+        {cta ? (
+          <section className="closing" id={cta.id}>
+            <div className="closing-box">
+              <h2>{cta.title}</h2>
+              <p>{renderCopy(cta.body, "cta-body")}</p>
+              <a className="btn-primary" href={freeCta?.href ?? "/"}>
+                {freeCta?.label ?? strings.billing.freeCta}
+              </a>
+            </div>
+          </section>
+        ) : null}
+
+        {content.faq?.length ? (
+          <section className="section" id="faq">
+            <h2>{strings.billing.faqTitle}</h2>
+            <div className="qa-list">
+              {content.faq.map((entry) => (
+                <details className="qa" key={entry.question}>
+                  <summary>{entry.question}</summary>
+                  <p>{renderCopy(entry.answer, `faq-${entry.question.slice(0, 12)}`)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={siteConfig} />
     </>
