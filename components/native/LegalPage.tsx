@@ -33,7 +33,7 @@ export default function LegalPage({
         <div className="doc-head">
           <h1>{doc.h1 ?? doc.title}</h1>
         </div>
-        <div className="hero-intro">
+        <div className="hero-intro hero-intro-left">
           <p>{renderCopy(doc.heroText, "legal-hero")}</p>
         </div>
         {(doc.ctas ?? []).map((cta) => (

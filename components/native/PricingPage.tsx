@@ -11,7 +11,7 @@ import { renderCopy } from "@/lib/copy";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import docJson from "@/content/pricing.json";
-import BillingToggle from "./BillingToggle";
+import { BillingProvider, BillingSwitch, BillingCards } from "./BillingToggle";
 
 type Item = { title: string; body: string };
 type TableRow = { cells: string[] };
@@ -156,7 +156,7 @@ export default function PricingPage() {
           <h1>{content.h1}</h1>
         </div>
         {content.heroText ? (
-          <div className="hero-intro">
+          <div className="hero-intro hero-intro-left">
             <p>{renderCopy(content.heroText, "pricing-hero")}</p>
           </div>
         ) : null}
@@ -165,25 +165,30 @@ export default function PricingPage() {
           <section className="section" id="plans">
             <h2>{plans.title}</h2>
             <p>{renderCopy(plans.body, "plans-body")}</p>
-            <div className="plans-cols">
-              <div className="plans-free">
-                {items[0] ? (
-                  <PlanCard
-                    item={items[0]}
-                    spec={FREE_CARD}
-                    ctaHref={freeCta?.href ?? "/"}
-                    ctaLabel={freeCta?.label ?? strings.billing.freeCta}
-                  />
-                ) : null}
-              </div>
-              <div className="plans-sub-col">
-                <BillingToggle
+            <BillingProvider>
+              <div className="billing-row">
+                <BillingSwitch
                   monthlyLabel={strings.billing.monthly}
                   yearlyLabel={strings.billing.yearly}
-                  monthly={cardSet(MONTHLY_CARDS)}
-                  yearly={cardSet(YEARLY_CARDS)}
                 />
               </div>
+              <div className="plans-cols">
+                <div className="plans-free">
+                  {items[0] ? (
+                    <PlanCard
+                      item={items[0]}
+                      spec={FREE_CARD}
+                      ctaHref={freeCta?.href ?? "/"}
+                      ctaLabel={freeCta?.label ?? strings.billing.freeCta}
+                    />
+                  ) : null}
+                </div>
+                <div className="plans-sub-col">
+                  <BillingCards
+                    monthly={cardSet(MONTHLY_CARDS)}
+                    yearly={cardSet(YEARLY_CARDS)}
+                  />
+                </div>
               <div className="plans-packs">
                 <div className="pack-grid">
                   {PACKS.map((spec) => {
@@ -199,8 +204,9 @@ export default function PricingPage() {
                     );
                   })}
                 </div>
+                </div>
               </div>
-            </div>
+            </BillingProvider>
           </section>
         ) : null}
 

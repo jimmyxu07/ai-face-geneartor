@@ -41,7 +41,7 @@ export default function ContactPage() {
           )}
         </div>
         {content.heroText ? (
-          <div className="hero-intro">
+          <div className="hero-intro hero-intro-left">
             <p>{renderCopy(content.heroText, "contact-hero")}</p>
           </div>
         ) : null}

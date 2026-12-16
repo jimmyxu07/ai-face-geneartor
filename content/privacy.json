@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy – AI Face Geneartor",
-  "description": "What AI Face Geneartor stores and does not: the free tool runs on your device, cloud generations send your input to the site's server, payments run through Stripe.",
+  "description": "What AI Face Geneartor stores and does not: the free tool runs on your device, cloud generations send your input to the site's server, payments run through Waffo.",
   "h1": "Privacy Policy",
   "heroText": "How AI Face Geneartor handles your data, stated plainly.",
   "ctas": [],
@@ -18,7 +18,7 @@
     {
       "id": "payments",
       "title": "Payments and accounts",
-      "body": "Payments are processed by Stripe. Card details go to Stripe, not to this site. Buying a plan creates the account needed to use it; the site keeps the purchase record attached to the email you used at checkout."
+      "body": "Payments are processed by Waffo. Card details go to Waffo, not to this site. Buying a plan creates the account needed to use it; the site keeps the purchase record attached to the email you used at checkout."
     },
     {
       "id": "contact-messages",

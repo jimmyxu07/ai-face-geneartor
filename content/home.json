@@ -2,7 +2,7 @@
   "title": "AI Face Geneartor – Free, No Sign-Up",
   "description": "Free AI face geneartor: realistic faces of people who don't exist. Tune age, eyes, hair and expression, then download a watermark-free PNG. No sign-up.",
   "h1": "AI Face Geneartor",
-  "heroText": "This free AI face geneartor creates realistic faces of people who do not exist, right in your browser. Set the face parameters — sex, age band, ethnicity, eye colour, hair color and length, emotion — or press the random button and watch the face update as each slider moves. Download any face as a standard PNG: no sign-up, no watermark, no daily count. If you would rather describe a face in words, [the text version](/ai-face-generator-from-text/) matches your sentence against the same tagged library.",
+  "heroText": "This free AI face geneartor creates realistic faces of people who do not exist, right in your browser. Set the face parameters — sex, age band, ethnicity, eye colour, hair color and length, emotion — or press the random button and watch the face update as each choice lands. Download any face as a standard PNG: no sign-up, no watermark, no daily count. If you would rather describe a face in words, [the text version](/ai-face-generator-from-text/) matches your sentence against the same tagged library.",
   "ctas": [
     {
       "label": "Make a face now",
@@ -23,19 +23,19 @@
       "items": [
         {
           "title": "Face parameters",
-          "body": "Set sex, age band, ethnicity, eye colour, hair color and length, and emotion. The face re-renders the moment a slider moves, so tuning a character takes seconds instead of new searches."
+          "body": "Set sex, age band, ethnicity and eye colour as tagged chips, with hair colour, hair length and expression folded into a More options drawer. The face re-renders the moment a tag lands, so tuning a character takes seconds instead of new searches."
         },
         {
           "title": "Random button",
-          "body": "One click gives you a complete stranger and a starting point. Keep the features you like and adjust the rest with the sliders."
+          "body": "One click draws a complete stranger — a fresh combination of every attribute. Keep the features you like, change the rest with a click."
         },
         {
           "title": "PNG download",
-          "body": "The face you settled on exports as a standard PNG that opens in any design tool. The picture is assembled on your device, so the file is yours the instant it appears."
+          "body": "The face you settled on exports as a standard 680×800 PNG that opens in any design tool. The picture is assembled on your device, so the file is yours the instant it appears."
         },
         {
           "title": "Text descriptions",
-          "body": "Prefer words to sliders? [Describe a face](/ai-face-generator-from-text/) in plain English and the tool finds the closest matches in the same tagged library."
+          "body": "Prefer words to chips? [Describe a face](/ai-face-generator-from-text/) in plain English and the parser ranks the same tagged library for the closest matches."
         }
       ]
     },
@@ -50,11 +50,11 @@
         },
         {
           "title": "Game and comic characters",
-          "body": "Cast a whole roster quickly. The [tagged face library](/faces/) lets you browse by feature when you want to pick from finished faces rather than tune your own."
+          "body": "Cast a whole roster quickly. When you would rather pick from finished faces than tune your own, [describe the cast in words](/ai-face-generator-from-text/) and the parser ranks the tagged library for you."
         },
         {
           "title": "Fiction and role-play characters",
-          "body": "Writers use the sliders to fix a character's look before drafting, so the face stays consistent across chapters and reference sheets."
+          "body": "Writers use the tags to fix a character's look before drafting, so the face stays consistent across chapters and reference sheets. The caption under the face records the exact settings, so the same look can be rebuilt later."
         },
         {
           "title": "Profile pictures",
@@ -69,26 +69,26 @@
       "steps": [
         {
           "title": "Pick or randomise",
-          "body": "Start with the random button or set the face parameters yourself. Every slider updates the face live, so you see the effect of each change immediately."
+          "body": "Press the random button for a complete stranger, or set the attributes yourself. The face redraws the moment a tag changes, so you see each choice land immediately."
         },
         {
           "title": "Fine-tune",
-          "body": "Adjust eye colour, hair color, length and emotion until the stranger looks right for your project. There is no wrong order — change one feature or all of them."
+          "body": "Adjust eye colour, hair colour, length and expression until the stranger looks right for your project. There is no wrong order — change one feature or all of them."
         },
         {
           "title": "Download",
-          "body": "Export the finished face as a standard PNG straight from your browser. Nothing is uploaded, so the file never passes through a server."
+          "body": "Export the finished face as a standard 680×800 PNG straight from your browser. Nothing is uploaded, so the file never passes through a server."
         },
         {
           "title": "Under the hood",
-          "body": "Curious about the method? [How these AI faces are generated](/how-are-ai-faces-generated/) explains where the faces in the library come from and why no two are the same person."
+          "body": "Each portrait is drawn on your device from seeded geometry: the same attributes with the same seed always give the same face, which is why the caption under the picture doubles as a record of exactly how it was made."
         }
       ]
     },
     {
       "id": "license-summary",
       "title": "Commercial use, in one paragraph",
-      "body": "Every face here belongs to someone who does not exist, so there is no rights holder to clear. The [commercial-use licence](/commercial-use/) covers ads, design layouts, marketing material, game characters and fiction, and it applies to the free browser faces as well as the paid ones. Unlike stock photos, where the same model can surface in a rival's campaign next month, each face comes from a parameter combination you chose. Subscription competitors charge heavily for the same access: [Generated Photos](https://generated.photos/pricing) sells commercial-use face downloads at $199 a year (read 2026-12-14). If you need sharper, photorealistic HD renders of a face you tuned, the [paid plans](/pricing/) add exactly that; the free generation on this page stays free."
+      "body": "Every face here belongs to someone who does not exist, so there is no rights holder to clear. The [terms of service](/terms/) cover what you may use the faces for — ads, design layouts, marketing material, game characters and fiction — for the free browser faces as well as anything paid. Unlike stock photos, where the same model can surface in a rival's campaign next month, each face comes from a parameter combination you chose. Subscription competitors charge heavily for the same access: [Generated Photos](https://generated.photos/pricing) sells commercial-use face downloads at $199 a year (read 2026-12-14). A paid HD option for the same tuned faces is planned — [pricing](/pricing/) lists the launch prices — while the generation on this page stays free."
     },
     {
       "id": "faq",
@@ -103,11 +103,11 @@
     },
     {
       "question": "Can I use the faces in paid client work?",
-      "answer": "Yes. The commercial-use licence covers client deliverables, ads, print, product packaging, games and fiction, and it applies from the free in-browser faces upward. The licence page lists the few things it does not cover, such as reselling the faces as face images themselves."
+      "answer": "Yes. The faces are made to be used: client deliverables, ads, print, product packaging, games and fiction. The [terms of service](/terms/) state the few things they are not for, such as reselling the face images themselves."
     },
     {
       "question": "How realistic are the faces?",
-      "answer": "This page renders photorealistic faces of non-existent people at standard resolution, consistent across the whole tagged library. For higher-resolution work the paid plans render the same tuned face in HD. Browsing the [existing tagged library](/faces/) first is the fastest way to judge the quality yourself."
+      "answer": "Judge it yourself: the tool sits at the top of this page and every click is instant. Each face is a full-colour portrait drawn from the library's parameters at 680×800, watermark-free, and what you see in the preview is exactly what the download gives you."
     },
     {
       "question": "Who runs this site?",

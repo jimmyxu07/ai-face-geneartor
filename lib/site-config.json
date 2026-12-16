@@ -133,7 +133,7 @@
     "path": "/privacy/",
     "contentKey": "privacy",
     "title": "Privacy Policy – AI Face Geneartor",
-    "description": "What AI Face Geneartor stores and does not: the free tool runs on your device, cloud generations send your input to the site's server, payments run through Stripe.",
+    "description": "What AI Face Geneartor stores and does not: the free tool runs on your device, cloud generations send your input to the site's server, payments run through Waffo.",
     "index": true,
     "canonical": "/privacy/",
     "navLabel": "Privacy",

@@ -258,19 +258,21 @@ export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrin
       aria-label={strings.toolLabel}
     >
       <div className="tool-body">
-        <figure className="face-stage" data-face data-face-frame data-state={ready ? "ready" : "empty"}>
-          <span className="stage-corner stage-corner-tl" aria-hidden />
-          <span className="stage-corner stage-corner-tr" aria-hidden />
-          <span className="stage-corner stage-corner-bl" aria-hidden />
-          <span className="stage-corner stage-corner-br" aria-hidden />
-          <canvas
-            ref={canvasRef}
-            className="face-canvas"
-            role="img"
-            aria-label={strings.canvasLabel}
-            width={680}
-            height={800}
-          />
+        <figure className="face-figure" data-face data-face-frame data-state={ready ? "ready" : "empty"}>
+          <div className="face-stage">
+            <span className="stage-corner stage-corner-tl" aria-hidden />
+            <span className="stage-corner stage-corner-tr" aria-hidden />
+            <span className="stage-corner stage-corner-bl" aria-hidden />
+            <span className="stage-corner stage-corner-br" aria-hidden />
+            <canvas
+              ref={canvasRef}
+              className="face-canvas"
+              role="img"
+              aria-label={strings.canvasLabel}
+              width={680}
+              height={800}
+            />
+          </div>
           <figcaption className="face-caption" data-face-attrs data-parse data-tool-output>
             {specCaption(face, strings)}
           </figcaption>

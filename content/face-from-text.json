@@ -27,11 +27,11 @@
         },
         {
           "title": "Get the closest matches",
-          "body": "The tool compares your description against every tagged face in the library and shows the nearest matches first, so the top result is usually close enough to use."
+          "body": "The tool scores every tagged face in the library against your parsed attributes and shows the six nearest matches first, so the top result is usually close enough to use."
         },
         {
           "title": "Download the PNG",
-          "body": "Pick a match and export it as a standard PNG. The file is made on your device and nothing you typed or downloaded is uploaded."
+          "body": "Pick a match and export it as a standard PNG named after the face's seed. The file is made on your device and nothing you typed or downloaded is uploaded."
         }
       ]
     },
@@ -61,15 +61,15 @@
       "items": [
         {
           "title": "It matches, it does not draw",
-          "body": "The page searches an existing tagged library rather than inventing a brand-new face from your words. For full control of every attribute, tune the sliders on the home tool instead."
+          "body": "The page searches an existing tagged library rather than inventing a brand-new face from your words. For full control of every attribute, tune the tags on the home tool instead."
         },
         {
           "title": "Attributes it understands",
-          "body": "Sex, age band, ethnicity, eye colour, hair color and length, and emotion. Words outside that list — build, clothing, background — are ignored, so leave them out of the sentence."
+          "body": "Sex, age band, ethnicity, eye colour, hair colour and length, and emotion — with the everyday words that map to each: woman, guy, elderly, thirties, hazel eyes, buzz cut, shoulder-length, beaming, deadpan. Words outside that vocabulary — build, clothing, background — are ignored, so leave them out of the sentence."
         },
         {
           "title": "No real people",
-          "body": "It cannot recreate a specific person, living or fictional, from a name or a description of them. That limit is what keeps the [commercial-use licence](/commercial-use/) clean for every download."
+          "body": "It cannot recreate a specific person, living or fictional, from a name or a description of them. That limit is what keeps the [terms of service](/terms/) clean for every download."
         },
         {
           "title": "English descriptions",
@@ -86,15 +86,15 @@
   "faq": [
     {
       "question": "Do I need to sign up or pay?",
-      "answer": "No for this page: describing a face and downloading the matches runs free in your browser with no account and no count. The only paid thing on this site is the HD option: it renders a tuned face in photorealistic HD, priced well under the $199-a-year commercial-use subscription Generated Photos charges (read 2026-12-14)."
+      "answer": "No for this page: describing a face and downloading the matches runs free in your browser with no account and no count. A paid HD option is planned — the [pricing](/pricing/) page lists the launch prices — but nothing on this page is behind it."
     },
     {
       "question": "How detailed can my description be?",
-      "answer": "Cover the attributes the parser knows: sex, age band, ethnicity, eye colour, hair color and length, and emotion. A sentence with just those parses cleanly; extra detail about pose, clothing or setting is dropped. If four attributes do not pin the face down, take the closest match and fine-tune it."
+      "answer": "Cover the attributes the parser knows: sex, age band, ethnicity, eye colour, hair colour and length, and emotion. A sentence with just those parses cleanly; extra detail about pose, clothing or setting is dropped. If four attributes do not pin the face down, take the closest match and fine-tune it on the home tool."
     },
     {
       "question": "Where do the matched faces come from?",
-      "answer": "From the site's own tagged library of generated faces of people who do not exist. Each face is labelled with its attributes so the text search can rank matches. [How these AI faces are generated](/how-are-ai-faces-generated/) explains the process behind the library."
+      "answer": "From the site's own tagged library of generated faces of people who do not exist. Each face is labelled with its attributes so the search can rank matches, and each one is drawn on your device from the same seeded geometry the home tool uses."
     }
   ],
   "schema": {

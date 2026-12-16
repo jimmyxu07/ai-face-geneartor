@@ -1,8 +1,8 @@
 {
   "title": "Pricing – AI Face Geneartor",
-  "description": "Plans for AI face generation: a free in-browser tool, monthly cloud generations from $9, or one-time packs that never expire. Compare Pro and Studio.",
+  "description": "Plans for AI face generation: a free in-browser tool today, with monthly cloud generations from $9 and one-time packs coming soon. Compare Pro and Studio.",
   "h1": "AI Face Geneartor pricing",
-  "heroText": "The face tool in your browser is a free face generator: sliders, a random face generator button and PNG downloads, with no sign-up. The paid plans sell cloud generations for higher-volume work, character faces for design projects and larger batches.",
+  "heroText": "The face tool in your browser is a free face generator: attribute tags, a random face generator button and PNG downloads, with no sign-up. The paid plans will add cloud generations for higher-volume work, character faces for design projects and larger batches — coming soon.",
   "ctas": [
     {
       "label": "Start free in the browser",
@@ -10,23 +10,20 @@
       "primary": true
     },
     {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "label": "See the plans",
+      "href": "#plans",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every price below is what you pay today. A discount is shown beside it, never hidden.",
+      "body": "Prices below are the paid plans' launch prices, shown here so you can compare ahead of time; they switch on when checkout opens. Today the browser tool is free and unlimited.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The in-browser face tool: parameter sliders, a random button, and the faces you export download as standard PNG files. No account, no count."
+          "body": "$0. The in-browser face tool: parameter tags, a random button, and the faces you export download as standard PNG files. No account, no count."
         },
         {
           "title": "Pro",
@@ -70,6 +67,7 @@
             "cells": [
               "Watermarks on downloads",
               "None",
+              "None",
               "None"
             ],
             "status": "working",
@@ -83,7 +81,7 @@
     {
       "id": "cta",
       "title": "Ready when you are",
-      "body": "Secure checkout through Stripe. Cancel anytime; your plan stays active to the end of the paid period. Questions first? [Write to us](/contact/). Full terms are on the [refund policy](/refund/) page."
+      "body": "The paid plans are coming soon: prices switch on when checkout opens. Today's tool in the browser stays free — no card, no sign-up. Questions? [Write to us](/contact/). Terms live on the [terms](/terms/) page and the [refund policy](/refund/) page."
     },
     {
       "id": "faq",
