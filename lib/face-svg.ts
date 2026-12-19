@@ -12,6 +12,7 @@ const EYE_HEX: Record<EyeColor, string> = {
   "green": "#3F7D58",
   "hazel": "#8C6A3E",
   "grey": "#7D8A91",
+  "black": "#26201C",
 };
 
 const n = (v: number): number => Math.round(v * 10) / 10;

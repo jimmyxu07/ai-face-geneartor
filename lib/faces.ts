@@ -9,10 +9,10 @@
 export type Sex = "female" | "male";
 export type AgeBand = "0-2" | "3-12" | "13-17" | "18-29" | "30-44" | "45-59" | "60+";
 export type Ethnicity = "African" | "East Asian" | "South Asian" | "Latino" | "European" | "Middle Eastern";
-export type EyeColor = "brown" | "blue" | "green" | "hazel" | "grey";
+export type EyeColor = "brown" | "blue" | "green" | "hazel" | "grey" | "black";
 export type HairColor = "black" | "brown" | "blonde" | "red" | "grey" | "white";
 export type HairLength = "short" | "medium" | "long";
-export type Emotion = "neutral" | "smile" | "serious" | "surprise";
+export type Emotion = "neutral" | "smile" | "serious" | "surprise" | "sad" | "angry";
 
 export type FaceParams = {
   sex: Sex;
@@ -49,6 +49,8 @@ export const EMOTION_CAPTIONS: Record<Emotion, string> = {
   "smile": "smiling",
   "serious": "serious",
   "surprise": "surprised",
+  "sad": "sad",
+  "angry": "angry",
 };
 
 /** A face as the caption writes it: "female, 18–29, European, brown hair, green eyes, smiling". */
@@ -136,6 +138,7 @@ const EYES: Record<EyeColor, string> = {
   "brown": "#5C3A26",
   "blue": "#4E7FA8",
   "green": "#3F7D58",
+  "black": "#23262D",
   "hazel": "#8C6A3E",
   "grey": "#7D8A91",
 };

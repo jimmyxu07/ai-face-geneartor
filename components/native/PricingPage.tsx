@@ -55,8 +55,8 @@ const MONTHLY_CARDS: CardSpec[] = [
 ];
 
 const YEARLY_CARDS: CardSpec[] = [
-  { index: 2, figure: "$7.50", unit: "a month", featured: true, checkout: "pro-yearly", checkoutLabel: "Get Pro yearly" },
-  { index: 4, figure: "$24.17", unit: "a month", checkout: "studio-yearly", checkoutLabel: "Get Studio yearly" },
+  { index: 2, figure: "$7.50", unit: "a month", featured: true, checkout: "pro-annual", checkoutLabel: "Get Pro yearly" },
+  { index: 4, figure: "$24.17", unit: "a month", checkout: "studio-annual", checkoutLabel: "Get Studio yearly" },
 ];
 
 // One-time packs as size rows: the contract's totals with the per-face price
@@ -179,6 +179,14 @@ export default function PricingPage() {
                   monthlyLabel={strings.billing.monthly}
                   yearlyLabel={strings.billing.yearly}
                 />
+              </div>
+              <div className="billing-row billing-manage-row">
+                <p>
+                  {strings.billing.manageLine}{" "}
+                  <a href="/api/pay/portal" data-shipsite-billing-portal>
+                    {strings.billing.manageLink}
+                  </a>
+                </p>
               </div>
               <div className="plans-cols">
                 <div className="plans-free">

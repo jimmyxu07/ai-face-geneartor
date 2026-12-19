@@ -21,7 +21,7 @@
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "pro-yearly"
+      "product": "pro-annual"
     },
     {
       "label": "Get Studio",
@@ -35,7 +35,7 @@
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",
-      "product": "studio-yearly"
+      "product": "studio-annual"
     },
     {
       "label": "Buy 50 Renders Pack",
@@ -203,7 +203,7 @@
     },
     {
       "question": "Can I cancel a subscription anytime?",
-      "answer": "Yes. Cancel from your account page and the subscription stops renewing; you keep your full monthly render allowance until the end of the period you already paid for."
+      "answer": "Yes. Use the \"Manage or cancel your plan\" control on this page — it opens your billing portal — and the subscription stops renewing; you keep your full monthly render allowance until the end of the period you already paid for."
     },
     {
       "question": "How do refunds work?",

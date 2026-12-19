@@ -14,7 +14,7 @@ import type {
 // The generator's control values follow the tool spec exactly (lowercase slugs,
 // consolidated age bands); the renderer's own vocabulary lives in lib/faces.
 export type GeneratorAge = "0-17" | "18-29" | "30-44" | "45-59" | "60-plus";
-export type GeneratorEmotion = "neutral" | "smiling" | "serious" | "surprised";
+export type GeneratorEmotion = "neutral" | "smiling" | "sad" | "surprised" | "angry";
 
 export type ChromeStrings = {
   skipToContent: string;
@@ -52,6 +52,8 @@ export type BillingStrings = {
   comingSoon: string;
   faqTitle: string;
   checkedLine: string;
+  manageLine: string;
+  manageLink: string;
 };
 
 export type FaceGeneratorStrings = {
@@ -65,6 +67,8 @@ export type FaceGeneratorStrings = {
   hairLengthLabel: string;
   emotionLabel: string;
   moreOptions: string;
+  randomDone: string;
+  savedAs: string;
   randomFace: string;
   downloadPng: string;
   downloading: string;
@@ -146,6 +150,8 @@ const en: UiStrings = {
     hairLengthLabel: "Hair length",
     emotionLabel: "Emotion",
     moreOptions: "More options",
+    randomDone: "New face drawn — 6 tags randomized.",
+    savedAs: "Saved face.png · 680×800 PNG.",
     randomFace: "Random face",
     downloadPng: "Download PNG",
     downloading: "Preparing PNG…",
@@ -171,6 +177,7 @@ const en: UiStrings = {
       "blue": "Blue",
       "green": "Green",
       "hazel": "Hazel",
+      "black": "Black",
       "grey": "Grey",
     },
     hairColor: {
@@ -189,8 +196,9 @@ const en: UiStrings = {
     emotion: {
       "neutral": "Neutral",
       "smiling": "Smiling",
-      "serious": "Serious",
       "surprised": "Surprised",
+      "sad": "Sad",
+      "angry": "Angry",
     },
   },
   fromText: {
@@ -261,14 +269,16 @@ const en: UiStrings = {
     comingSoon: "Coming soon",
     faqTitle: "Billing questions",
     checkedLine: "Prices last checked",
+    manageLine: "Already on a paid plan?",
+    manageLink: "Manage or cancel your plan",
   },
   paid: {
     planNames: {
       free: "Free",
       pro: "Pro",
-      "pro-yearly": "Pro yearly",
+      "pro-annual": "Pro yearly",
       studio: "Studio",
-      "studio-yearly": "Studio yearly",
+      "studio-annual": "Studio yearly",
       "pack-50": "50-render pack",
       "pack-200": "200-render pack",
     },

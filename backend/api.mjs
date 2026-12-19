@@ -17,8 +17,8 @@ const YEAR_MS = 365 * 864e5;
 // The pricing contract's tier ids (content/pricing.json ctas). The contract
 // has no intro offer: the page and the checkout both charge $9 for Pro's
 // first month, so /api/pay/plan reports none.
-const PLAN_NAMES = { free: "Free", pro: "Pro", "pro-yearly": "Pro Yearly", studio: "Studio", "studio-yearly": "Studio Yearly", "pack-50": "50 Renders Pack", "pack-200": "200 Renders Pack" };
-const PLAN_ORDER = { free: 0, pro: 1, "pro-yearly": 2, studio: 3, "studio-yearly": 4, "pack-50": 5, "pack-200": 6 };
+const PLAN_NAMES = { free: "Free", pro: "Pro", "pro-annual": "Pro Yearly", studio: "Studio", "studio-annual": "Studio Yearly", "pack-50": "50 Renders Pack", "pack-200": "200 Renders Pack" };
+const PLAN_ORDER = { free: 0, pro: 1, "pro-annual": 2, studio: 3, "studio-annual": 4, "pack-50": 5, "pack-200": 6 };
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -443,8 +443,8 @@ async function payPlan(env, request) {
   }
   const rows = await env.DB.prepare(
     `SELECT id, price_usd, period, downloads_per_month, cloud_generations_per_month, hd_px
-     FROM pay_plans ORDER BY CASE id WHEN 'free' THEN 0 WHEN 'pro' THEN 1 WHEN 'pro-yearly' THEN 2
-     WHEN 'studio' THEN 3 WHEN 'studio-yearly' THEN 4 WHEN 'pack-50' THEN 5 WHEN 'pack-200' THEN 6 ELSE 7 END`
+     FROM pay_plans ORDER BY CASE id WHEN 'free' THEN 0 WHEN 'pro' THEN 1 WHEN 'pro-annual' THEN 2
+     WHEN 'studio' THEN 3 WHEN 'studio-annual' THEN 4 WHEN 'pack-50' THEN 5 WHEN 'pack-200' THEN 6 ELSE 7 END`
   ).all();
   const tiers = (rows.results ?? []).map((r) => ({
     id: r.id,

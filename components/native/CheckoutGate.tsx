@@ -1,9 +1,10 @@
 "use client";
 
-// The pricing page's buy control. A checkout link renders only while the
-// Worker reports its payment keys bound AND a store product mapped for the
-// tier — until then the visitor sees the coming-soon chip, never a control
-// that leads to a raw backend error. The Worker picks its keys by
+// The pricing page's buy control. The checkout link is part of the page's
+// HTML (server-rendered) so the plan's call to action is always there for a
+// visitor and a crawler alike; after hydration the Worker's /api/pay/status
+// decides whether it stays (keys bound AND a store product mapped for the
+// tier) or swaps to the coming-soon chip. The Worker picks its keys by
 // environment, so the same page shows working test checkouts on the preview
 // and, once the owner connects the live pair, live checkouts in production.
 
@@ -18,7 +19,7 @@ export default function CheckoutGate({
   label: string;
   chip: string;
 }) {
-  const [state, setState] = useState<"loading" | "ready" | "off">("loading");
+  const [state, setState] = useState<"ready" | "off">("ready");
 
   useEffect(() => {
     let alive = true;
