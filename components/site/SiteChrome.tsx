@@ -16,6 +16,8 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteEvents } from "@/components/SiteEvents";
+import { AccountArea } from "@/components/AccountArea";
+import PaidReturn from "@/components/site/PaidReturn";
 
 const CONTACT_PATH = "/contact/";
 
@@ -28,7 +30,8 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const current = currentPath ?? pathname ?? "/";
-  const strings = uiStringsFor(config.language).chrome;
+  const ui = uiStringsFor(config.language);
+  const strings = ui.chrome;
   const nav = config.nav;
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -86,11 +89,13 @@ export function SiteHeader({
             <Link className="header-cta" href="/" onClick={() => setOpen(false)}>
               {strings.headerCta}
             </Link>
+            <AccountArea planName={(id) => ui.paid.planNames[id] || id} />
             <button
               type="button"
               className="header-burger"
               aria-expanded={open}
               aria-controls="site-menu-drawer"
+              aria-label={open ? strings.closeMenu : strings.menu}
               onClick={() => setOpen((v) => !v)}
             >
               <span aria-hidden="true">{open ? "✕" : "☰"}</span>
@@ -114,6 +119,7 @@ export function SiteHeader({
               <Link className="menu-cta" href="/" onClick={() => setOpen(false)}>
                 {strings.headerCta}
               </Link>
+              <AccountArea layout="list" planName={(id) => ui.paid.planNames[id] || id} />
             </div>
           ) : null}
         </div>
@@ -123,7 +129,8 @@ export function SiteHeader({
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
-  const strings = uiStringsFor(config.language).chrome;
+  const ui = uiStringsFor(config.language);
+  const strings = ui.chrome;
   const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
@@ -155,6 +162,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <p>© {year} {config.brandName}. {strings.smallprint}</p>
       </div>
       <SiteEvents />
+      <PaidReturn strings={ui.paid} />
     </footer>
   );
 }

@@ -24,7 +24,7 @@ export default function ContactPage() {
   const strings = uiStringsFor(siteConfig.language);
   const byId = (id: string) => content.sections.find((s) => s.id === id);
   const whatToWrite = byId("what-to-write");
-  const limits = byId("limits");
+  const below = content.sections.filter((section) => section.id !== "what-to-write");
 
   return (
     <>
@@ -74,12 +74,27 @@ export default function ContactPage() {
           ) : null}
         </div>
 
-        {limits ? (
-          <section className="section" id={limits.id}>
-            <h2>{limits.title}</h2>
-            <p>{renderCopy(limits.body, "limits-body")}</p>
+        {below.map((section) => (
+          <section
+            className="section"
+            key={section.id}
+            id={section.id}
+            aria-labelledby={`${section.id}-title`}
+          >
+            <h2 id={`${section.id}-title`}>{section.title}</h2>
+            <p>{renderCopy(section.body, `${section.id}-body`)}</p>
+            {section.items ? (
+              <ul className="guide-list">
+                {section.items.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{renderCopy(item.body, `sec-${section.id}-${item.title.slice(0, 16)}`)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </section>
-        ) : null}
+        ))}
       </main>
       <SiteFooter config={siteConfig} />
     </>

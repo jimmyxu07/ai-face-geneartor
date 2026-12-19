@@ -29,14 +29,19 @@ export type ChromeStrings = {
 
 export type ContactStrings = {
   formLabel: string;
-  nameLabel: string;
   emailLabel: string;
   emailHint: string;
+  topicLabel: string;
+  topicPlaceholder: string;
+  topicOptions: { face: string; option: string; billing: string; privacy: string };
   messageLabel: string;
   send: string;
   sending: string;
   sent: string;
   error: string;
+  errEmail: string;
+  errTopic: string;
+  errMessage: string;
 };
 
 export type BillingStrings = {
@@ -107,6 +112,15 @@ export type UiStrings = {
   fromText: FaceFromTextStrings;
   contact: ContactStrings;
   billing: BillingStrings;
+  paid: PaidStrings;
+};
+
+export type PaidStrings = {
+  /** Tier id → display name, as the pricing contract writes them. */
+  planNames: Record<string, string>;
+  confirmed: (planName: string) => string;
+  failed: string;
+  dismiss: string;
 };
 
 const en: UiStrings = {
@@ -220,14 +234,24 @@ const en: UiStrings = {
   },
   contact: {
     formLabel: "Send a message",
-    nameLabel: "Your name (optional)",
     emailLabel: "Your email",
     emailHint: "We reply to this address.",
-    messageLabel: "Message",
+    topicLabel: "Topic",
+    topicPlaceholder: "Pick a topic",
+    topicOptions: {
+      face: "A face that looks wrong",
+      option: "A missing option",
+      billing: "Billing or a render pack",
+      privacy: "Privacy or deletion",
+    },
+    messageLabel: "Your message",
     send: "Send message",
     sending: "Sending…",
-    sent: "Message stored — thank you. We usually reply within a few days.",
+    sent: "Message sent — we reply within two working days.",
     error: "The message could not be stored. Please try again in a moment.",
+    errEmail: "Add your reply address.",
+    errTopic: "Pick a topic.",
+    errMessage: "Write your message.",
   },
   billing: {
     monthly: "Monthly",
@@ -237,6 +261,21 @@ const en: UiStrings = {
     comingSoon: "Coming soon",
     faqTitle: "Billing questions",
     checkedLine: "Prices last checked",
+  },
+  paid: {
+    planNames: {
+      free: "Free",
+      pro: "Pro",
+      "pro-yearly": "Pro yearly",
+      studio: "Studio",
+      "studio-yearly": "Studio yearly",
+      "pack-50": "50-render pack",
+      "pack-200": "200-render pack",
+    },
+    confirmed: (planName) => `Payment confirmed — ${planName} is active.`,
+    failed:
+      "The payment did not go through. Nothing was charged — you can start checkout again on the pricing page.",
+    dismiss: "Dismiss",
   },
 };
 

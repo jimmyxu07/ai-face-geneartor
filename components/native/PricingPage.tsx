@@ -1,10 +1,11 @@
 // components/native/PricingPage.tsx — the pricing page drawn to the approved
 // design: the Free card, the subscription column with the monthly/yearly
 // toggle, and the one-time packs as size rows with their per-face prices,
-// then the comparison table, the closing action and the billing FAQ. Sales
-// are paused for this site (publicSalesAllowed is false in
-// lib/site-config.json), so no checkout control is rendered — paid plans
-// carry a coming-soon chip and the free browser tool stays the one action.
+// then the comparison table, the closing action and the billing FAQ. Each
+// paid plan's buy control is a CheckoutGate: a checkout link only while the
+// Worker reports its payment keys bound and a store product mapped for the
+// tier, the coming-soon chip otherwise — never a control that leads to a
+// raw backend error.
 
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
@@ -12,6 +13,7 @@ import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import docJson from "@/content/pricing.json";
 import { BillingProvider, BillingSwitch, BillingCards } from "./BillingToggle";
+import CheckoutGate from "./CheckoutGate";
 
 type Item = { title: string; body: string };
 type TableRow = { cells: string[] };
@@ -37,10 +39,10 @@ type CardSpec = {
   index: number;
   figure: string;
   unit: string;
-  was?: string;
   perFace?: string;
   featured?: boolean;
-  comingSoon?: boolean;
+  checkout?: string;
+  checkoutLabel?: string;
 };
 
 // The big figures are the prices the pricing contract charges, split out of
@@ -48,21 +50,20 @@ type CardSpec = {
 const FREE_CARD: CardSpec = { index: 0, figure: "$0", unit: "nothing to pay" };
 
 const MONTHLY_CARDS: CardSpec[] = [
-  { index: 1, figure: "$4", unit: "first month", was: "$9", featured: true, comingSoon: true },
-  { index: 3, figure: "$29", unit: "a month", comingSoon: true },
+  { index: 1, figure: "$9", unit: "a month", featured: true, checkout: "pro", checkoutLabel: "Get Pro" },
+  { index: 3, figure: "$29", unit: "a month", checkout: "studio", checkoutLabel: "Get Studio" },
 ];
 
 const YEARLY_CARDS: CardSpec[] = [
-  { index: 2, figure: "$7.50", unit: "a month", featured: true, comingSoon: true },
-  { index: 4, figure: "$24.17", unit: "a month", comingSoon: true },
+  { index: 2, figure: "$7.50", unit: "a month", featured: true, checkout: "pro-yearly", checkoutLabel: "Get Pro yearly" },
+  { index: 4, figure: "$24.17", unit: "a month", checkout: "studio-yearly", checkoutLabel: "Get Studio yearly" },
 ];
 
 // One-time packs as size rows: the contract's totals with the per-face price
-// each works out to ($12 / 25, $39 / 100). Sales are paused for this site, so
-// the rows carry the coming-soon chip, not a buy button.
+// each works out to ($19 / 50, $59 / 200).
 const PACKS: CardSpec[] = [
-  { index: 5, figure: "$12", unit: "once", perFace: "$0.48 per face", comingSoon: true },
-  { index: 6, figure: "$39", unit: "once", perFace: "$0.39 per face", comingSoon: true },
+  { index: 5, figure: "$19", unit: "once", perFace: "$0.38 per face", checkout: "pack-50", checkoutLabel: "Buy 50 Renders Pack" },
+  { index: 6, figure: "$59", unit: "once", perFace: "$0.30 per face", checkout: "pack-200", checkoutLabel: "Buy 200 Renders Pack" },
 ];
 
 function planName(title: string): string {
@@ -96,13 +97,16 @@ function PlanCard({
   ctaHref?: string;
   ctaLabel?: string;
 }) {
+  const checkout =
+    spec.checkout && spec.checkoutLabel
+      ? { plan: spec.checkout, label: spec.checkoutLabel }
+      : undefined;
   return (
     <div className={`plan-card${spec.featured ? " is-featured" : ""}`}>
       {spec.featured && badge ? <span className="plan-flag">{badge}</span> : null}
       <h3 className="plan-name">{planName(item.title)}</h3>
       <p className="plan-price">
         <span className="plan-figure">{spec.figure}</span>
-        {spec.was ? <s className="plan-was">{spec.was}</s> : null}
       </p>
       <p className="plan-unit">{spec.unit}</p>
       {spec.perFace ? <p className="plan-unit">{spec.perFace}</p> : null}
@@ -113,7 +117,11 @@ function PlanCard({
             {ctaLabel}
           </a>
         ) : null}
-        {chip ? <span className="plan-soon">{chip}</span> : null}
+        {checkout ? (
+          <CheckoutGate plan={checkout.plan} label={checkout.label} chip={chip ?? ""} />
+        ) : chip ? (
+          <span className="plan-soon">{chip}</span>
+        ) : null}
       </div>
     </div>
   );
@@ -141,7 +149,7 @@ export default function PricingPage() {
             item={item}
             spec={spec}
             badge={strings.billing.popularBadge}
-            chip={spec.comingSoon ? strings.billing.comingSoon : undefined}
+            chip={strings.billing.comingSoon}
           />
         );
       })}

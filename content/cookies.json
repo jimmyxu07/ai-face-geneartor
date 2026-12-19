@@ -1,35 +1,25 @@
 {
-  "title": "Cookie Policy – AI Face Geneartor",
-  "description": "Which cookies AI Face Geneartor sets: what keeps the site working, what keeps payments safe, and the analytics cookies you can decline.",
+  "title": "Cookie Policy — AI Face Geneartor",
+  "description": "Cookie Policy for AI Face Geneartor: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This page lists the cookies the site sets and why. You can clear or block them in your browser at any time; the free tool keeps working without them.",
+  "heroText": "This page states the cookie policy for AI Face Geneartor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "essential",
-      "title": "Essential cookies",
-      "body": "A small session cookie keeps the site working between page loads. It holds nothing about the faces you generate."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "payments-analytics",
-      "title": "Payments and analytics",
-      "body": "The payment provider may set cookies during checkout to keep the transaction safe. Analytics cookies count page visits so the owner knows which pages are used; they record no personal detail about you. Details of data handling are on the [privacy page](/privacy/)."
-    },
-    {
-      "id": "managing",
-      "title": "Managing cookies",
-      "body": "Every browser lets you block or delete cookies in its settings. Blocking them does not limit the free tool, which runs entirely on your device."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy – AI Face Geneartor",
-    "url": "https://aifacegeneartoronline.com/cookies/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Geneartor",
-      "url": "https://aifacegeneartoronline.com/"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-19"
   }
 }

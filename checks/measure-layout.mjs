@@ -1,109 +1,113 @@
-// Measures the site's own alignment contract: on every page the main column's
-// text edges sit on one line (144px at 1440, the main gutter at 390), and the
-// footer keeps the same edge. Prints MEASURE lines; exits 0 when every page
-// meets its bounds at both widths.
 import { chromium } from "playwright";
+import fs from "node:fs";
 
-const BASE = process.env.SHIPSITE_URL || "http://localhost:4173";
-const PAGES = ["/", "/ai-face-generator-from-text/", "/pricing/", "/contact/"];
-const WIDTHS = [
-  { width: 1440, height: 900, gutter: 144, tol: 12 },
-  { width: 390, height: 844, gutter: 16, tol: 12 },
-];
+const base = process.env.SHIPSITE_URL || "http://localhost:4173";
+const dir = "shots";
+fs.mkdirSync(dir, { recursive: true });
 
-const results = [];
-
-function leftEdges(page) {
-  return page.evaluate(() => {
-    const sels = ["main .section", "main .doc-head", ".closing", ".footer-grid", ".footer-smallprint"];
-    const out = [];
-    for (const sel of sels) {
-      for (const el of document.querySelectorAll(sel)) {
-        // leftmost visible text descendant
-        let minX = Infinity;
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT);
-        let node;
-        while ((node = walker.nextNode())) {
-          const cs = getComputedStyle(node);
-          if (cs.display === "none" || cs.visibility === "hidden") continue;
-          const hasOwnText = Array.from(node.childNodes).some(
-            (n) => n.nodeType === 3 && n.textContent.trim().length > 0
-          );
-          if (!hasOwnText) continue;
-          if (cs.textAlign === "center") continue; // centred blocks read by their box
-          const r = node.getBoundingClientRect();
-          if (r.width < 1) continue;
-          minX = Math.min(minX, r.left);
-        }
-        const box = el.getBoundingClientRect();
-        out.push({
-          sel,
-          left: Math.round(minX === Infinity ? -1 : minX),
-          boxLeft: Math.round(box.left),
-          label: (el.className || "").toString().slice(0, 30),
-        });
-      }
-    }
-    return out;
-  });
-}
+let failures = 0;
+const measure = (name, ok, value, unit, detail) => {
+  if (!ok) failures += 1;
+  console.log(`MEASURE ${JSON.stringify({ name, ok, value, unit, detail })}`);
+};
 
 const browser = await chromium.launch();
-let allOk = true;
-for (const w of WIDTHS) {
-  const ctx = await browser.newContext({ viewport: { width: w.width, height: w.height } });
-  const page = await ctx.newPage();
-  for (const path of PAGES) {
-    await page.goto(BASE + path, { waitUntil: "networkidle" });
-    const edges = await leftEdges(page);
-    let worst = 0;
-    const detail = [];
-    for (const e of edges) {
-      if (e.left < 0) continue;
-      const dev = Math.abs(e.left - w.gutter);
-      // the footer columns stack in one grid: their shared edge must match too
-      if (dev > worst) worst = dev;
-      detail.push(`${e.sel}@${e.left}${dev > w.tol ? " OFF" : ""}`);
-    }
-    const ok = worst <= w.tol;
-    if (!ok) allOk = false;
-    console.log(
-      `PAGE ${path} @${w.width}: worst ${worst}px (tol ${w.tol}) :: ${detail.join(" | ")}`
-    );
-    results.push({ page: path, width: w.width, worst, ok });
+
+async function snapshot(width, height, mobile, path, shot) {
+  const page = await browser.newPage({
+    viewport: { width, height },
+    isMobile: mobile,
+    hasTouch: mobile,
+  });
+  try {
+    await page.goto(base + path, { waitUntil: "networkidle", timeout: 20000 });
+    await page.waitForTimeout(400);
+    const data = await page.evaluate((sels) => {
+      const rect = (el) => {
+        if (!el) return null;
+        const b = el.getBoundingClientRect();
+        return {
+          top: Math.round(b.top + window.scrollY),
+          bottom: Math.round(b.bottom),
+          left: Math.round(b.left),
+          right: Math.round(b.right),
+          width: Math.round(b.width),
+          height: Math.round(b.height),
+        };
+      };
+      const out = {
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        pageHeight: document.documentElement.scrollHeight,
+      };
+      for (const [k, s] of Object.entries(sels)) out[k] = rect(document.querySelector(s));
+      out.buttons = [...document.querySelectorAll("button, [role=button]")].map((b) => {
+        const bb = b.getBoundingClientRect();
+        return {
+          label: ((b.getAttribute("aria-label") || b.textContent || "") + "")
+            .trim()
+            .replace(/\s+/g, " ")
+            .slice(0, 40),
+          top: Math.round(bb.top + window.scrollY),
+          bottom: Math.round(bb.bottom),
+          height: Math.round(bb.height),
+          width: Math.round(bb.width),
+          left: Math.round(bb.left),
+        };
+      });
+      return out;
+    }, selsFor(path));
+    await page.screenshot({ path: `${dir}/${shot}.jpg`, type: "jpeg", quality: 72 });
+    return data;
+  } finally {
+    await page.close();
   }
-  // screenshots for the design pass (kept under .cache, not shipped)
-  await ctx.close();
 }
-{
-  // screenshots: desktop first screens + phone, viewport-size (not full page)
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await ctx.newPage();
-  for (const p of ["/", "/ai-face-generator-from-text/", "/pricing/", "/contact/"]) {
-    await page.goto(BASE + p, { waitUntil: "networkidle" });
-    await page.screenshot({
-      path: `.cache/shots/${p === "/" ? "home" : p.replace(/\//g, "").replace(/-$/, "")}-1440.jpg`,
-      type: "jpeg",
-      quality: 70,
-    });
-  }
-  await ctx.close();
-  const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const page2 = await ctx2.newPage();
-  for (const p of ["/", "/ai-face-generator-from-text/"]) {
-    await page2.goto(BASE + p, { waitUntil: "networkidle" });
-    await page2.screenshot({
-      path: `.cache/shots/${p === "/" ? "home" : p.replace(/\//g, "").replace(/-$/, "")}-390.jpg`,
-      type: "jpeg",
-      quality: 70,
-    });
-  }
-  await ctx2.close();
+
+function selsFor(path) {
+  if (path === "/")
+    return { header: "header", h1: "h1", tool: "[data-operation]", canvas: ".face-canvas", stage: ".face-stage" };
+  return { header: "header", h1: "h1", tool: "[data-operation]" };
 }
+
+// ---- Home, desktop 1440x900
+const hd = await snapshot(1440, 900, false, "/", "home-1440");
+measure("home desktop overflow", hd.scrollWidth <= 1440, hd.scrollWidth, "px", `page height ${hd.pageHeight}`);
+measure("home desktop tool present", !!hd.tool, hd.tool ? hd.tool.width : 0, "px",
+  hd.tool ? `tool x=${hd.tool.left} w=${hd.tool.width} top=${hd.tool.top} bottom=${hd.tool.bottom}` : "missing [data-operation]");
+if (hd.tool && hd.canvas) {
+  const twoCol = hd.canvas.left < hd.tool.left + hd.tool.width / 2;
+  measure("home desktop canvas left column", twoCol, hd.canvas.left, "px",
+    `tool x=${hd.tool.left} w=${hd.tool.width}, canvas x=${hd.canvas.left} w=${hd.canvas.width}`);
+}
+const dlD = hd.buttons.find((b) => /download/i.test(b.label));
+measure("home desktop download inside 900", !!dlD && dlD.bottom <= 900, dlD ? dlD.bottom : -1, "px",
+  dlD ? `${dlD.label} bottom=${dlD.bottom} h=${dlD.height}` : "no download button");
+const smallBtnD = hd.buttons.filter((b) => b.height > 0).sort((a, b) => a.height - b.height)[0];
+measure("home desktop min button height", !smallBtnD || smallBtnD.height >= 24, smallBtnD ? smallBtnD.height : 24, "px",
+  smallBtnD ? `smallest "${smallBtnD.label}" h=${smallBtnD.height}` : "no buttons");
+
+// ---- Home, phone 390x844
+const hp = await snapshot(390, 844, true, "/", "home-390");
+measure("home phone overflow", hp.scrollWidth <= 390, hp.scrollWidth, "px", `page height ${hp.pageHeight}`);
+const dlP = hp.buttons.find((b) => /download/i.test(b.label));
+measure("home phone download inside 844", !!dlP && dlP.bottom <= 844, dlP ? dlP.bottom : -1, "px",
+  dlP ? `${dlP.label} bottom=${dlP.bottom} h=${dlP.height}` : "no download button");
+const firstCtl = hp.buttons.filter((b) => b.height > 0).sort((a, b) => a.top - b.top)[0];
+measure("home phone first control upper half", !firstCtl || firstCtl.top <= 422, firstCtl ? firstCtl.top : 0, "px",
+  firstCtl ? `first "${firstCtl.label}" top=${firstCtl.top}` : "no buttons");
+if (hp.canvas) measure("home phone canvas present", true, hp.canvas.height, "px", `h=${hp.canvas.height} top=${hp.canvas.top}`);
+
+// ---- Other pages, overflow + shots at 1440
+for (const [path, shot] of [
+  ["/ai-face-generator-from-text/", "from-text-1440"],
+  ["/pricing/", "pricing-1440"],
+  ["/contact/", "contact-1440"],
+]) {
+  const d = await snapshot(1440, 900, false, path, shot);
+  measure(`${shot} overflow`, d.scrollWidth <= 1440, d.scrollWidth, "px", `page height ${d.pageHeight}`);
+}
+
 await browser.close();
-for (const r of results) {
-  console.log(
-    `MEASURE {"name":"section text edge ${r.page} @${r.width}","ok":${r.ok},"value":${r.worst},"unit":"px","detail":"max deviation from ${r.width === 1440 ? 144 : 16}px, tol 12"}`
-  );
-}
-process.exit(allOk ? 0 : 1);
+console.log(failures === 0 ? "MEASURE_LAYOUT PASS" : `MEASURE_LAYOUT FAIL (${failures})`);
+process.exit(failures === 0 ? 0 : 1);

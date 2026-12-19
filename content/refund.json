@@ -1,35 +1,25 @@
 {
-  "title": "Refund Policy – AI Face Geneartor",
-  "description": "When AI Face Geneartor refunds a purchase: unused renders within 14 days, subscriptions cancelled anytime and kept to the end of the paid period.",
+  "title": "Refund Policy — AI Face Geneartor",
+  "description": "Refund Policy for AI Face Geneartor: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "The short version: unused renders are refundable within 14 days, and a cancelled subscription keeps its allowance to the end of the period you paid for.",
+  "heroText": "This page states the refund policy for AI Face Geneartor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "packs-and-subscriptions",
-      "title": "Packs and subscriptions",
-      "body": "A pack or subscription can be refunded within 14 days of purchase if its cloud renders have not been used. Once renders are consumed, the purchase is not refundable, because each render is produced and delivered at the moment of use."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "how-to-request",
-      "title": "How to request a refund",
-      "body": "Write through the [contact form](/contact/) with the email used at checkout, the order date and the plan or pack bought. Approved refunds go back to the original payment method within the provider's standard processing time."
-    },
-    {
-      "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "Cancelling stops the next renewal immediately; your remaining allowance stays usable until the end of the period already paid for. Cancelling is not a refund of the current period."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund Policy – AI Face Geneartor",
-    "url": "https://aifacegeneartoronline.com/refund/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Geneartor",
-      "url": "https://aifacegeneartoronline.com/"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-19"
   }
 }

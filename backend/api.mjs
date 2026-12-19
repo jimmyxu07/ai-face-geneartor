@@ -14,13 +14,11 @@ const SESSION_MAX_AGE = 30 * 86400;
 const MONTH_MS = 30 * 864e5;
 const YEAR_MS = 365 * 864e5;
 
-// Intro offer from the pricing contract: Pro's first month at $4 instead of
-// $9, until 2027-01-10. Clock-decided; nothing renders it while sales are
-// paused, but GET /api/pay/plan answers it as the contract defines.
-const INTRO_OFFER = { plan: "pro", price_usd: 4, regular_price_usd: 9, unit: "first month", ends_at: "2027-01-10T23:59:59Z" };
-
-const PLAN_NAMES = { free: "Free", pro: "Pro", "pro-annual": "Pro Annual", studio: "Studio", "studio-annual": "Studio Annual", "hd-pack-25": "25 HD Faces" };
-const PLAN_ORDER = { free: 0, pro: 1, "pro-annual": 2, studio: 3, "studio-annual": 4, "hd-pack-25": 5 };
+// The pricing contract's tier ids (content/pricing.json ctas). The contract
+// has no intro offer: the page and the checkout both charge $9 for Pro's
+// first month, so /api/pay/plan reports none.
+const PLAN_NAMES = { free: "Free", pro: "Pro", "pro-yearly": "Pro Yearly", studio: "Studio", "studio-yearly": "Studio Yearly", "pack-50": "50 Renders Pack", "pack-200": "200 Renders Pack" };
+const PLAN_ORDER = { free: 0, pro: 1, "pro-yearly": 2, studio: 3, "studio-yearly": 4, "pack-50": 5, "pack-200": 6 };
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -103,6 +101,13 @@ function monthKey() {
   return new Date().toISOString().slice(0, 7);
 }
 
+// The Worker's own funnel event ids: evs_ + 16 lowercase hex, never evt_
+// (that prefix is the provider's) and never a raw UUID (contract format).
+function funnelId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return "evs_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function monthUsage(env, userId) {
   const row = await env.DB.prepare(
     `SELECT count FROM usage_counters WHERE visitor_id = '' AND account_id = ?1 AND route = 'render' AND period = ?2`
@@ -120,10 +125,10 @@ function remaining(plan, used) {
 async function tierFor(env, userId) {
   let planId = "free";
   const order = await env.DB.prepare(
-    `SELECT plan_id, created_at FROM pay_orders WHERE user_id = ?1 AND status = 'succeeded' ORDER BY created_at DESC LIMIT 1`
+    `SELECT plan_id, COALESCE(granted_at, created_at) AS started_at FROM pay_orders WHERE user_id = ?1 AND status = 'succeeded' ORDER BY started_at DESC LIMIT 1`
   ).bind(userId).first();
   if (order) {
-    const age = Date.now() - (order.created_at ?? 0);
+    const age = Date.now() - (order.started_at ?? 0);
     const plan = await env.DB.prepare(`SELECT * FROM pay_plans WHERE id = ?1`).bind(order.plan_id).first();
     if (plan && (plan.period === "once" || (plan.period === "month" && age < MONTH_MS) || (plan.period === "year" && age < YEAR_MS))) {
       planId = plan.id;
@@ -151,6 +156,20 @@ function payClient(env) {
   return { keys, client };
 }
 
+// A client built for an explicit order mode, so the return route always
+// verifies with the credentials the checkout actually charged under (a test
+// order on the preview verifies with the test pair; a live order in
+// production with the live pair — an environment the key is missing in
+// answers null and the order stays ungranted).
+function payClientForMode(env, mode) {
+  const merchantId = mode === "live" ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
+  const privateKey = mode === "live" ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
+  if (!merchantId || !privateKey) return null;
+  const environment = mode === "live" ? "prod" : "test";
+  const client = new WaffoPancake({ merchantId, privateKey, environment });
+  return { keys: { merchantId, privateKey, environment }, client };
+}
+
 function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
@@ -169,6 +188,10 @@ async function authStart(env, request) {
     return json({ error: "google_auth_not_configured" }, 409);
   }
   const state = crypto.randomUUID();
+  // Where a sign-in started from (a checkout that needed sign-in first) rides
+  // in the state cookie as state|return-path; only same-origin paths are kept.
+  const rawNext = new URL(request.url).searchParams.get("next") ?? "";
+  const returnTo = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
   const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   auth.searchParams.set("redirect_uri", new URL("/api/auth/google/callback", request.url).toString());
@@ -176,7 +199,7 @@ async function authStart(env, request) {
   auth.searchParams.set("scope", "openid email profile");
   auth.searchParams.set("state", state);
   auth.searchParams.set("prompt", "select_account");
-  return redirect(auth.toString(), { "Set-Cookie": stateCookie(state) });
+  return redirect(auth.toString(), { "Set-Cookie": stateCookie(`${state}|${returnTo}`) });
 }
 
 async function authCallback(env, request) {
@@ -192,7 +215,12 @@ async function authCallback(env, request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  if (!code || !state || cookieValue(request, STATE_COOKIE) !== state) return fail();
+  const stored = String(cookieValue(request, STATE_COOKIE) ?? "");
+  const pipe = stored.indexOf("|");
+  const storedState = pipe === -1 ? stored : stored.slice(0, pipe);
+  const returnTo = pipe === -1 ? "/" : stored.slice(pipe + 1);
+  if (!code || !state || storedState !== state) return fail();
+  const safeNext = returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/";
   let token;
   try {
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
@@ -235,7 +263,7 @@ async function authCallback(env, request) {
   const sid = crypto.randomUUID();
   await env.DB.prepare(`INSERT INTO sessions (id, user_id, expires_at) VALUES (?1, ?2, ?3)`)
     .bind(sid, userId, Date.now() + SESSION_MAX_AGE * 1000).run();
-  const landing = new URL("/", request.url).toString();
+  const landing = new URL(safeNext, request.url).toString();
   if (isBrowser(request)) return redirect(landing, { "Set-Cookie": sessionCookie(sid, SESSION_MAX_AGE) });
   return json({ redirect: "/" }, 200, { "Set-Cookie": sessionCookie(sid, SESSION_MAX_AGE) });
 }
@@ -267,77 +295,133 @@ function clearSession() {
   return `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 }
 
-// POST /api/generate/hd — the paid cloud HD lane the backend contract names:
+// POST /api/render — the paid cloud HD lane the backend contract names:
 // signed-in only, metered per account per month in usage_counters BEFORE any
-// provider call, generated on the plan's provider (OpenAI images, model
-// gpt-image-1) with the owner's key; the b64 PNG goes straight back to the
-// visitor and is never stored. While the owner has not connected the key the
-// route answers the contract's 503 openai_not_connected.
-async function generateHd(env, request) {
-  let body;
+// provider call, generated on the plan's provider (Replicate, SDXL-class open
+// model) with the owner's key; the image bytes go straight back to the
+// visitor as base64 and are never stored. While the owner has not connected
+// the key the route answers the contract's 503 replicate_not_connected.
+async function renderFace(env, request) {
+  const user = await currentUser(env, request);
+  if (!user)
+    return json({ error: "sign_in_required", detail: "Sign in to use cloud HD renders.", next: "/pricing/" }, 401);
+  let body = {};
   try {
-    body = await request.json();
+    const text = await request.text();
+    if (text) body = JSON.parse(text);
   } catch {
     return json({ error: "bad_request" }, 400);
   }
-  const user = await currentUser(env, request);
-  if (!user)
-    return json({ error: "auth_required", detail: "Sign in to use cloud HD generations.", next: "/pricing/" }, 401);
-  if (await rateLimited(env, request, "generate-hd", 10, 60)) return json({ error: "rate_limited" }, 429);
-  if (!env.OPENAI_API_KEY) return json({ error: "openai_not_connected", detail: "Cloud HD is not connected yet." }, 503);
+  // Contract: 20 render calls per account per minute.
+  const minute = Math.floor(Date.now() / 60000);
+  if ((await bumpCounter(env, "", user.user_id, "render-rl", `rl:${minute}`)) > 20)
+    return json({ error: "rate_limited" }, 429);
+  if (!env.REPLICATE_API_TOKEN)
+    return json({ error: "replicate_not_connected", detail: "Cloud HD renders are not connected yet." }, 503);
   const tier = await tierFor(env, user.user_id);
 
+  // The contract's short keys (sex, age, eth, eye, hair, emo) and the tool
+  // client's richer attributes object are both accepted.
   const description = typeof body?.description === "string" ? body.description.trim().slice(0, 400) : "";
-  const allowed = ["sex", "age_band", "ethnicity", "eye_color", "hair_color", "hair_length", "emotion"];
-  const attributes = {};
-  for (const key of allowed) {
-    const value = body?.attributes?.[key];
-    if (typeof value === "string" && value.trim()) attributes[key] = value.trim().slice(0, 40);
-  }
+  const nested = body?.attributes && typeof body.attributes === "object" ? body.attributes : {};
+  const pick = (shortKey, longKey) => {
+    const short = typeof body?.[shortKey] === "string" ? body[shortKey].trim() : "";
+    if (short) return short.slice(0, 40);
+    const long = typeof nested?.[longKey] === "string" ? nested[longKey].trim() : "";
+    return long ? long.slice(0, 40) : "";
+  };
   const attrs = [
-    attributes.sex, attributes.age_band, attributes.ethnicity,
-    attributes.eye_color ? `${attributes.eye_color} eyes` : "",
-    attributes.hair_color ? `${attributes.hair_color} hair` : "",
-    attributes.hair_length ? `${attributes.hair_length} hair` : "",
-    attributes.emotion ? `${attributes.emotion.replace(/^smile$/, "smiling")} expression` : "",
+    pick("sex", "sex"),
+    pick("age", "age_band"),
+    pick("eth", "ethnicity"),
+    pick("eye", "eye_color") ? `${pick("eye", "eye_color")} eyes` : "",
+    pick("hair", "hair_color") ? `${pick("hair", "hair_color")} hair` : "",
+    typeof nested?.hair_length === "string" && nested.hair_length.trim()
+      ? `${nested.hair_length.trim().slice(0, 40)} hair` : "",
+    pick("emo", "emotion") ? `${pick("emo", "emotion").replace(/^smile$/, "smiling")} expression` : "",
   ].filter(Boolean).join(", ");
+  const size = Number(body?.size);
+  const px = [512, 768, 1024].includes(size) ? size : 1024;
   const prompt = [description || attrs, attrs, "photorealistic portrait photograph of one person, head and shoulders, natural skin texture, soft studio lighting, looking at the camera"].filter(Boolean).join(", ");
 
   const limit = tier.cloud_generations_per_month ?? 0;
   const used = await monthUsage(env, user.user_id);
   if (limit <= 0 || used >= limit)
     return json({ error: "quota_exhausted", detail: "This month's HD allowance is used up.", next: "/pricing/" }, 402);
-  await bumpCounter(env, "", user.user_id, "generate-hd", monthKey());
+  const afterMeter = await bumpCounter(env, "", user.user_id, "render", monthKey());
+  const refundMeter = () =>
+    env.DB.prepare(
+      `UPDATE usage_counters SET count = MAX(0, count - 1)
+       WHERE visitor_id = '' AND account_id = ?1 AND route = 'render' AND period = ?2`
+    ).bind(user.user_id, monthKey()).run();
 
   try {
-    const res = await fetch("https://api.openai.com/v1/images/generations", {
+    const res = await fetch("https://api.replicate.com/v1/models/stability-ai/sdxl/predictions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
+        Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`,
         "Content-Type": "application/json",
+        Prefer: "wait",
       },
-      body: JSON.stringify({ model: "gpt-image-1", prompt, size: "1024x1024", quality: "high", n: 1 }),
+      body: JSON.stringify({
+        input: {
+          prompt,
+          negative_prompt: "cartoon, illustration, painting, drawing, multiple people, deformed, watermark, text",
+          width: px,
+          height: px,
+          num_outputs: 1,
+          num_inference_steps: 30,
+          guidance_scale: 7,
+          apply_watermark: false,
+        },
+      }),
     });
     if (!res.ok) {
-      await env.DB.prepare(
-        `UPDATE usage_counters SET count = MAX(0, count - 1)
-         WHERE visitor_id = '' AND account_id = ?1 AND route = 'generate-hd' AND period = ?2`
-      ).bind(user.user_id, monthKey()).run();
+      await refundMeter();
       return json({ error: "render_failed" }, 502);
     }
-    const data = await res.json();
-    const b64 = data?.data?.[0]?.b64_json;
-    if (typeof b64 !== "string" || !b64) return json({ error: "render_failed" }, 502);
+    let data = await res.json();
+    // Prefer: wait holds the connection up to 60s; if the model is still
+    // working, poll the same prediction a bounded number of times.
+    for (let i = 0; i < 15 && data?.id && (data.status === "starting" || data.status === "processing"); i++) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const poll = await fetch(`https://api.replicate.com/v1/predictions/${data.id}`, {
+        headers: { Authorization: `Bearer ${env.REPLICATE_API_TOKEN}` },
+      });
+      if (!poll.ok) break;
+      data = await poll.json();
+    }
+    if (data?.status !== "succeeded") {
+      await refundMeter();
+      return json({ error: "render_failed" }, 502);
+    }
+    const out = Array.isArray(data.output) ? data.output[0] : data.output;
+    if (typeof out !== "string" || !out.startsWith("https://")) {
+      await refundMeter();
+      return json({ error: "render_failed" }, 502);
+    }
+    const img = await fetch(out);
+    if (!img.ok) {
+      await refundMeter();
+      return json({ error: "render_failed" }, 502);
+    }
+    const bytes = new Uint8Array(await img.arrayBuffer());
+    const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+    const b64 = btoa(binary);
     return json({
-      id: crypto.randomUUID(),
-      status: "succeeded",
-      b64_png: b64,
+      id: typeof data.id === "string" ? data.id : crypto.randomUUID(),
+      status: "done",
+      ...(isPng
+        ? { png_base64: b64 }
+        : { image_base64: b64, image_format: (img.headers.get("content-type") ?? "image/webp").split("/")[1] }),
+      remaining: Math.max(0, limit - afterMeter),
     });
   } catch {
-    await env.DB.prepare(
-      `UPDATE usage_counters SET count = MAX(0, count - 1)
-       WHERE visitor_id = '' AND account_id = ?1 AND route = 'generate-hd' AND period = ?2`
-    ).bind(user.user_id, monthKey()).run();
+    await refundMeter();
     return json({ error: "render_failed" }, 502);
   }
 }
@@ -347,10 +431,20 @@ async function generateHd(env, request) {
 // and the contract's intro offer with its clock-decided liveness.
 async function payPlan(env, request) {
   if (await rateLimited(env, request, "pay-plan", 60, 60)) return json({ error: "rate_limited" }, 429);
+  // The checkout return page polls this with the provider session id the
+  // Worker stored at checkout time; it learns whether that exact order was
+  // granted (contract: plan?session_id), never a plan from a bare success URL.
+  const sessionId = new URL(request.url).searchParams.get("session_id");
+  if (sessionId) {
+    const row = await env.DB.prepare(`SELECT * FROM pay_orders WHERE provider_ref = ?1`).bind(sessionId.slice(0, 200)).first();
+    if (!row) return json({ error: "not_found" }, 404);
+    const status = row.status === "succeeded" ? "active" : row.status;
+    return json({ status, plan: row.plan_id, paid: row.status === "succeeded" });
+  }
   const rows = await env.DB.prepare(
     `SELECT id, price_usd, period, downloads_per_month, cloud_generations_per_month, hd_px
-     FROM pay_plans ORDER BY CASE id WHEN 'free' THEN 0 WHEN 'pro' THEN 1 WHEN 'pro-annual' THEN 2
-     WHEN 'studio' THEN 3 WHEN 'studio-annual' THEN 4 ELSE 5 END`
+     FROM pay_plans ORDER BY CASE id WHEN 'free' THEN 0 WHEN 'pro' THEN 1 WHEN 'pro-yearly' THEN 2
+     WHEN 'studio' THEN 3 WHEN 'studio-yearly' THEN 4 WHEN 'pack-50' THEN 5 WHEN 'pack-200' THEN 6 ELSE 7 END`
   ).all();
   const tiers = (rows.results ?? []).map((r) => ({
     id: r.id,
@@ -384,8 +478,7 @@ async function payPlan(env, request) {
     };
     used = { render: { month: monthKey(), count: await monthUsage(env, user.user_id) } };
   }
-  const active = Date.now() < Date.parse(INTRO_OFFER.ends_at);
-  return json({ tiers, plans, paid, plan, limits, used, offers: active ? [{ ...INTRO_OFFER, active: true }] : [] });
+  return json({ tiers, plans, paid, plan, limits, used, offers: [] });
 }
 
 // GET /api/pay/checkout — a browser that is not signed in goes through Google
@@ -403,22 +496,102 @@ async function payCheckout(env, request) {
   }
   const user = await currentUser(env, request);
   if (!user) {
-    if (isBrowser(request)) return redirect(new URL("/api/auth/google/start", request.url).toString());
+    if (isBrowser(request)) {
+      // Sign-in first, then straight back to this checkout: the handshake
+      // carries the return address (contract: sign_in_required_first).
+      const start = new URL("/api/auth/google/start", request.url);
+      start.searchParams.set("next", request.url);
+      return redirect(start.toString());
+    }
     return json({ error: "sign_in_required_first" }, 409);
   }
   const pay = payClient(env);
-  if (!pay) return json({ error: "waffo_not_connected" }, 503);
+  if (!pay) {
+    if (isBrowser(request)) return redirect(new URL("/pricing/", request.url).toString());
+    return json({ error: "waffo_not_connected" }, 503);
+  }
+  const productId = waffoProductId(env, planId);
+  if (!productId) {
+    // No store product mapped for this tier (contract: a buyer never meets a
+    // raw error or a crash at this point): send the browser back to pricing,
+    // answer scripts plainly.
+    if (isBrowser(request)) return redirect(new URL("/pricing/", request.url).toString());
+    return json({ error: "waffo_not_connected" }, 503);
+  }
+  // Plain, short funnelling tags only: each is length-capped and reduced to a
+  // safe charset before it is stored or sent anywhere.
+  const clean = (name, max) => (url.searchParams.get(name) ?? "").slice(0, max).replace(/[^A-Za-z0-9_.:-]/g, "") || null;
+  const ref = clean("sfr", 40);
+  const offer = clean("offer", 40);
+  const variant = clean("variant", 30);
+  const moment = clean("moment", 30);
+  // The page the checkout was opened from, so the return can send the buyer
+  // back there instead of to a fixed page.
+  const page = (() => {
+    const param = clean("page", 200);
+    if (param && param.startsWith("/") && !param.startsWith("//")) return param;
+    const referer = request.headers.get("referer");
+    if (referer) {
+      try {
+        const r = new URL(referer);
+        if (r.origin === url.origin && r.pathname.startsWith("/")) return r.pathname.slice(0, 200);
+      } catch { /* fall through to null */ }
+    }
+    return null;
+  })();
+  const production = env.SHIPSITE_ENVIRONMENT === "production";
+  const mode = production ? "live" : "test";
+  // The opaque order row is written before the redirect and binds the buyer,
+  // project, store, tier, period and the approved amount. The return route and
+  // the webhook can only ever grant exactly this row (contract: persist first).
+  const orderId = crypto.randomUUID();
+  await env.DB.prepare(
+    `INSERT INTO pay_orders (id, user_id, plan_id, status, amount_usd, currency, store, mode, period, provider_ref, metadata, created_at)
+     VALUES (?1, ?2, ?3, 'pending', ?4, 'USD', ?5, ?6, ?7, NULL, ?8, ?9)`
+  ).bind(orderId, user.user_id, planId, plan.price_usd, env.WAFFO_STORE_ID ?? null, mode, plan.period ?? null,
+    JSON.stringify({ project: env.SHIPSITE_PROJECT_ID ?? null, tier: planId, ref, offer, variant, moment, page }),
+    Date.now()).run();
   try {
-    const result = await pay.client.checkout.authenticated.create({
-      storeId: env.WAFFO_STORE_ID,
-      productId: waffoProductId(env, planId),
-      buyerIdentity: user.email || user.google_sub,
-      successUrl: new URL("/api/pay/return", request.url).toString(),
+    const session = await pay.client.checkout.createSession({
+      productId,
+      currency: "USD",
+      buyerEmail: user.email || undefined,
+      successUrl: new URL(`/api/pay/return?order=${orderId}`, request.url).toString(),
+      orderMerchantExternalId: orderId,
+      metadata: {
+        shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
+        shipsite_tier_id: planId,
+        shipsite_plan: planId,
+        ...(ref ? { shipsite_ref: ref } : {}),
+        ...(offer ? { shipsite_offer: offer } : {}),
+        ...(variant ? { shipsite_variant: variant } : {}),
+        ...(moment ? { shipsite_moment: moment } : {}),
+      },
     });
-    const url = result?.checkoutUrl ?? result?.url;
-    if (!url) return json({ error: "waffo_not_connected" }, 503);
-    return redirect(url);
+    const checkoutUrl = session?.checkoutUrl ?? session?.url;
+    if (!checkoutUrl) throw new Error("no_checkout_url");
+    if (session?.sessionId) {
+      await env.DB.prepare(`UPDATE pay_orders SET provider_ref = ?2 WHERE id = ?1`)
+        .bind(orderId, String(session.sessionId).slice(0, 200)).run();
+    }
+    try {
+      // order_id is a base64url sha256 of the provider checkout id — never the
+      // raw id. Written by the Worker only; the browser intake refuses the name.
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(session?.sessionId ?? orderId)));
+      const hash = btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+        .bind(funnelId(), "checkout_started", "/api/pay/checkout",
+          JSON.stringify({ plan_id: planId, offer_id: offer, variant, moment, ref, order_id: hash, provider: "waffo", mode }),
+          Date.now()).run();
+    } catch { /* measurement never breaks checkout */ }
+    return redirect(checkoutUrl);
   } catch {
+    try {
+      await env.DB.prepare(`UPDATE pay_orders SET status = 'failed' WHERE id = ?1 AND status = 'pending'`).bind(orderId).run();
+      await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+        .bind(funnelId(), "checkout_error", "/api/pay/checkout",
+          JSON.stringify({ plan_id: planId, provider: "waffo", mode }), Date.now()).run();
+    } catch { /* ignore */ }
     return json({ error: "waffo_not_connected" }, 503);
   }
 }
@@ -434,49 +607,197 @@ function waffoProductId(env, planId) {
   return null;
 }
 
+// The same map as an object: the product ids checkout would charge with, for
+// /api/pay/status to report (owner-accounts: products).
+function waffoProductMap(env) {
+  const out = {};
+  const map = env.WAFFO_PRODUCT_MAP ?? "";
+  for (const entry of map.split(",")) {
+    const [tier, product] = entry.split(":");
+    if (tier && product) out[tier] = product;
+  }
+  return out;
+}
+
 async function payReturn(env, request) {
   if (await rateLimited(env, request, "pay-return", 30, 60)) return json({ error: "rate_limited" }, 429);
   const url = new URL(request.url);
   const orderId = url.searchParams.get("order");
-  const order = orderId ? await env.DB.prepare(`SELECT id FROM pay_orders WHERE id = ?1`).bind(orderId).first() : null;
+  const order = orderId ? await env.DB.prepare(`SELECT * FROM pay_orders WHERE id = ?1`).bind(orderId).first() : null;
   if (!order) {
     if (isBrowser(request)) return redirect(new URL("/pricing/", request.url).toString());
     return json({ error: "invalid_return" }, 400);
   }
-  return redirect(new URL("/pricing/?paid=1", request.url).toString());
+  // The browser is back from the hosted checkout. Verify the payment
+  // server-side with the provider credentials this order's mode charged
+  // under, then grant through the same atomic, idempotent grant the signed
+  // webhook uses. A payment that is not settled yet, or whose amount or
+  // currency does not match the approved order, stays ungranted (contract:
+  // leave pending, refunded, mismatched or unverifiable orders ungranted).
+  let landing = "/pricing/";
+  try {
+    const meta = order.metadata ? JSON.parse(order.metadata) : {};
+    if (typeof meta.page === "string" && meta.page.startsWith("/") && !meta.page.startsWith("//")) landing = meta.page;
+  } catch { /* keep the pricing page */ }
+  let settled = order.status === "succeeded";
+  if (!settled && order.status === "pending") {
+    try {
+      const pay = payClientForMode(env, order.mode === "live" ? "live" : "test");
+      if (pay) {
+        const found = await pay.client.graphql.query({
+          query: `query ($ref: String!) {
+            payments(filter: { orderMerchantExternalId: { eq: $ref } }) {
+              id orderId status orderMerchantExternalId
+              snapshotAmountDetails { currency subtotal taxAmount total }
+            }
+          }`,
+          variables: { ref: order.id },
+        });
+        const list = Array.isArray(found?.payments) ? found.payments : [];
+        const payment = list.find((entry) => entry?.orderMerchantExternalId === order.id) ?? list[0];
+        const status = String(payment?.status ?? "");
+        if (status === "succeeded") {
+          const details = payment.snapshotAmountDetails ?? {};
+          const total = Number(details.total);
+          const matches = (details.currency ?? "USD") === "USD"
+            && Number.isFinite(total) && Math.abs(total - Number(order.amount_usd)) <= 0.011;
+          if (matches) {
+            const grant = await grantPurchase(env, {
+              orderId: order.id,
+              status: "succeeded",
+              userId: order.user_id,
+              planId: order.plan_id,
+              providerOrderId: payment.orderId || order.provider_order_id,
+              store: order.store,
+              mode: order.mode,
+              amountUsd: total,
+              source: "return",
+            });
+            settled = grant.granted || grant.reason === "already_granted";
+          } else {
+            await env.DB.prepare(`UPDATE pay_orders SET status = 'mismatched' WHERE id = ?1 AND status = 'pending'`)
+              .bind(order.id).run();
+          }
+        } else if (/failed|canceled|cancelled/i.test(status)) {
+          await env.DB.prepare(`UPDATE pay_orders SET status = 'failed' WHERE id = ?1 AND status = 'pending'`)
+            .bind(order.id).run();
+        }
+      }
+    } catch {
+      // Unverifiable here: the row stays pending; the signed webhook or a
+      // later return settles it, and the page polls plan?session_id.
+    }
+  }
+  const dest = new URL(landing, request.url);
+  dest.searchParams.set("paid", settled ? "1" : "0");
+  if (order.provider_ref) dest.searchParams.set("session_id", order.provider_ref);
+  if (isBrowser(request)) return redirect(dest.toString());
+  return json({ paid: settled, plan: order.plan_id });
 }
 
-// POST /api/pay/webhook — signature verified before anything is read or
-// written; unsigned bodies get the contract's 400.
+// One atomic, idempotent grant keyed by store + mode + provider order: the
+// return route and the signed webhook both call it, and whichever runs second
+// finds the row already succeeded and grants nothing twice. The funnel's
+// purchase and checkout_completed events are written here, with the tier and
+// the amount the provider reported (never a client-reported number).
+async function grantPurchase(env, grant) {
+  const now = Date.now();
+  const row = await env.DB.prepare(`SELECT * FROM pay_orders WHERE id = ?1`).bind(grant.orderId).first();
+  if (!row) return { granted: false, reason: "no_order" };
+  if (row.status === "succeeded") return { granted: false, reason: "already_granted" };
+  const amountUsd = Number.isFinite(grant.amountUsd) ? grant.amountUsd : row.amount_usd;
+  const outcome = await env.DB.prepare(
+    `UPDATE pay_orders
+        SET status = ?2, user_id = ?3, plan_id = ?4, provider_order_id = ?5,
+            store = ?6, mode = ?7, period = ?8, amount_usd = ?9, granted_at = ?10
+      WHERE id = ?1 AND status != 'succeeded'`
+  ).bind(grant.orderId, grant.status ?? "succeeded", grant.userId, grant.planId,
+    grant.providerOrderId ?? row.provider_order_id ?? null,
+    grant.store ?? row.store ?? null, grant.mode ?? row.mode ?? null,
+    grant.period ?? row.period ?? null, amountUsd, now).run();
+  if (!outcome.meta.changes) return { granted: false, reason: "already_granted" };
+  try {
+    await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+      .bind(funnelId(), "purchase", "/api/pay",
+        JSON.stringify({ tier: row.plan_id, amount_usd: amountUsd, provider: "waffo", source: grant.source ?? "webhook", mode: grant.mode ?? row.mode ?? null }),
+        now).run();
+    await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+      .bind(funnelId(), "checkout_completed", "/api/pay",
+        JSON.stringify({ plan: row.plan_id, amount_usd: amountUsd, test: (grant.mode ?? row.mode) === "test" }),
+        now).run();
+  } catch { /* measurement never breaks the grant */ }
+  return { granted: true };
+}
+
+// POST /api/pay/webhook — the signature is verified before anything is read
+// or written; unsigned bodies get the contract's 400. Delivery dedupe is on
+// the provider's eventType+eventId; the entitlement change itself goes through
+// the shared grantPurchase, so a webhook that repeats or races the return
+// grants nothing twice. No row is ever created here with a blank user.
 async function payWebhook(env, request) {
   const raw = await request.text();
   const production = env.SHIPSITE_ENVIRONMENT === "production";
-  try {
-    await verifyWebhook(raw, request.headers, { environment: production ? "prod" : "test", webhookPublicKey: env.WAFFO_WEBHOOK_PUBLIC_KEY || undefined });
-  } catch {
-    return json({ error: "bad_signature" }, 400);
-  }
   let event;
   try {
-    event = JSON.parse(raw);
+    const webhookKey = production ? env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY : env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY;
+    event = verifyWebhook(raw, request.headers.get("x-waffo-signature"), {
+      environment: production ? "prod" : "test",
+      ...(webhookKey ? { publicKey: webhookKey } : {}),
+    });
   } catch {
     return json({ error: "bad_signature" }, 400);
   }
-  const type = String(event?.type ?? event?.event ?? "");
-  const data = event?.data ?? event ?? {};
-  const orderId = String(data.order_id ?? data.orderId ?? data.order?.id ?? data.id ?? "");
-  if (!orderId) return json({ received: true });
-  const status = /refund/i.test(type) ? "refunded" : /succeed|paid|complete/i.test(type) ? "succeeded" : "pending";
-  const amount = Number(data.amount_usd ?? data.amount ?? 0);
-  const planId = String(data.tier_id ?? data.plan_id ?? data.metadata?.shipsite_tier_id ?? "");
-  const eventId = String(data.event_id ?? event.id ?? orderId);
-  const existing = await env.DB.prepare(`SELECT id FROM pay_orders WHERE provider_event_id = ?1`).bind(eventId).first();
-  if (existing) return json({ received: true });
-  await env.DB.prepare(
-    `INSERT INTO pay_orders (id, user_id, plan_id, status, amount_usd, provider_event_id, created_at)
-     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
-     ON CONFLICT (id) DO UPDATE SET status = excluded.status`
-  ).bind(orderId, "", planId, status, Number.isFinite(amount) ? amount : 0, eventId, Date.now()).run();
+  if (event?.storeId && env.WAFFO_STORE_ID && String(event.storeId) !== env.WAFFO_STORE_ID) {
+    return json({ error: "wrong_store" }, 400);
+  }
+  const type = String(event?.eventType ?? event?.type ?? "");
+  const data = (event?.data ?? {});
+  const eventId = String(event?.eventId ?? event?.id ?? "");
+  if (!type || !eventId) return json({ received: true });
+  // A second delivery of an applied event is acknowledged, never applied again.
+  try {
+    await env.DB.prepare(`INSERT INTO pay_webhook_events (id, event_type, seen_at) VALUES (?1, ?2, ?3)`)
+      .bind(`${type}|${eventId}`, type, Date.now()).run();
+  } catch {
+    return json({ received: true });
+  }
+  // Which local order this event belongs to: our opaque order id rides in the
+  // checkout's merchantExternalId (Waffo inherits it onto the order); the
+  // provider's own order id and the shipsite metadata are the other keys.
+  const dataOrderId = String(data.orderId ?? data.order?.id ?? "");
+  const merchantKey = String(data.orderMerchantExternalId ?? data.order?.merchantExternalId ?? "");
+  const meta = (data.orderMetadata ?? data.metadata ?? {});
+  let row = null;
+  if (merchantKey) row = await env.DB.prepare(`SELECT * FROM pay_orders WHERE id = ?1`).bind(merchantKey).first();
+  if (!row && dataOrderId) {
+    row = await env.DB.prepare(`SELECT * FROM pay_orders WHERE provider_order_id = ?1`).bind(dataOrderId).first();
+  }
+  if (!row && meta?.shipsite_order_id) {
+    row = await env.DB.prepare(`SELECT * FROM pay_orders WHERE id = ?1`).bind(String(meta.shipsite_order_id)).first();
+  }
+  if (!row) return json({ received: true });
+  if (/refund/i.test(type)) {
+    // A refund ends the entitlement now; tierFor falls back to the free tier.
+    await env.DB.prepare(`UPDATE pay_orders SET status = 'refunded' WHERE id = ?1 AND status = 'succeeded'`)
+      .bind(row.id).run();
+    return json({ received: true });
+  }
+  const status = /cancel/i.test(type) ? "canceled"
+    : /complete|paid|succeed|activated/i.test(type) ? "succeeded" : "pending";
+  if (status === "pending") return json({ received: true });
+  const rawAmount = data.chargedAmount ?? data.listPrice ?? data.amount;
+  const amountNum = typeof rawAmount === "object" && rawAmount !== null ? Number(rawAmount.amount) : Number(rawAmount);
+  await grantPurchase(env, {
+    orderId: row.id,
+    status,
+    userId: row.user_id,
+    planId: meta?.shipsite_tier_id ? String(meta.shipsite_tier_id) : row.plan_id,
+    providerOrderId: dataOrderId || row.provider_order_id,
+    store: event.storeId ?? row.store,
+    mode: production ? "live" : "test",
+    amountUsd: Number.isFinite(amountNum) && amountNum > 0 ? amountNum : undefined,
+    source: "webhook",
+  });
   return json({ received: true });
 }
 
@@ -522,7 +843,7 @@ function payStatus(env) {
     mode: production ? "live" : "test",
     project: env.SHIPSITE_PROJECT_ID ?? null,
     store: env.WAFFO_STORE_ID ?? null,
-    products: {},
+    products: waffoProductMap(env),
   });
 }
 
@@ -538,12 +859,16 @@ async function contact(env, request) {
   }
   const email = typeof body?.email === "string" ? body.email.trim().slice(0, 200) : "";
   const message = typeof body?.message === "string" ? body.message.trim().slice(0, 4000) : "";
+  const topic = typeof body?.topic === "string" ? body.topic.trim() : "";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 1) {
+    return json({ error: "bad_request" }, 400);
+  }
+  if (!["face", "option", "billing", "privacy"].includes(topic)) {
     return json({ error: "bad_request" }, 400);
   }
   await env.DB.prepare(
     `INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?1, ?2, ?3, ?4)`
-  ).bind(crypto.randomUUID(), email, message, Date.now()).run();
+  ).bind(crypto.randomUUID(), email, `[${topic}] ${message}`.slice(0, 4000), Date.now()).run();
   return json({ ok: true });
 }
 
@@ -557,6 +882,11 @@ async function siteEvents(env, request) {
     return json({ ok: true });
   }
   const name = String(body?.name ?? "").slice(0, 80);
+  // The funnel's money events are written by this Worker's own code only;
+  // the browser intake refuses those names outright.
+  if (["purchase", "refund", "paid_task", "trial_task", "checkout_started", "checkout_completed", "checkout_error"].includes(name)) {
+    return json({ error: "worker_only_event" }, 400);
+  }
   const path = String(body?.path ?? "").slice(0, 200);
   const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 2000) : null;
   if (name) {
@@ -584,7 +914,7 @@ export async function handleApiRequest(request, env, ctx) {
     case "GET /api/auth/google/callback": response = await authCallback(env, request); break;
     case "GET /api/auth/me": response = await authMe(env, request); break;
     case "POST /api/auth/logout": response = await authLogout(env, request); break;
-    case "POST /api/generate/hd": response = await generateHd(env, request); break;
+    case "POST /api/render": response = await renderFace(env, request); break;
     case "GET /api/pay/plan": response = await payPlan(env, request); break;
     case "GET /api/pay/checkout": response = await payCheckout(env, request); break;
     case "GET /api/pay/return": response = await payReturn(env, request); break;

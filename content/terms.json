@@ -1,5 +1,5 @@
 {
-  "title": "Terms of Service – AI Face Geneartor",
+  "title": "Terms of Service — AI Face Geneartor",
   "description": "The terms for using AI Face Geneartor: what the tool generates, what you may do with downloads, acceptable use, liability and refunds.",
   "h1": "Terms of Service",
   "heroText": "These terms govern your use of the site and its plans. By using the tool or buying a plan, you accept them.",
@@ -28,13 +28,8 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service – AI Face Geneartor",
-    "url": "https://aifacegeneartoronline.com/terms/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Geneartor",
-      "url": "https://aifacegeneartoronline.com/"
-    }
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-19"
   }
 }

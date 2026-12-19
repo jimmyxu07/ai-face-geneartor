@@ -64,5 +64,12 @@ export function BillingCards({
   yearly: ReactNode;
 }) {
   const { period } = useContext(BillingContext);
-  return <>{period === "monthly" ? monthly : yearly}</>;
+  // Both sets stay in the page's HTML: the toggle only switches which set
+  // shows, so the yearly checkout links exist even while monthly is shown.
+  return (
+    <>
+      <div hidden={period !== "monthly"}>{monthly}</div>
+      <div hidden={period !== "yearly"}>{yearly}</div>
+    </>
+  );
 }

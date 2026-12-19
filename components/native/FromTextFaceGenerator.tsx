@@ -80,7 +80,8 @@ export default function FromTextFaceGenerator({
       id="tool"
       data-capability="face-from-text"
       data-operation="tool-spec"
-      data-state={matches ? (matched ? "result" : "error") : "empty"}
+      data-state={error ? "error" : matches ? (matched ? "result" : "error") : "empty"}
+      data-error={error ? "empty_input" : matches && !matched ? "no_attributes" : undefined}
       aria-label={strings.toolLabel}
     >
       <div className="ftt-form">

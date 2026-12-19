@@ -78,7 +78,15 @@ async function measure(width, height) {
       `EDGE ${route} @${width} edge=${m.pageEdge} expect=${exp}${off ? " OFF" : ""}${overflow}` +
       (fitNotes.length ? " FIT:" + fitNotes.join("; ") : "")
     );
-    if (off || fitNotes.length) console.log("   " + rows[rows.length - 1].detail);
+    const notes = [...fitNotes, overflow.trim()];
+    console.log(`MEASURE ${JSON.stringify({
+      name: `content edge ${route} @${width}`,
+      ok: !off && notes.every((n) => !n),
+      value: m.pageEdge,
+      unit: "px",
+      detail: `leftmost text ${m.pageEdge}px, expect ${exp}px ±${TOL}${notes.length ? "; " + notes.join("; ") : ""}`,
+    })}`);
+    if (off || fitNotes.length || overflow) console.log("   " + rows[rows.length - 1].detail);
   }
   await page.close();
   return bad;
