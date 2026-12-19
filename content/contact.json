@@ -1,0 +1,53 @@
+{
+  "title": "Contact AI Face Geneartor",
+  "description": "Write to AI Face Geneartor about a wrong-looking face, a missing option, a billing question or a privacy request. Tell us what to include for a fast answer.",
+  "h1": "Contact AI Face Geneartor",
+  "heroText": "This site is run independently by its owner, and the message form below is the fastest way to reach us. Most messages get a reply within a few days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What people write about",
+      "body": "Pick the kind of message below so you know what to include. Questions about plans and what they cost are answered on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "A face that looks wrong",
+          "body": "If a generated or random face generator result looks off — wrong age, wrong hair colour, distorted features — include the exact controls you set and describe what you expected instead. A screenshot of the result helps."
+        },
+        {
+          "title": "A missing option or character faces you need",
+          "body": "Tell us which face parameters or character faces you could not build with the current controls, and what you were trying to make. Requests shape what gets built next."
+        },
+        {
+          "title": "Plans, billing and orders",
+          "body": "For a charge question, include the email used at checkout, the date of the charge, and the plan or pack you bought."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "To ask what data the site holds or to have it deleted, say which email or order the request concerns. Details live on the [privacy page](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "How to get a fast answer",
+      "body": "One message per topic, with the input and the result you expected. The more specific the description, the less back and forth."
+    },
+    {
+      "id": "not-helped",
+      "title": "What this site cannot help with",
+      "body": "We cannot identify whether a generated face resembles a real person, restore a lost download that was never saved, or advise on uses of generated images outside what the [terms](/terms/) allow."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact AI Face Geneartor",
+    "url": "https://aifacegeneartoronline.com/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor",
+      "url": "https://aifacegeneartoronline.com/"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+name = "ai-face-geneartor"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-fe24929d-086-ai-face-geneart.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_fe24929d-086"
+WAFFO_STORE_ID = "STO_05yaCWUEXIC9r6vemaye8v"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-face-geneartor-production"
+database_id = "97efdb1d-80d4-4fed-b13d-99f6c4a3ac38"
+
+[env.preview]
+name = "ai-face-geneartor-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-fe24929d-086-ai-face-geneart.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_fe24929d-086"
+WAFFO_STORE_ID = "STO_05yaCWUEXIC9r6vemaye8v"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ai-face-geneartor-preview"
+database_id = "5a3f24e4-9755-4bad-a6e6-1a49405369c9"
+
+[env.production]
+name = "ai-face-geneartor"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://aifacegeneartoronline.com"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_fe24929d-086"
+WAFFO_STORE_ID = "STO_05yaCWUEXIC9r6vemaye8v"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ai-face-geneartor-production"
+database_id = "97efdb1d-80d4-4fed-b13d-99f6c4a3ac38"

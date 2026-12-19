@@ -1,0 +1,40 @@
+{
+  "title": "Privacy Policy – AI Face Geneartor",
+  "description": "How AI Face Geneartor handles your data: the free tool runs on your device and uploads nothing, cloud renders send your input to our server, and deletion is one message away.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what happens to your data on each path of the site. It was written for the tool as it works today, and it changes if the tool ever does.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-tool",
+      "title": "The free tool",
+      "body": "The browser tool draws faces entirely on your own device. Nothing about your session — the controls you set, the faces drawn, the PNG you download — is uploaded to any server."
+    },
+    {
+      "id": "cloud-renders",
+      "title": "Cloud renders and accounts",
+      "body": "A paid cloud render sends the input for that one image to this site's server, which returns the finished render. Account records keep the email you bought with and the render counts tied to it, for as long as your plan is active."
+    },
+    {
+      "id": "messages-payments-cookies",
+      "title": "Messages, payments and cookies",
+      "body": "Messages sent through the [contact form](/contact/) are kept so they can be answered. Payments are handled by the payment provider; the site never sees your card details. Cookie use is described on the [cookies page](/cookies/)."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "Ask for a copy of what the site holds about you, or for its deletion, through the contact form, naming the email or order concerned. Deletion requests are carried out promptly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy – AI Face Geneartor",
+    "url": "https://aifacegeneartoronline.com/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor",
+      "url": "https://aifacegeneartoronline.com/"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Terms of Service – AI Face Geneartor",
+  "description": "The terms for using AI Face Geneartor: what the tool generates, what you may do with downloads, acceptable use, liability and refunds.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of the site and its plans. By using the tool or buying a plan, you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "AI Face Geneartor draws faces of people who do not exist: the free tool composites a face on your device from the controls you set, and paid plans render photo-realistic faces in the cloud. Every image is a fully generated face in the style of a GAN face — a machine-made portrait, not a photograph of a real person — and the site makes no claim that any output depicts anyone real."
+    },
+    {
+      "id": "your-downloads",
+      "title": "What you may do with downloads",
+      "body": "You may use the files you generate and download, including commercially, in your own projects. You may not present a generated face as a real person's photo in a way that deceives, and you may not use outputs for impersonation, harassment, or any unlawful purpose."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not attempt to abuse, resell or automate access to the site's render capacity beyond what your plan allows. Accounts used to circumvent plan limits may be suspended."
+    },
+    {
+      "id": "liability-refunds",
+      "title": "Liability and refunds",
+      "body": "The service is provided as is, without warranty. The site is not liable for how you use generated images. Refunds follow the policy on the [refund page](/refund/); subscriptions cancel anytime and run to the end of the paid period. Data handling is on the [privacy page](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service – AI Face Geneartor",
+    "url": "https://aifacegeneartoronline.com/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor",
+      "url": "https://aifacegeneartoronline.com/"
+    }
+  }
+}

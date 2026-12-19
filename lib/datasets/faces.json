@@ -1,0 +1,56 @@
+{
+ "collection": "faces",
+ "observedAt": "2026-12-16T06:19:03.144Z",
+ "recordCount": 5,
+ "records": [
+  {
+   "name": "This Person Does Not Exist",
+   "fields": {
+    "output": "human face near-perfect in its realism yet totally fake",
+    "generation-behavior": "each refresh generates another face in an endless sequence",
+    "underlying-technology": "generative adversarial network (GAN)",
+    "use-cases": "starting to be used in CGI movies and ads",
+    "privacy-risk": "generated faces can bear striking resemblance to actual people in the training data, exposing their identity",
+    "known-vulnerability": "membership attack can unmask real faces the GAN was trained on"
+   },
+   "sourceUrl": "https://www.technologyreview.com/2021/10/12/1036844/ai-gan-fake-faces-data-privacy-security-leak/"
+  },
+  {
+   "name": "Face Generator",
+   "fields": {
+    "output": "unique, expressive AI-generated faces in real time",
+    "customization": "create unique faces by your parameters",
+    "photo-upload": "upload and modify your photos",
+    "realism": "photo-realistic"
+   },
+   "sourceUrl": "https://generated.photos/"
+  },
+  {
+   "name": "Human Generator",
+   "fields": {
+    "output": "unique full-body humans",
+    "description": "most advanced full-body human generator",
+    "customization": "create unique full-body humans by your parameters",
+    "realism": "super realistic"
+   },
+   "sourceUrl": "https://generated.photos/"
+  },
+  {
+   "name": "GenYOU",
+   "fields": {
+    "type": "AI photo studio on your phone",
+    "output": "photos of the same person with hundreds of variations",
+    "photo-style": "unique, worry-free model photos"
+   },
+   "sourceUrl": "https://generated.photos/"
+  },
+  {
+   "name": "AI Anonymizer",
+   "fields": {
+    "function": "find faces by uploading a similar face",
+    "searches": "Faces database of pre-generated diverse faces"
+   },
+   "sourceUrl": "https://generated.photos/"
+  }
+ ]
+}

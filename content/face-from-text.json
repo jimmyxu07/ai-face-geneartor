@@ -1,0 +1,143 @@
+{
+  "title": "AI Face Generator From Text – Free, No Sign-Up",
+  "description": "Type a face description like \"young woman, black hair, green eyes, smiling\" and this free text-to-face AI face generator shows the closest matches, no sign-up needed.",
+  "h1": "AI Face Generator From Text",
+  "heroText": "Describe the face you need in plain English and this AI face generator from text turns your words into a set of attributes, then shows the closest faces from its tagged library. Every match downloads as a standard PNG — free, with no sign-up, and nothing is uploaded from your device. Prefer moving controls yourself? [Open the full generator](/).",
+  "ctas": [
+    {
+      "label": "Try it with the sample description",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Type a description, get faces",
+      "body": "Write the face the way you would brief a colleague — age, sex, hair color, eye color, expression — and the page parses your sentence, matches it against tagged faces, and lines up the closest ones for you to browse and download."
+    },
+    {
+      "id": "examples",
+      "title": "Descriptions that work",
+      "body": "Short, attribute-driven sentences match best. These three samples are also preloaded beside the tool so you can run them as they are.",
+      "items": [
+        {
+          "title": "\"Young woman, black hair, green eyes, smiling\"",
+          "body": "Parses to female, young adult, black hair, green eyes, smiling. A brief like this lands on the library's strongest match because every word names a tag the faces carry."
+        },
+        {
+          "title": "\"Middle-aged man, gray hair, brown eyes, serious\"",
+          "body": "Parses to male, middle-aged, gray hair, brown eyes, serious. Age bands such as young, middle-aged and older are understood; exact ages like 42 are rounded to the nearest band."
+        },
+        {
+          "title": "\"Older woman, blonde hair, blue eyes\"",
+          "body": "Parses to female, older, blonde hair, blue eyes, neutral expression. Leave out an attribute and the matcher simply ignores it, so two attributes are enough to start."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What it can and cannot do",
+      "body": "The text path is a matcher, not a painter: it finds faces already tagged, so its answers are only as specific as the tags.",
+      "items": [
+        {
+          "title": "It reads six attributes",
+          "body": "Sex, age band, ethnicity, eye color, hair color and emotion. Descriptions built from these — the same face parameters the generator's controls use — match precisely; wording like \"looks like my uncle\" or \"a face for a villain\" is too loose to match on."
+        },
+        {
+          "title": "It does not take photos",
+          "body": "This page matches a written description only. It never accepts an uploaded picture and cannot turn a photo into a face, which keeps the page free of likeness problems entirely."
+        },
+        {
+          "title": "It shows closest matches, not one exact face",
+          "body": "If no tagged face carries your exact combination, you still get the nearest faces in order of match, and you can refine the wording. For a face built to your exact combination, the [generator's controls](/) redraw it live instead."
+        },
+        {
+          "title": "It cannot name real people",
+          "body": "Descriptions of celebrities or of a specific living person do not work, because the library holds faces of people who do not exist. That is the point: every download is safe to publish."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "Short answers to what visitors most often want cleared up before they type a description."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How specific can my description be?",
+      "answer": "As specific as the six attributes the library is tagged on: sex, age band, ethnicity, eye color, hair color and emotion. \"Young woman, black hair, green eyes, smiling\" is ideal. Nouns the tags do not carry, like a beard style or glasses, are ignored by the matcher rather than guessed at, so describe only what you can name in those six slots."
+    },
+    {
+      "question": "Is this tool really free?",
+      "answer": "Yes. Describing a face, browsing the matches and downloading the PNGs cost nothing and need no account, and free use has no daily count. The paid plans add one thing this page does not do: photorealistic renders on a stronger cloud model, from $9 a month for 100 cloud renders. Details are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Where does my text go?",
+      "answer": "Your description is parsed on your own device as part of the free path, so the sentence you type is never uploaded to this site. Only a paid cloud render sends anything to the server, and it sends the attributes you chose, not your original wording. Nothing is stored after the face is drawn."
+    },
+    {
+      "question": "What if no face matches well?",
+      "answer": "You always see the closest matches in order, never an empty result. If none of them feels right, simplify the description to the attributes that matter most to you, or take the parsed attributes into the full generator and adjust them with the controls until the face is exactly yours. Both paths end in the same downloadable PNG."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Face Geneartor — from text",
+        "url": "https://aifacegeneartoronline.com/ai-face-generator-from-text/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Turns a plain-English face description into attributes and shows the closest faces from a tagged library, each downloadable as a PNG.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How specific can my description be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As specific as the six attributes the library is tagged on: sex, age band, ethnicity, eye color, hair color and emotion. \"Young woman, black hair, green eyes, smiling\" is ideal. Nouns the tags do not carry, like a beard style or glasses, are ignored by the matcher rather than guessed at, so describe only what you can name in those six slots."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this tool really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Describing a face, browsing the matches and downloading the PNGs cost nothing and need no account, and free use has no daily count. The paid plans add one thing this page does not do: photorealistic renders on a stronger cloud model, from $9 a month for 100 cloud renders. Details are on the [pricing page](/pricing/)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does my text go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your description is parsed on your own device as part of the free path, so the sentence you type is never uploaded to this site. Only a paid cloud render sends anything to the server, and it sends the attributes you chose, not your original wording. Nothing is stored after the face is drawn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if no face matches well?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You always see the closest matches in order, never an empty result. If none of them feels right, simplify the description to the attributes that matter most to you, or take the parsed attributes into the full generator and adjust them with the controls until the face is exactly yours. Both paths end in the same downloadable PNG."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
