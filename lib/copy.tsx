@@ -14,7 +14,9 @@ export function renderCopy(text: string, keyBase: string): ReactNode {
     if (link) {
       const label = link[1];
       const href = link[2];
-      return href.startsWith("http") ? (
+      return href.startsWith("mailto:") ? (
+        <a key={key} href={href}>{label}</a>
+      ) : href.startsWith("http") ? (
         <a key={key} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
       ) : (
         <Link key={key} href={href}>{label}</Link>

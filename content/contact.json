@@ -2,7 +2,7 @@
   "title": "Contact AI Face Geneartor",
   "description": "Write to AI Face Geneartor about a wrong-looking face, a missing option, a billing question or a privacy request. Tell us what to include for a fast answer.",
   "h1": "Contact AI Face Geneartor",
-  "heroText": "This site is run independently by its owner, and the message form below is the fastest way to reach us. Most messages get a reply within a few days.",
+  "heroText": "This site is run independently by its owner, and the message form below is the fastest way to reach us. Most messages get a reply within a few days. Prefer email? Write to [support@aifacegeneartoronline.com](mailto:support@aifacegeneartoronline.com).",
   "ctas": [],
   "sections": [
     {
@@ -47,7 +47,12 @@
     "publisher": {
       "@type": "Organization",
       "name": "AI Face Geneartor",
-      "url": "https://aifacegeneartoronline.com/"
+      "url": "https://aifacegeneartoronline.com/",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "support@aifacegeneartoronline.com",
+        "contactType": "customer support"
+      }
     }
   }
 }

@@ -158,6 +158,23 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// In production the Worker's own *.workers.dev address answers with a
+// permanent 301 to the same path and query on the site's domain (the preview
+// never redirects), so links to the workers.dev host land on the domain.
+export function workersDevRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  if (!url.hostname.toLowerCase().endsWith(".workers.dev")) return null;
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || !site.hostname.includes(".") ||
+      /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  url.protocol = "https:";
+  url.hostname = site.hostname;
+  url.port = "";
+  return url.href;
+}
+
 export function publicHostRedirect(request, env) {
   if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
   const url = new URL(request.url);
@@ -204,6 +221,8 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const workersDev = workersDevRedirect(request, env);
+    if (workersDev) return Response.redirect(workersDev, 301);
     // The site's own /api routes answer before the asset layer: the assets
     // fallback would turn an API miss into the site's 404 HTML page.
     const response = (await handleApiRequest(request, env, ctx))

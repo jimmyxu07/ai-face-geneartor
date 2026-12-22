@@ -18,6 +18,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteEvents } from "@/components/SiteEvents";
 import { AccountArea } from "@/components/AccountArea";
 import PaidReturn from "@/components/site/PaidReturn";
+import { renderCopy } from "@/lib/copy";
 
 const CONTACT_PATH = "/contact/";
 
@@ -143,7 +144,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             ) : null}
             <span>{config.brandName}</span>
           </Link>
-          <p className="footer-note">{config.footerNote}</p>
+          <p className="footer-note">{renderCopy(config.footerNote ?? "", "footer-note")}</p>
         </div>
         {(config.footerGroups ?? []).map((group) => (
           <nav className="footer-group" key={group.title} aria-label={group.title}>
