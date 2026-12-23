@@ -1,0 +1,63 @@
+{
+  "title": "AI Baby Face Generator – Free, No Sign-Up",
+  "description": "Generate cute AI baby and child faces free in your browser — sliders for age, sex, ethnicity, eye and hair color, instant redraw, watermark-free PNG download.",
+  "h1": "AI Baby Face Generator",
+  "heroText": "This is the same in-browser generator as the homepage, preset to the Baby and Child age band. Move the sliders, watch the face redraw instantly, and download the result as a watermark-free PNG — no sign-up, nothing uploaded.",
+  "ctas": [
+    {
+      "label": "Generate a baby face",
+      "href": "/ai-baby-face-generator/",
+      "primary": true
+    },
+    {
+      "label": "Describe a face in words instead",
+      "href": "/ai-face-generator-from-text/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Slide to the face you want",
+      "body": "The generator below is set to the Baby and Child age band before you touch anything. Four sliders shape the face — sex, ethnicity, eye color and hair color — and every change redraws it on the spot, no queue, no waiting screen. Not in a tweaking mood? Hit Random and the tool hands you a ready-made cute baby face you can keep adjusting from there.",
+      "items": [
+        {
+          "title": "Age preset to Baby and Child",
+          "body": "The age control arrives on the young bands, so the first face you see is already a child's."
+        },
+        {
+          "title": "Four sliders, live redraw",
+          "body": "Sex, ethnicity, eye color and hair color update the face the moment you move them."
+        },
+        {
+          "title": "Random for an instant start",
+          "body": "One press draws a complete cute baby face with nothing set by hand."
+        }
+      ]
+    },
+    {
+      "id": "free-and-private",
+      "title": "Free, and it all stays on your device",
+      "body": "The tool runs entirely in your browser. Nothing you set — and no face it draws — is uploaded anywhere, because the drawing happens on your own device. There is no account to create and nothing to pay to use it, which is exactly how the homepage generator works too."
+    },
+    {
+      "id": "download",
+      "title": "Download a clean PNG",
+      "body": "Happy with the face? The download button saves it as a watermark-free PNG — the same export path as the main generator — and it opens straight into Photoshop, Figma, Canva or any other design tool."
+    },
+    {
+      "id": "what-it-is-not",
+      "title": "What this tool is not",
+      "body": "An honest note before you build on it: this generator draws stylized faces in your browser. It does not produce photorealistic faces, it does not blend two parents' photos together, and it is not a prediction of what your child will look like. Use it for illustrations, characters, placeholders and mockups — not for family forecasts."
+    },
+    {
+      "id": "other-generators",
+      "title": "When a baby face isn't the face you need",
+      "body": "The preset here covers only the young age bands. For adult faces and the full range of parameters, use the [homepage generator](/). And if you'd rather describe a face in words than slide for it, the [text-based variant](/ai-face-generator-from-text/) takes a description instead."
+    },
+    {
+      "id": "draw-now",
+      "title": "Draw your baby face",
+      "body": "The generator is loaded right at the top of this page. Generate a baby face now — slide it, randomize it, download it — and keep going until it's the one you want."
+    }
+  ]
+}

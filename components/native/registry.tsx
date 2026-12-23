@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import AiFaceGeneratorFromTextPage from "./AiFaceGeneratorFromTextPage";
+import AiBabyFaceGeneratorPage from "./AiBabyFaceGeneratorPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
@@ -26,6 +27,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/ai-face-generator-from-text/": AiFaceGeneratorFromTextPage,
+  "/ai-baby-face-generator/": AiBabyFaceGeneratorPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,

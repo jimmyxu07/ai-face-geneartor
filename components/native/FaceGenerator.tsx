@@ -200,8 +200,16 @@ function ChipField({
   );
 }
 
-export default function FaceGenerator({ strings }: { strings: FaceGeneratorStrings }) {
-  const [face, setFace] = useState<SpecFace>(DEFAULT_FACE);
+export default function FaceGenerator({
+  strings,
+  preset,
+}: {
+  strings: FaceGeneratorStrings;
+  // A tool-variant page can arrive with different starting values (the baby
+  // page opens on the Child band); every control still works the same way.
+  preset?: Partial<SpecFace>;
+}) {
+  const [face, setFace] = useState<SpecFace>(() => ({ ...DEFAULT_FACE, ...preset }));
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

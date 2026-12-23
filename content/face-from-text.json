@@ -50,7 +50,7 @@
         },
         {
           "title": "It shows closest matches, not one exact face",
-          "body": "If no tagged face carries your exact combination, you still get the nearest faces in order of match, and you can refine the wording. For a face built to your exact combination, the [generator's controls](/) redraw it live instead."
+          "body": "If no tagged face carries your exact combination, you still get the nearest faces in order of match, and you can refine the wording. For a face built to your exact combination, the [generator's controls](/) redraw it live instead. Looking for babies and children? The [AI Baby Face Generator](/ai-baby-face-generator/) is the same generator preset to the child age band."
         },
         {
           "title": "It cannot name real people",

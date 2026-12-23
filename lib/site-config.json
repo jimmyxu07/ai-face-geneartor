@@ -238,6 +238,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-19"
+    },
+    {
+      "path": "/ai-baby-face-generator/",
+      "contentKey": "ai-baby-face-generator",
+      "role": "tool_variant",
+      "title": "AI Baby Face Generator – Free, No Sign-Up",
+      "description": "Generate cute AI baby and child faces free in your browser — sliders for age, sex, ethnicity, eye and hair color, instant redraw, watermark-free PNG download.",
+      "index": true,
+      "navLabel": "Baby Face Generator",
+      "lastModified": "2026-12-23",
+      "canonical": "/ai-baby-face-generator/"
     }
   ],
   "nav": [
@@ -252,6 +263,10 @@
     {
       "label": "From Text",
       "href": "/ai-face-generator-from-text/"
+    },
+    {
+      "label": "Baby Face Generator",
+      "href": "/ai-baby-face-generator/"
     }
   ],
   "navGroups": [],
