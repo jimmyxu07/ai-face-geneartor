@@ -101,12 +101,17 @@ export function SiteAnalytics() {
     }
 
     try {
-      // Plausible: the src is the config's own value, never written here; a
-      // non-https or unparseable src is skipped.
+      // Plausible: the src is the config's own value, never written here; an
+      // unparseable or non-https src is skipped.
       const plausible = tags.plausible;
-      if (plausible?.src && plausible.src.indexOf("https://") === 0) {
-        const url = new URL(plausible.src);
-        if (url.protocol === "https:" && !document.querySelector(`script[src="${plausible.src}"]`)) {
+      if (plausible?.src) {
+        let httpsSrc = false;
+        try {
+          httpsSrc = new URL(plausible.src).protocol === "https:";
+        } catch {
+          httpsSrc = false;
+        }
+        if (httpsSrc && !document.querySelector(`script[src="${plausible.src}"]`)) {
           appendScript(plausible.src, { "data-domain": plausible.domain ?? "" }, true);
         }
       }
