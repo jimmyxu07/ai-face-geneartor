@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-23 · Live payments on production: PAYMENT_MERCHANT_ID/PAYMENT_PRIVATE_KEY piped (status keysBound:true mode:live), live webhook ea4305c3 already exists at https://aifacegeneartoronline.com/api/pay/webhook (testMode:false, all — why: Turn 8 repair run: .cache/waffo-verify.mjs and .cache/waffo-webhook.mjs output 2026-12-xx; secrets were missing from the production Worker until piped this run. Next run must introspect the Query args for product listing (probe scripts in .cache/), find/create (from run_f25ac635-0db)
 - 2026-12-14 · The factory copy gate h1_missing_keyword:/ expects the misspelled internal identifier "AI Face Geneartor" in content/home.json's h1; the PRD decision_log and copy-freeze explicitly require the correct spelling "AI Face G — why: Teardown-matrix keyword column carries the raw task-input keyword (with typo); PRD line 11: the task's primary keyword carries a misspelling, real searchers use the correct one, so the typo'd string must never enter a public page. (from run_84683466-f0b)
 
 ## Lessons
