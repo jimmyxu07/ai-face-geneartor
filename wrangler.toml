@@ -53,7 +53,7 @@ WAFFO_STORE_ID = "STO_2zCHWwo4xubWL1ZYTZSyDD"
 # tier -> product id in the site's own Waffo store (created 2026-12-19 from the
 # pricing contract; products are published, so the same ids charge in test and,
 # once the live keys are connected, in live mode).
-WAFFO_PRODUCT_MAP = "pro:PROD_5LweEd90kmcQWHX9g1cAi0,pro-annual:PROD_0gNunWFDjjf657wat65aOe,studio:PROD_0rMdr1r1iukjsmDO1NgX8s,studio-annual:PROD_3PVJYTdnOv5w1jhA6OIUC8,pack-50:PROD_1cnxOmJIhYbFKN67SI8Uhn,pack-200:PROD_5FGpRqdhfVQ43RbWHMH0te"
+WAFFO_PRODUCT_MAP = "pro:PROD_1UebdzAmbHoDWXZlg0ms01,pro-annual:PROD_1JnYYM0bJBU5MNr0YSGOOb,studio:PROD_5vW33rrAih8GBfuMHkqcoP,studio-annual:PROD_0Odq8cyoA2f3xdGcIz05ln,pack-50:PROD_3bAMu0Y651CmqsIq0nOxjI,pack-200:PROD_17nPiiTwRekSjOtpHf8Pmv"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -81,7 +81,7 @@ NEXT_PUBLIC_SITE_URL = "https://aifacegeneartoronline.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_fe24929d-086"
 WAFFO_STORE_ID = "STO_2zCHWwo4xubWL1ZYTZSyDD"
-WAFFO_PRODUCT_MAP = "pro:PROD_5LweEd90kmcQWHX9g1cAi0,pro-annual:PROD_0gNunWFDjjf657wat65aOe,studio:PROD_0rMdr1r1iukjsmDO1NgX8s,studio-annual:PROD_3PVJYTdnOv5w1jhA6OIUC8,pack-50:PROD_1cnxOmJIhYbFKN67SI8Uhn,pack-200:PROD_5FGpRqdhfVQ43RbWHMH0te"
+WAFFO_PRODUCT_MAP = "pro:PROD_1UebdzAmbHoDWXZlg0ms01,pro-annual:PROD_1JnYYM0bJBU5MNr0YSGOOb,studio:PROD_5vW33rrAih8GBfuMHkqcoP,studio-annual:PROD_0Odq8cyoA2f3xdGcIz05ln,pack-50:PROD_3bAMu0Y651CmqsIq0nOxjI,pack-200:PROD_17nPiiTwRekSjOtpHf8Pmv"
 
 [[env.production.d1_databases]]
 binding = "DB"
