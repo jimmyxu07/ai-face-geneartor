@@ -1263,6 +1263,10 @@
   "analyticsTags": {
     "ga4": "G-MBC1KRVSDD",
     "clarity": "ztxkdl8co5",
-    "gtm": "GTM-NLV75G7L"
+    "gtm": "GTM-NLV75G7L",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aifacegeneartoronline.com"
+    }
   }
 }
