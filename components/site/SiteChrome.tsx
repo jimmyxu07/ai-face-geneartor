@@ -22,6 +22,29 @@ import { renderCopy } from "@/lib/copy";
 
 const CONTACT_PATH = "/contact/";
 
+// The site's own brand mark when no logo image is configured: the camera
+// viewfinder corners over a "lens" dot, drawn in the site's palette.
+function BrandMark({ size }: { size: number }) {
+  return (
+    <svg
+      className="brand-logo brand-mark"
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="square">
+        <path d="M10 20 V10 H20" />
+        <path d="M44 10 H54 V20" />
+        <path d="M54 44 V54 H44" />
+        <path d="M20 54 H10 V44" />
+      </g>
+      <circle className="brand-dot" cx="32" cy="32" r="11" />
+    </svg>
+  );
+}
+
 export function SiteHeader({
   config,
   currentPath,
@@ -63,7 +86,9 @@ export function SiteHeader({
           {config.brandLogo ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
-          ) : null}
+          ) : (
+            <BrandMark size={28} />
+          )}
           <span>{config.brandName}</span>
         </Link>
         <div className="header-menu" ref={rootRef}>
@@ -90,7 +115,9 @@ export function SiteHeader({
             <Link className="header-cta" href="/" onClick={() => setOpen(false)}>
               {strings.headerCta}
             </Link>
-            <AccountArea planName={(id) => ui.paid.planNames[id] || id} />
+            <div className="header-account">
+              <AccountArea planName={(id) => ui.paid.planNames[id] || id} />
+            </div>
             <button
               type="button"
               className="header-burger"
@@ -141,7 +168,9 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             {config.brandLogo ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img className="brand-logo" src={config.brandLogo} alt="" width={24} height={24} />
-            ) : null}
+            ) : (
+              <BrandMark size={24} />
+            )}
             <span>{config.brandName}</span>
           </Link>
           <p className="footer-note">{renderCopy(config.footerNote ?? "", "footer-note")}</p>

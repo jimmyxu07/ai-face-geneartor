@@ -1,11 +1,13 @@
 // components/native/PricingPage.tsx — the pricing page drawn to the approved
-// design: the Free card, the subscription column with the monthly/yearly
-// toggle, and the one-time packs as size rows with their per-face prices,
-// then the comparison table, the closing action and the billing FAQ. Each
-// paid plan's buy control is a CheckoutGate: a checkout link only while the
-// Worker reports its payment keys bound and a store product mapped for the
-// tier, the coming-soon chip otherwise — never a control that leads to a
-// raw backend error.
+// composition: a short value line with the reproducible
+// see-exactly-what-you-get steps above the plans, then the three plan columns
+// (Free, the subscription tiers under the monthly/yearly toggle, the one-time
+// packs as size rows), the billing FAQ directly below the plans, the feature
+// comparison table and the closing action — all in content order. Each paid
+// plan's buy control is a CheckoutGate: a checkout link only while the Worker
+// reports its payment keys bound and a store product mapped for the tier,
+// the coming-soon chip otherwise — never a control that leads to a raw
+// backend error.
 
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
@@ -17,20 +19,26 @@ import CheckoutGate from "./CheckoutGate";
 
 type Item = { title: string; body: string };
 type TableRow = { cells: string[] };
-type TableSpec = { caption: string; columns: string[]; rows: TableRow[] };
+type TableSpec = {
+  caption: string;
+  columns: string[];
+  rows: TableRow[];
+  lastCheckedAt?: string;
+};
+type Section = {
+  id: string;
+  title: string;
+  body: string;
+  items?: Item[];
+  steps?: Item[];
+  table?: TableSpec;
+};
 
 const content = docJson as {
   h1: string;
   heroText: string;
   ctas?: Array<{ label: string; href: string }>;
-  sections: Array<{
-    id: string;
-    title: string;
-    body: string;
-    items?: Item[];
-    table?: TableSpec;
-    lastCheckedAt?: string;
-  }>;
+  sections: Section[];
   faq?: Array<{ question: string; answer: string }>;
   schema?: unknown;
 };
@@ -39,31 +47,34 @@ type CardSpec = {
   index: number;
   figure: string;
   unit: string;
-  perFace?: string;
+  per?: string;
   featured?: boolean;
+  outlineCta?: boolean;
   checkout?: string;
   checkoutLabel?: string;
 };
 
 // The big figures are the prices the pricing contract charges, split out of
-// the approved card copy so each plan reads at a glance.
-const FREE_CARD: CardSpec = { index: 0, figure: "$0", unit: "nothing to pay" };
+// the approved card copy so each plan reads at a glance; `per` is the honest
+// per-render price each amount works out to ($9/100, $29/500, $90/1200,
+// $290/6000, $19/50, $59/200).
+const FREE_CARD: CardSpec = { index: 0, figure: "$0", unit: "nothing to pay", outlineCta: true };
 
 const MONTHLY_CARDS: CardSpec[] = [
-  { index: 1, figure: "$9", unit: "a month", featured: true, checkout: "pro", checkoutLabel: "Get Pro" },
-  { index: 3, figure: "$29", unit: "a month", checkout: "studio", checkoutLabel: "Get Studio" },
+  { index: 1, figure: "$9", unit: "a month", per: "$0.09 a render", featured: true, checkout: "pro", checkoutLabel: "Get Pro" },
+  { index: 3, figure: "$29", unit: "a month", per: "$0.058 a render", checkout: "studio", checkoutLabel: "Get Studio" },
 ];
 
 const YEARLY_CARDS: CardSpec[] = [
-  { index: 2, figure: "$7.50", unit: "a month", featured: true, checkout: "pro-annual", checkoutLabel: "Get Pro yearly" },
-  { index: 4, figure: "$24.17", unit: "a month", checkout: "studio-annual", checkoutLabel: "Get Studio yearly" },
+  { index: 2, figure: "$7.50", unit: "a month", per: "$0.075 a render", featured: true, checkout: "pro-annual", checkoutLabel: "Get Pro yearly" },
+  { index: 4, figure: "$24.17", unit: "a month", per: "$0.048 a render", checkout: "studio-annual", checkoutLabel: "Get Studio yearly" },
 ];
 
-// One-time packs as size rows: the contract's totals with the per-face price
-// each works out to ($19 / 50, $59 / 200).
+// One-time packs as size rows: the contract's totals with the per-render
+// price each works out to ($19 / 50, $59 / 200).
 const PACKS: CardSpec[] = [
-  { index: 5, figure: "$19", unit: "once", perFace: "$0.38 per face", checkout: "pack-50", checkoutLabel: "Buy 50 Renders Pack" },
-  { index: 6, figure: "$59", unit: "once", perFace: "$0.30 per face", checkout: "pack-200", checkoutLabel: "Buy 200 Renders Pack" },
+  { index: 5, figure: "$19", unit: "once", per: "$0.38 a render", checkout: "pack-50", checkoutLabel: "Buy 50 Renders Pack" },
+  { index: 6, figure: "$59", unit: "once", per: "$0.30 a render", checkout: "pack-200", checkoutLabel: "Buy 200 Renders Pack" },
 ];
 
 function planName(title: string): string {
@@ -107,13 +118,16 @@ function PlanCard({
       <h3 className="plan-name">{planName(item.title)}</h3>
       <p className="plan-price">
         <span className="plan-figure">{spec.figure}</span>
+        <span className="plan-unit">{spec.unit}</span>
       </p>
-      <p className="plan-unit">{spec.unit}</p>
-      {spec.perFace ? <p className="plan-unit">{spec.perFace}</p> : null}
+      {spec.per ? <p className="plan-per">{spec.per}</p> : null}
       <div className="plan-body">{renderCopy(item.body, `plan-${spec.index}`)}</div>
       <div className="plan-cta-row">
         {ctaHref && ctaLabel ? (
-          <a className="btn-primary" href={ctaHref}>
+          <a
+            className={spec.outlineCta ? "btn-outline" : "btn-primary"}
+            href={ctaHref}
+          >
             {ctaLabel}
           </a>
         ) : null}
@@ -129,11 +143,14 @@ function PlanCard({
 
 export default function PricingPage() {
   const strings = uiStringsFor(siteConfig.language);
-  const plans = content.sections.find((section) => section.id === "plans");
-  const comparison = content.sections.find((section) => section.id === "comparison");
+  const byId = (id: string) => content.sections.find((section) => section.id === id);
+  const value = byId("value");
+  const plans = byId("plans");
+  const faqSection = byId("faq");
+  const comparison = byId("comparison");
+  const cta = byId("cta");
   const table = comparison?.table;
-  const lastChecked = comparison?.lastCheckedAt;
-  const cta = content.sections.find((section) => section.id === "cta");
+  const lastChecked = table?.lastCheckedAt;
   const items = plans?.items ?? [];
   const byIndex = (index: number) => items[index];
   const freeCta = content.ctas?.[0];
@@ -169,9 +186,24 @@ export default function PricingPage() {
           </div>
         ) : null}
 
+        {value ? (
+          <section className="section" id="value" aria-labelledby="value-title">
+            <h2 id="value-title">{value.title}</h2>
+            <p>{renderCopy(value.body, "value-body")}</p>
+            <ol className="value-steps">
+              {(value.steps ?? value.items ?? []).map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}</strong>
+                  <span>{renderCopy(step.body, `value-${step.title.slice(0, 16)}`)}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
         {plans ? (
-          <section className="section" id="plans">
-            <h2>{plans.title}</h2>
+          <section className="section" id="plans" aria-labelledby="plans-title">
+            <h2 id="plans-title">{plans.title}</h2>
             <p>{renderCopy(plans.body, "plans-body")}</p>
             <BillingProvider>
               <div className="billing-row">
@@ -205,30 +237,47 @@ export default function PricingPage() {
                     yearly={cardSet(YEARLY_CARDS)}
                   />
                 </div>
-              <div className="plans-packs">
-                <div className="pack-grid">
-                  {PACKS.map((spec) => {
-                    const item = byIndex(spec.index);
-                    if (!item) return null;
-                    return (
-                      <PlanCard
-                        key={item.title}
-                        item={item}
-                        spec={spec}
-                        chip={strings.billing.comingSoon}
-                      />
-                    );
-                  })}
-                </div>
+                <div className="plans-packs">
+                  <div className="pack-grid">
+                    {PACKS.map((spec) => {
+                      const item = byIndex(spec.index);
+                      if (!item) return null;
+                      return (
+                        <PlanCard
+                          key={item.title}
+                          item={item}
+                          spec={spec}
+                          chip={strings.billing.comingSoon}
+                        />
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             </BillingProvider>
           </section>
         ) : null}
 
+        {faqSection ? (
+          <section className="section" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">{faqSection.title}</h2>
+            <p>{renderCopy(faqSection.body, "faq-body")}</p>
+            {content.faq?.length ? (
+              <div className="qa-list">
+                {content.faq.map((entry) => (
+                  <details className="qa" key={entry.question}>
+                    <summary>{entry.question}</summary>
+                    <p>{renderCopy(entry.answer, `faq-${entry.question.slice(0, 12)}`)}</p>
+                  </details>
+                ))}
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+
         {table ? (
-          <section className="section" id="comparison">
-            <h2>{comparison?.title}</h2>
+          <section className="section" id="comparison" aria-labelledby="comparison-title">
+            <h2 id="comparison-title">{comparison?.title}</h2>
             <p>{renderCopy(comparison?.body ?? "", "comparison-body")}</p>
             <div className="table-wrap">
               <table className="compare">
@@ -284,20 +333,6 @@ export default function PricingPage() {
               <a className="btn-primary" href={freeCta?.href ?? "/"}>
                 {freeCta?.label ?? strings.billing.freeCta}
               </a>
-            </div>
-          </section>
-        ) : null}
-
-        {content.faq?.length ? (
-          <section className="section" id="faq">
-            <h2>{strings.billing.faqTitle}</h2>
-            <div className="qa-list">
-              {content.faq.map((entry) => (
-                <details className="qa" key={entry.question}>
-                  <summary>{entry.question}</summary>
-                  <p>{renderCopy(entry.answer, `faq-${entry.question.slice(0, 12)}`)}</p>
-                </details>
-              ))}
             </div>
           </section>
         ) : null}

@@ -16,14 +16,20 @@ import {
   parseDescription,
   parsedCaption,
 } from "@/lib/faces";
+import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 import type { FaceFromTextStrings } from "@/lib/ui-strings";
 
 const MATCH_COUNT = 6;
 
 export default function FromTextFaceGenerator({
   strings,
+  offer,
 }: {
   strings: FaceFromTextStrings;
+  // The pricing contract's entry offer, passed in by the page; the
+  // result-moment card renders with the matched result — never before a run
+  // and never on an unparsable description.
+  offer?: PaywallOffer;
 }) {
   const [description, setDescription] = useState<string>(strings.examples[0] ?? "");
   const [matches, setMatches] = useState<FaceParams[] | null>(null);
@@ -104,6 +110,7 @@ export default function FromTextFaceGenerator({
             const text = next.trim();
             if (!text) {
               setMatches(null);
+              setMatched(false);
               return;
             }
             run(text);
@@ -119,8 +126,9 @@ export default function FromTextFaceGenerator({
               <button
                 key={example}
                 type="button"
-                className="chip"
-                aria-pressed={description === example}
+                className={`chip${description === example ? " is-on" : ""}`}
+                data-shipsite-example=""
+                aria-current={description === example ? "true" : undefined}
                 onClick={() => {
                   touched.current = true;
                   setDescription(example);
@@ -131,6 +139,9 @@ export default function FromTextFaceGenerator({
               </button>
             ))}
           </div>
+          <p className="ftt-example-credit" data-shipsite-example-credit>
+            {strings.examplesCredit}
+          </p>
         </div>
         <div className="tool-actions capability-actions">
           <button
@@ -143,7 +154,7 @@ export default function FromTextFaceGenerator({
           </button>
         </div>
         {error ? (
-          <p className="tool-status" role="status">
+          <p className="tool-status tool-status-error" role="status">
             {error}
           </p>
         ) : null}
@@ -199,6 +210,22 @@ export default function FromTextFaceGenerator({
                 </li>
               ))}
             </ul>
+        </div>
+      ) : null}
+
+      {matched && offerIsShowable(offer) ? (
+        <div className="tool-offer">
+          <OfferCard
+            moment="result"
+            offer={offer}
+            title={strings.resultOffer.title}
+            bullets={[
+              strings.resultOffer.bulletPhoto,
+              strings.resultOffer.bulletCount,
+              strings.resultOffer.bulletUse,
+            ]}
+            workaround={strings.resultOffer.secondary}
+          />
         </div>
       ) : null}
     </section>

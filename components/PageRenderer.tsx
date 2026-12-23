@@ -11,8 +11,21 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+import { uiStringsFor } from "../lib/ui-strings";
+// One recovery reload when a hashed chunk of the page deploy is gone - but
+// only while the visitor has not touched the page yet: tool actions, input,
+// change, paste and drop are captured before any handler runs; after the
+// first interaction the files, edits and results are kept, and a visible
+// error with an in-place retry takes over instead of a silent reload.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{
+var h=document.documentElement,note=h.getAttribute("data-chunk-note")||"Something failed to load.",retry=h.getAttribute("data-chunk-retry")||"Reload";
+var k="shipsite-chunk-reload:"+location.pathname,interacted=false;
+["pointerdown","mousedown","keydown","touchstart","input","change","paste","drop"].forEach(function(t){document.addEventListener(t,function(){interacted=true},{capture:true,passive:true})});
+function banner(){if(document.getElementById("shipsite-load-error"))return;var b=document.createElement("div");b.id="shipsite-load-error";b.setAttribute("role","status");b.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#101E1D;color:#E8EFEA;font:14px/1.45 Karla,system-ui,sans-serif;padding:12px 16px;border-radius:10px;border:1px solid #3D5852";var s=document.createElement("span");s.style.cssText="max-width:38em";s.textContent=note;var r=document.createElement("button");r.type="button";r.textContent=retry;r.style.cssText="background:#F0A84D;color:#101E1D;border:0;border-radius:8px;padding:9px 14px;font:600 14px/1 inherit;cursor:pointer;min-height:36px";r.addEventListener("click",function(){location.reload()});b.appendChild(s);b.appendChild(r);document.body.appendChild(b)}
+function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}if(interacted){banner();return}location.reload()}
+addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);
+addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()});
+}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -376,7 +389,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (
-    <html lang={pageLanguage}>
+    <html lang={pageLanguage} data-chunk-note={uiStringsFor(pageLanguage).chrome.chunkError} data-chunk-retry={uiStringsFor(pageLanguage).chrome.chunkRetry}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
         {/* charset, viewport, title and description come from Next metadata

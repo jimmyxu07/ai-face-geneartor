@@ -4,13 +4,14 @@
 // visitor's own device — the face is drawn into a canvas, nothing is
 // uploaded. DOM contract the acceptance sample drives (tool-specs.json):
 //   - the six declared inputs are visible native radio groups carrying
-//     data-tool-input with the spec ids (sex, age, eth, eye, hair, emo);
+//     data-tool-input with the spec ids (sex, age, eth, eyes, hair, emo);
 //     each option is a native radio whose value is the spec value string;
 //   - [data-face-frame][data-state="ready"] appears within seconds of load
 //     and the canvas's pixels change after every chip press and Random;
 //   - the caption lives in figcaption[data-face-attrs][data-tool-output] in
-//     the fixed form "Sex / Age / Ethnicity / Eye colour / Hair colour /
-//     Emotion" (e.g. "Man / Young / East Asian / Green / Blonde / Smiling");
+//     lowercase camera-metadata form "<age> <ethnicity> <sex>, <eyes> eyes,
+//     <hair> hair, <emotion>" (e.g. "young european woman, green eyes, red
+//     hair, smiling");
 //   - actions report into a data-tool-output status line: Random →
 //     "New face drawn — 6 tags randomized", download → "Saved face.png ·
 //     680×800 PNG".
@@ -26,141 +27,112 @@ import {
   type HairColor,
   type Sex,
 } from "@/lib/faces";
+import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 import type { FaceGeneratorStrings } from "@/lib/ui-strings";
 
 // The control values are the tool-spec value strings; the renderer's own
 // vocabulary lives in lib/faces, so a spec value is mapped to its renderer
 // form right before drawing.
-type SpecSex = "woman" | "man";
-type SpecAge = "child" | "young" | "middle-aged" | "elderly";
-type SpecEth = "caucasian" | "african" | "east-asian" | "south-asian" | "latino";
-type SpecEye = "brown" | "blue" | "green" | "grey" | "black";
-type SpecHair = "black" | "brown" | "blonde" | "red" | "grey" | "white";
-type SpecEmo = "neutral" | "smiling" | "sad" | "surprised" | "angry";
+type SpecSex = "Female" | "Male";
+type SpecAge = "Child" | "Young" | "Middle-aged" | "Elderly";
+type SpecEth =
+  | "European"
+  | "African"
+  | "East Asian"
+  | "South Asian"
+  | "Middle Eastern"
+  | "Latin American";
+type SpecEyes = "Brown" | "Blue" | "Green" | "Hazel" | "Grey" | "Black";
+type SpecHair = "Brown" | "Black" | "Blonde" | "Red" | "Grey" | "White";
+type SpecEmo = "Neutral" | "Smiling" | "Sad" | "Angry" | "Surprised";
 
 type SpecFace = {
   sex: SpecSex;
   age: SpecAge;
   eth: SpecEth;
-  eye: SpecEye;
+  eyes: SpecEyes;
   hair: SpecHair;
   emo: SpecEmo;
   seed: number;
 };
 
 const DEFAULT_FACE: SpecFace = {
-  sex: "woman",
-  age: "young",
-  eth: "caucasian",
-  eye: "green",
-  hair: "brown",
-  emo: "smiling",
+  sex: "Female",
+  age: "Young",
+  eth: "European",
+  eyes: "Green",
+  hair: "Brown",
+  emo: "Smiling",
   seed: 101,
 };
 
-const SEX_ORDER: readonly SpecSex[] = ["woman", "man"];
-const AGE_ORDER: readonly SpecAge[] = ["child", "young", "middle-aged", "elderly"];
+const SEX_ORDER: readonly SpecSex[] = ["Female", "Male"];
+const AGE_ORDER: readonly SpecAge[] = ["Child", "Young", "Middle-aged", "Elderly"];
 const ETH_ORDER: readonly SpecEth[] = [
-  "caucasian",
-  "african",
-  "east-asian",
-  "south-asian",
-  "latino",
+  "European",
+  "African",
+  "East Asian",
+  "South Asian",
+  "Middle Eastern",
+  "Latin American",
 ];
-const EYE_ORDER: readonly SpecEye[] = ["brown", "blue", "green", "grey", "black"];
-const HAIR_ORDER: readonly SpecHair[] = ["black", "brown", "blonde", "red", "grey", "white"];
-const EMO_ORDER: readonly SpecEmo[] = ["neutral", "smiling", "sad", "surprised", "angry"];
-
-// Spec value → display word (the caption and the chip labels say exactly what
-// the spec's option labels say).
-const SEX_WORD: Record<SpecSex, string> = { woman: "Woman", man: "Man" };
-const AGE_WORD: Record<SpecAge, string> = {
-  child: "Child",
-  young: "Young",
-  "middle-aged": "Middle-aged",
-  elderly: "Elderly",
-};
-const ETH_WORD: Record<SpecEth, string> = {
-  caucasian: "Caucasian",
-  african: "African",
-  "east-asian": "East Asian",
-  "south-asian": "South Asian",
-  latino: "Latino",
-};
-const EYE_WORD: Record<SpecEye, string> = {
-  brown: "Brown",
-  blue: "Blue",
-  green: "Green",
-  grey: "Grey",
-  black: "Black",
-};
-const HAIR_WORD: Record<SpecHair, string> = {
-  black: "Black",
-  brown: "Brown",
-  blonde: "Blonde",
-  red: "Red",
-  grey: "Grey",
-  white: "White",
-};
-const EMO_WORD: Record<SpecEmo, string> = {
-  neutral: "Neutral",
-  smiling: "Smiling",
-  sad: "Sad",
-  surprised: "Surprised",
-  angry: "Angry",
-};
+const EYE_ORDER: readonly SpecEyes[] = ["Brown", "Blue", "Green", "Hazel", "Grey", "Black"];
+const HAIR_ORDER: readonly SpecHair[] = ["Brown", "Black", "Blonde", "Red", "Grey", "White"];
+const EMO_ORDER: readonly SpecEmo[] = ["Neutral", "Smiling", "Sad", "Angry", "Surprised"];
 
 const ETH_TO_ENGINE: Record<SpecEth, Ethnicity> = {
-  caucasian: "European",
-  african: "African",
-  "east-asian": "East Asian",
-  "south-asian": "South Asian",
-  latino: "Latino",
+  European: "European",
+  African: "African",
+  "East Asian": "East Asian",
+  "South Asian": "South Asian",
+  "Middle Eastern": "Middle Eastern",
+  "Latin American": "Latino",
 };
 const EMO_TO_ENGINE: Record<SpecEmo, Emotion> = {
-  neutral: "neutral",
-  smiling: "smile",
-  sad: "sad",
-  surprised: "surprise",
-  angry: "angry",
+  Neutral: "neutral",
+  Smiling: "smile",
+  Sad: "sad",
+  Angry: "angry",
+  Surprised: "surprise",
 };
 
 // "Child" renders as a child inside that band, chosen by the seed; the other
 // bands map onto the renderer's adult bands.
 function engineAge(age: SpecAge, seed: number): AgeBand {
-  if (age === "child") {
+  if (age === "Child") {
     const childBands: readonly AgeBand[] = ["0-2", "3-12", "13-17"];
     return childBands[seed % childBands.length];
   }
-  if (age === "young") return "18-29";
-  if (age === "middle-aged") return seed % 2 === 0 ? "30-44" : "45-59";
+  if (age === "Young") return "18-29";
+  if (age === "Middle-aged") return seed % 2 === 0 ? "30-44" : "45-59";
   return "60+";
 }
 
 function engineFace(face: SpecFace): FaceParams {
   return {
-    sex: face.sex === "man" ? "male" : "female",
+    sex: (face.sex === "Male" ? "male" : "female") as Sex,
     seed: face.seed,
     age: engineAge(face.age, face.seed),
     ethnicity: ETH_TO_ENGINE[face.eth],
-    eyeColor: face.eye,
-    hairColor: face.hair,
-    hairLength: "long",
+    eyeColor: face.eyes.toLowerCase() as EyeColor,
+    hairColor: face.hair.toLowerCase() as HairColor,
+    hairLength: face.sex === "Male" ? "short" : "long",
     emotion: EMO_TO_ENGINE[face.emo],
   };
 }
 
-// The readout under the face: the chosen values in the spec's fixed form, so
-// what a visitor picked is exactly what the caption says.
+// The readout under the face: lowercase camera-metadata style, naming the six
+// attributes in the fixed order age, ethnicity, sex, eyes, hair, emotion.
 function specCaption(face: SpecFace): string {
-  return [
-    SEX_WORD[face.sex],
-    AGE_WORD[face.age],
-    ETH_WORD[face.eth],
-    EYE_WORD[face.eye],
-    HAIR_WORD[face.hair],
-    EMO_WORD[face.emo],
-  ].join(" / ");
+  const sexWord =
+    face.age === "Child"
+      ? face.sex === "Female"
+        ? "girl"
+        : "boy"
+      : face.sex === "Female"
+        ? "woman"
+        : "man";
+  return `${face.age.toLowerCase()} ${face.eth.toLowerCase()} ${sexWord}, ${face.eyes.toLowerCase()} eyes, ${face.hair.toLowerCase()} hair, ${face.emo.toLowerCase()}`;
 }
 
 type ChipOption = { value: string; label: string };
@@ -203,8 +175,14 @@ function ChipField({
 export default function FaceGenerator({
   strings,
   preset,
+  offer,
 }: {
   strings: FaceGeneratorStrings;
+  // The pricing contract's entry offer (lib/site-pricing), passed in by the
+  // page — the tool never reads site config. The result-moment card renders
+  // only after the visitor has drawn or saved a face of their own, never on
+  // first paint.
+  offer?: PaywallOffer;
   // A tool-variant page can arrive with different starting values (the baby
   // page opens on the Child band); every control still works the same way.
   preset?: Partial<SpecFace>;
@@ -214,6 +192,7 @@ export default function FaceGenerator({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
+  const [interacted, setInteracted] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -241,17 +220,33 @@ export default function FaceGenerator({
     (attr: Exclude<keyof SpecFace, "seed">) =>
     (value: string) => {
       setError(null);
+      setInteracted(true);
       setFace((f) => ({ ...f, [attr]: value }) as SpecFace);
     };
 
+  const pickRandom = <T,>(arr: readonly T[]): T => arr[Math.floor(Math.random() * arr.length)];
   const randomize = () => {
     setError(null);
-    setFace((f) => ({ ...f, seed: 1 + Math.floor(Math.random() * 1_000_000) }));
+    setInteracted(true);
+    // Random re-rolls the whole face — the pixels AND the caption — so the
+    // readout under the stage always names exactly what is drawn.
+    setFace(() => ({
+      sex: pickRandom(SEX_ORDER),
+      // A page's preset pins its band (the baby page stays on Child); Random
+      // re-rolls everything the page did not pin.
+      age: preset?.age ?? pickRandom(AGE_ORDER),
+      eth: pickRandom(ETH_ORDER),
+      eyes: pickRandom(EYE_ORDER),
+      hair: pickRandom(HAIR_ORDER),
+      emo: pickRandom(EMO_ORDER),
+      seed: 1 + Math.floor(Math.random() * 1_000_000),
+    }));
     setStatus(strings.randomDone);
   };
 
   const download = async () => {
     setBusy(true);
+    setInteracted(true);
     setError(null);
     try {
       await downloadFacePng(engineFace(face), "face.png");
@@ -263,14 +258,17 @@ export default function FaceGenerator({
     }
   };
 
-  const sexOptions: ChipOption[] = SEX_ORDER.map((value) => ({ value, label: SEX_WORD[value] }));
-  const ageOptions: ChipOption[] = AGE_ORDER.map((value) => ({ value, label: AGE_WORD[value] }));
-  const ethOptions: ChipOption[] = ETH_ORDER.map((value) => ({ value, label: ETH_WORD[value] }));
-  const eyeOptions: ChipOption[] = EYE_ORDER.map((value) => ({ value, label: EYE_WORD[value] }));
-  const hairOptions: ChipOption[] = HAIR_ORDER.map((value) => ({ value, label: HAIR_WORD[value] }));
-  const emoOptions: ChipOption[] = EMO_ORDER.map((value) => ({ value, label: EMO_WORD[value] }));
+  const optionsOf = (order: readonly string[]): ChipOption[] =>
+    order.map((value) => ({ value, label: value }));
+  const sexOptions: ChipOption[] = optionsOf(SEX_ORDER);
+  const ageOptions: ChipOption[] = optionsOf(AGE_ORDER);
+  const ethOptions: ChipOption[] = optionsOf(ETH_ORDER);
+  const eyeOptions: ChipOption[] = optionsOf(EYE_ORDER);
+  const hairOptions: ChipOption[] = optionsOf(HAIR_ORDER);
+  const emoOptions: ChipOption[] = optionsOf(EMO_ORDER);
 
   return (
+    <>
     <section
       className="tool"
       id="tool"
@@ -280,26 +278,6 @@ export default function FaceGenerator({
       aria-label={strings.toolLabel}
     >
       <div className="tool-body">
-        <figure className="face-figure" data-face data-face-frame data-state={ready ? "ready" : "empty"}>
-          <div className="face-stage">
-            <span className="stage-corner stage-corner-tl" aria-hidden />
-            <span className="stage-corner stage-corner-tr" aria-hidden />
-            <span className="stage-corner stage-corner-bl" aria-hidden />
-            <span className="stage-corner stage-corner-br" aria-hidden />
-            <canvas
-              ref={canvasRef}
-              className="face-canvas"
-              role="img"
-              aria-label={strings.canvasLabel}
-              width={680}
-              height={800}
-            />
-          </div>
-          <figcaption className="face-caption" data-face-attrs data-parse data-tool-output>
-            {specCaption(face)}
-          </figcaption>
-        </figure>
-
         <div className="tool-controls">
           <ChipField
             inputId="sex"
@@ -323,11 +301,11 @@ export default function FaceGenerator({
             onPick={pick("eth")}
           />
           <ChipField
-            inputId="eye"
+            inputId="eyes"
             label={strings.eyeColorLabel}
             options={eyeOptions}
-            current={face.eye}
-            onPick={pick("eye")}
+            current={face.eyes}
+            onPick={pick("eyes")}
           />
           <ChipField
             inputId="hair"
@@ -344,6 +322,26 @@ export default function FaceGenerator({
             onPick={pick("emo")}
           />
         </div>
+
+        <figure className="face-figure" data-face data-face-frame data-state={ready ? "ready" : "empty"}>
+          <div className="face-stage">
+            <span className="stage-corner stage-corner-tl" aria-hidden />
+            <span className="stage-corner stage-corner-tr" aria-hidden />
+            <span className="stage-corner stage-corner-bl" aria-hidden />
+            <span className="stage-corner stage-corner-br" aria-hidden />
+            <canvas
+              ref={canvasRef}
+              className="face-canvas"
+              role="img"
+              aria-label={strings.canvasLabel}
+              width={680}
+              height={800}
+            />
+          </div>
+          <figcaption className="face-caption" data-face-attrs data-parse data-tool-output>
+            {specCaption(face)}
+          </figcaption>
+        </figure>
       </div>
 
       <div className="tool-actions capability-actions">
@@ -367,11 +365,29 @@ export default function FaceGenerator({
           </p>
         ) : null}
         {error ? (
-          <p className="tool-status" role="status">
+          <p className="tool-status tool-status-error" role="status">
             {error}
           </p>
         ) : null}
       </div>
+
     </section>
+
+      {interacted && offerIsShowable(offer) ? (
+        <div className="tool-offer">
+          <OfferCard
+            moment="result"
+            offer={offer}
+            title={strings.resultOffer.title}
+            bullets={[
+              strings.resultOffer.bulletPhoto,
+              strings.resultOffer.bulletCount,
+              strings.resultOffer.bulletUse,
+            ]}
+            workaround={strings.resultOffer.secondary}
+          />
+        </div>
+      ) : null}
+    </>
   );
 }

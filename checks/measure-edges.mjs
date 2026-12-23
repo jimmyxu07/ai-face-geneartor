@@ -1,5 +1,5 @@
 // checks/measure-edges.mjs — the QA "one content edge" ruler: every page's
-// leftmost visible text must sit on one shared edge (144px at desktop, 16px at
+// leftmost visible text must sit on one shared edge (164px at desktop (1160px column + 24px gutters), 16px at
 // phone width, tolerance 12px). Also checks the tool fits its first screen
 // (h1 + primary on screen at 1440x900; primary + start of result at 390x844).
 // Prints one line per page: EDGE ... ok:true/false. Exits 0 only when all pass.
@@ -7,10 +7,10 @@ import { chromium } from "playwright";
 
 const BASE = process.env.SHIPSITE_URL || "http://127.0.0.1:4173";
 const routes = [
-  "/", "/ai-face-generator-from-text/", "/pricing/", "/contact/",
+  "/", "/ai-face-generator-from-text/", "/ai-baby-face-generator/", "/pricing/", "/contact/",
   "/privacy/", "/cookies/", "/refund/", "/terms/",
 ];
-const EXPECT = { 1440: 144, 390: 16 };
+const EXPECT = { 1440: 164, 390: 16 };
 const TOL = 12;
 
 const browser = await chromium.launch();

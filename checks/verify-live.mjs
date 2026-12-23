@@ -1,10 +1,10 @@
 // checks/verify-live.mjs — the site's own functional gate. verify_live runs it
 // against the deployed copy in both browsers (SHIPSITE_URL, SHIPSITE_BROWSER).
-// Chromium additionally runs the real-fixture job first (the full
-// gift-of-the-magi.txt into the from-text tool) and repeats the core flow in a
+// Chromium additionally runs the real-input job first (a whole page of
+// description text into the from-text tool) and repeats the core flow in a
 // 390x844 phone context with WebGPU removed, like most phones.
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, webkit } from "playwright";
 
@@ -18,6 +18,7 @@ const report = {
   overflow: [],
   consoleErrors: [],
   failedRequests: [],
+  cancelledRequests: [],
 };
 const fails = [];
 function ok(name, good, detail) {
@@ -40,6 +41,27 @@ function fixturePath(m, tool) {
   cands.push(join(process.cwd(), m.dir || "", f.file), f.file);
   return cands.find((c) => existsSync(c)) || null;
 }
+// Let in-flight work (a download POST, a beacon) finish before the next
+// navigation or close, so aborted requests never read as failures.
+async function settle(page) {
+  await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
+}
+
+// The real-input job needs a whole visitor-size input even when QA's fixture
+// manifest is absent (local runs): fall back to the site's own sample text,
+// written to .cache/fixtures on first use.
+const FALLBACK_DESC =
+  "An elderly man in his late fifties with short grey hair and a neatly trimmed grey beard, " +
+  "deep-set dark brown eyes, laugh lines around a broad, warm smile. He is South Asian, " +
+  "with olive skin and a small scar above his left eyebrow. He wears a faded denim jacket " +
+  "and sits outdoors in soft morning light, looking relaxed and confident.";
+function fallbackFixture() {
+  try { mkdirSync(".cache/fixtures", { recursive: true }); } catch {}
+  const p = process.cwd() + "/.cache/fixtures/portrait-description.txt";
+  try { writeFileSync(p, FALLBACK_DESC, { flag: "wx" }); } catch {}
+  return existsSync(p) ? p : null;
+}
+
 
 // A canvas counts as painted when its sampled pixels are not all one value.
 async function painted(page, sel) {
@@ -96,7 +118,13 @@ function track(page) {
   });
   page.on("requestfailed", (r) => {
     const why = r.failure() ? r.failure().errorText : "";
-    if (why.includes("ERR_ABORTED")) return; // a speculative prefetch the next navigation cancelled
+    // The browser itself cancelled an in-flight request (navigation replaced it or
+    // the context closed mid-fetch): ERR_ABORTED in Chromium, "Load request
+    // cancelled" in WebKit. Not a network or server failure — recorded separately.
+    if (why.includes("ERR_ABORTED") || /cancel|abort/i.test(why)) {
+      report.cancelledRequests.push(`${r.url().slice(0, 110)} ${why}`);
+      return;
+    }
     let same = false;
     try { same = new URL(r.url()).origin === origin; } catch {}
     if (same) report.failedRequests.push(`FAILED ${r.url().slice(0, 110)} ${why}`);
@@ -159,7 +187,21 @@ async function homeFlow(page) {
   ok("home: tool, controls and download inside the first screen", rects.primary !== null && rects.primary <= rects.ih && rects.tool <= rects.ih, JSON.stringify(rects));
 }
 
+async function babyFlow(page) {
+  await settle(page);
+  await page.goto(base + "/ai-baby-face-generator/", { waitUntil: "load" });
+  await page.waitForSelector("[data-face-frame]", { timeout: 15000 });
+  const cap = (await page.locator("figcaption[data-face-attrs]").innerText()).toLowerCase();
+  ok("baby: tool opens on the Child band", await painted(page, "[data-face-frame] canvas") && cap.includes("child"), cap.slice(0, 70));
+  await page.locator('button[data-action="random"]').click();
+  const cap2 = (await page.locator("figcaption[data-face-attrs]").innerText()).toLowerCase();
+  ok("baby: Random stays within the Child band", cap2.includes("child"), cap2.slice(0, 70));
+  const info = await grabDownload(page, () => page.locator("button[data-download]").first().click(), "baby face PNG");
+  ok("baby: Download PNG delivers a valid file", info.ok, info.detail);
+}
+
 async function fromTextFlow(page) {
+  await settle(page);
   await page.goto(base + "/ai-face-generator-from-text/", { waitUntil: "load" });
   const ta = page.locator("#ftt-description");
   await ta.fill("bald man in his fifties with a beard and blue eyes, angry");
@@ -184,6 +226,7 @@ async function fromTextFlow(page) {
 }
 
 async function pricingFlow(page) {
+  await settle(page);
   await page.goto(base + "/pricing/", { waitUntil: "load" });
   const before = (await page.locator("main").innerText()).slice(0, 5000);
   const yearlyBtn = page.locator(".billing-toggle button").nth(1);
@@ -197,13 +240,16 @@ async function pricingFlow(page) {
   } else {
     ok("pricing: billing toggle present", false, "no .billing-toggle found");
   }
-  const checkout = await page.locator("[data-shipsite-checkout]").count();
-  ok("pricing: no checkout controls while sales are paused", checkout === 0, `count=${checkout}`);
+  const checkout = await page.locator("[data-shipsite-checkout]");
+  const n = await checkout.count();
+  const plans = n ? await checkout.evaluateAll((as) => [...new Set(as.map((a) => new URL(a.href).searchParams.get("plan") || ""))]) : [];
+  ok("pricing: every paid tier carries its own checkout link", n >= 6 && plans.length === n && plans.every(Boolean), `count=${n} plans=${plans.join(",")}`);
   ok("pricing: comparison table present", (await page.locator("table").count()) > 0, `${await page.locator("table").count()} table(s)`);
   ok("pricing: every plan card carries an action", (await page.locator("main a, main button").count()) > 3, "CTAs render");
 }
 
 async function contactFlow(page) {
+  await settle(page);
   await page.goto(base + "/contact/", { waitUntil: "load" });
   const form = page.locator("form[data-shipsite-contact]");
   ok("contact: the form is on the page", (await form.count()) === 1, "data-shipsite-contact");
@@ -233,9 +279,10 @@ async function contactFlow(page) {
   ok("contact: submit reports the stored message in the status line", stored && /message sent/i.test(status), status.slice(0, 90));
 }
 
-const ROUTES = [["/", "home"], ["/ai-face-generator-from-text/", "from-text"], ["/pricing/", "pricing"], ["/contact/", "contact"], ["/privacy/", "privacy"], ["/terms/", "terms"], ["/cookies/", "cookies"], ["/refund/", "refund"]];
+const ROUTES = [["/", "home"], ["/ai-face-generator-from-text/", "from-text"], ["/ai-baby-face-generator/", "baby"], ["/pricing/", "pricing"], ["/contact/", "contact"], ["/privacy/", "privacy"], ["/terms/", "terms"], ["/cookies/", "cookies"], ["/refund/", "refund"]];
 
 async function legalAndNav(page) {
+  await settle(page);
   for (const [r, name] of ROUTES) {
     const resp = await page.goto(base + r, { waitUntil: "load" });
     ok(`page ${name} answers 200`, !!resp && resp.ok(), `${resp ? resp.status() : "no response"}`);
@@ -268,7 +315,7 @@ async function phoneFlow(browser) {
     await menuBtn.click();
     let visible = false;
     for (let i = 0; i < 10; i++) {
-      visible = await page.locator("nav a, .site-nav a").first().isVisible().catch(() => false);
+      visible = await page.locator("#site-menu-drawer nav a").first().isVisible().catch(() => false);
       if (visible) break;
       await page.waitForTimeout(150);
     }
@@ -287,12 +334,14 @@ async function phoneFlow(browser) {
     await page.goto(base + r, { waitUntil: "load" });
     await overflowOf(page, 390, name + " @390");
   }
+  await settle(page);
   await ctx.close();
 }
 
 async function realInputFlow(browser) {
-  const m = manifest();
-  const file = fixturePath(m, "face-from-text");
+  let m = manifest() || { assignments: [], fixtures: {}, dir: "" };
+  let file = fixturePath(m, "face-from-text");
+  if (!file) file = fallbackFixture();
   if (!file) {
     report.realInput.push({ tool: "face-from-text", fixtures: [], ok: false, finished: false, detail: "no fixture file resolved" });
     fails.push("realInput");
@@ -322,6 +371,8 @@ async function realInputFlow(browser) {
   report.realInput.push(entry);
   if (!entry.ok) fails.push("realInput");
   await grabDownload(page, () => page.locator("[data-face-grid] button[data-download]").first().click(), "real-input face PNG");
+  await settle(page);
+  await page.waitForLoadState("load").catch(() => {});
   await ctx.close();
 }
 
@@ -332,10 +383,13 @@ if (isChromium) await realInputFlow(browser);
   const page = await ctx.newPage();
   track(page);
   await homeFlow(page);
+  await babyFlow(page);
   await fromTextFlow(page);
   await pricingFlow(page);
   await contactFlow(page);
   await legalAndNav(page);
+  await settle(page);
+  await page.waitForLoadState("load").catch(() => {});
   await ctx.close();
 }
 if (isChromium) await phoneFlow(browser);

@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 
 const base = process.env.SHIPSITE_URL || "http://localhost:4173";
-const dir = "shots";
+const dir = ".cache/shots";
 fs.mkdirSync(dir, { recursive: true });
 
 let failures = 0;
@@ -76,8 +76,8 @@ measure("home desktop overflow", hd.scrollWidth <= 1440, hd.scrollWidth, "px", `
 measure("home desktop tool present", !!hd.tool, hd.tool ? hd.tool.width : 0, "px",
   hd.tool ? `tool x=${hd.tool.left} w=${hd.tool.width} top=${hd.tool.top} bottom=${hd.tool.bottom}` : "missing [data-operation]");
 if (hd.tool && hd.canvas) {
-  const twoCol = hd.canvas.left < hd.tool.left + hd.tool.width / 2;
-  measure("home desktop canvas left column", twoCol, hd.canvas.left, "px",
+  const twoCol = hd.canvas.left >= hd.tool.left + hd.tool.width / 2;
+  measure("home desktop canvas right column", twoCol, hd.canvas.left, "px",
     `tool x=${hd.tool.left} w=${hd.tool.width}, canvas x=${hd.canvas.left} w=${hd.canvas.width}`);
 }
 const dlD = hd.buttons.find((b) => /download/i.test(b.label));
@@ -101,6 +101,7 @@ if (hp.canvas) measure("home phone canvas present", true, hp.canvas.height, "px"
 // ---- Other pages, overflow + shots at 1440
 for (const [path, shot] of [
   ["/ai-face-generator-from-text/", "from-text-1440"],
+  ["/ai-baby-face-generator/", "baby-1440"],
   ["/pricing/", "pricing-1440"],
   ["/contact/", "contact-1440"],
 ]) {

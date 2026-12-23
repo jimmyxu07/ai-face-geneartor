@@ -1,8 +1,9 @@
 // components/native/ContactPage.tsx — the contact page composed to the
 // approved drawing: the working message form leads (the page's one primary
-// surface), the "what to write about" guide sits beside it, what the site
-// cannot help with closes the page. Posting goes to the site's own Worker,
-// which stores the message in the site's D1 database.
+// surface, with a status line that says whether the message was stored);
+// beside it, what to write about and what the site cannot help with, each
+// said once. Posting goes to the site's own Worker, which stores the message
+// in the site's D1 database.
 
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
@@ -22,9 +23,9 @@ const content = docJson as {
 
 export default function ContactPage() {
   const strings = uiStringsFor(siteConfig.language);
-  const byId = (id: string) => content.sections.find((s) => s.id === id);
-  const whatToWrite = byId("what-to-write");
-  const below = content.sections.filter((section) => section.id !== "what-to-write");
+  // The sections render in content order, all beside the form: what to write
+  // first, then what the site cannot help with.
+  const guide = content.sections ?? [];
 
   return (
     <>
@@ -56,45 +57,29 @@ export default function ContactPage() {
             <ContactForm strings={strings.contact} />
           </section>
 
-          {whatToWrite ? (
-            <aside className="contact-col contact-guide" id={whatToWrite.id}>
-              <h2>{whatToWrite.title}</h2>
-              <p>{renderCopy(whatToWrite.body, "what-to-write-body")}</p>
-              {whatToWrite.items ? (
-                <ul className="guide-list">
-                  {whatToWrite.items.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}</strong>
-                      <span>{renderCopy(item.body, `guide-${item.title}`)}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </aside>
-          ) : null}
+          <aside className="contact-col contact-guide">
+            {guide.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                aria-labelledby={`${section.id}-title`}
+              >
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                <p>{renderCopy(section.body, `${section.id}-body`)}</p>
+                {section.items ? (
+                  <ul className="guide-list">
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <strong>{item.title}</strong>
+                        <span>{renderCopy(item.body, `guide-${section.id}-${item.title.slice(0, 16)}`)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+          </aside>
         </div>
-
-        {below.map((section) => (
-          <section
-            className="section"
-            key={section.id}
-            id={section.id}
-            aria-labelledby={`${section.id}-title`}
-          >
-            <h2 id={`${section.id}-title`}>{section.title}</h2>
-            <p>{renderCopy(section.body, `${section.id}-body`)}</p>
-            {section.items ? (
-              <ul className="guide-list">
-                {section.items.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{renderCopy(item.body, `sec-${section.id}-${item.title.slice(0, 16)}`)}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </section>
-        ))}
       </main>
       <SiteFooter config={siteConfig} />
     </>

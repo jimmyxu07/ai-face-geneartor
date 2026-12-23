@@ -25,6 +25,8 @@ export type ChromeStrings = {
   headerCta: string;
   home: string;
   smallprint: string;
+  chunkError: string;
+  chunkRetry: string;
 };
 
 export type ContactStrings = {
@@ -80,6 +82,7 @@ export type FaceGeneratorStrings = {
   hairColor: Record<HairColor, string>;
   hairLength: Record<HairLength, string>;
   emotion: Record<GeneratorEmotion, string>;
+  resultOffer: ResultOfferStrings;
 };
 
 export type FaceFromTextStrings = {
@@ -103,10 +106,12 @@ export type FaceFromTextStrings = {
   downloadError: string;
   examplesLabel: string;
   examples: readonly string[];
+  examplesCredit: string;
   sexLabel: string;
   sex: Record<Sex, string>;
   castLabels: { who: string; ageBand: string; ethnicity: string; hair: string; eyes: string; expression: string };
   castCaption: string;
+  resultOffer: ResultOfferStrings;
 };
 
 export type UiStrings = {
@@ -127,6 +132,16 @@ export type PaidStrings = {
   dismiss: string;
 };
 
+/** The result-moment card's words (the contract's one paywall moment). */
+export type ResultOfferStrings = {
+  title: string;
+  bulletPhoto: string;
+  bulletCount: string;
+  bulletUse: string;
+  /** The free path still works; the higher tier as the comparison. */
+  secondary: string;
+};
+
 const en: UiStrings = {
   language: "en",
   chrome: {
@@ -138,6 +153,9 @@ const en: UiStrings = {
     headerCta: "Generate a face",
     home: "AI Face Geneartor home",
     smallprint: "Every face on this site shows a person who does not exist.",
+    chunkError:
+      "Part of this page failed to load, usually because the site just updated. Reload to get the current version — anything you generated here lives only on your device and would need to be redrawn.",
+    chunkRetry: "Reload the page",
   },
   face: {
     toolLabel: "AI face generator",
@@ -145,10 +163,10 @@ const en: UiStrings = {
     sexLabel: "Sex",
     ageLabel: "Age",
     ethnicityLabel: "Ethnicity",
-    eyeColorLabel: "Eye color",
-    hairColorLabel: "Hair color",
+    eyeColorLabel: "Eyes",
+    hairColorLabel: "Hair",
     hairLengthLabel: "Hair length",
-    emotionLabel: "Emotion",
+    emotionLabel: "Mood",
     moreOptions: "More options",
     randomDone: "New face drawn — 6 tags randomized.",
     savedAs: "Saved face.png · 680×800 PNG.",
@@ -156,6 +174,15 @@ const en: UiStrings = {
     downloadPng: "Download PNG",
     downloading: "Preparing PNG…",
     downloadError: "The download failed in this browser. Try again, or use a different browser.",
+    resultOffer: {
+      title: "Like this face? Render it photo-realistic",
+      bulletPhoto:
+        "A cloud model draws the same tags as a photographic portrait — skin, light and detail the on-device sketch cannot show",
+      bulletCount: "100 photo-realistic cloud renders every month",
+      bulletUse: "Commercial licence on every render, PNG downloads",
+      secondary:
+        "The sketch above stays free and unlimited — Studio ($29/month, 500 renders) is there when you need more.",
+    },
     sex: { female: "Female", male: "Male" },
     ageBands: {
       "0-17": "0–17",
@@ -202,10 +229,19 @@ const en: UiStrings = {
     },
   },
   fromText: {
+    resultOffer: {
+      title: "Like these faces? Render yours photo-realistic",
+      bulletPhoto:
+        "A cloud model draws the same description as a photographic portrait — skin, light and detail the on-device library cannot show",
+      bulletCount: "100 photo-realistic cloud renders every month",
+      bulletUse: "Commercial licence on every render, PNG downloads",
+      secondary:
+        "The library matching above stays free and unlimited — Studio ($29/month, 500 renders) is there when you need more.",
+    },
     toolLabel: "AI face generator from text",
     inputLabel: "Describe the face",
     placeholder: "young woman, black hair, green eyes, smiling",
-    match: "Find matching faces",
+    match: "Find faces",
     matching: "Searching the library…",
     canvasLabel: "Generated face preview",
     matchesHeading: "Closest matches in the library",
@@ -213,12 +249,12 @@ const en: UiStrings = {
     closestMatch: "closest match",
     partialReadout: "Words not used",
     noMatch: "No face in the library matches that description yet. Try fewer or simpler attributes — for example “young woman, black hair, green eyes, smiling”.",
-    inputError: "Describe the face in a few words first, then press Find matching faces.",
+    inputError: "Describe the face in a few words first, then press Find faces.",
     download: "Download PNG",
     downloading: "Preparing PNG…",
-    partialIntro: "Could not read a face from that description — showing the closest faces in the library instead.",
+    partialIntro: "We couldn't read a face from that description — showing the closest faces in the library instead.",
     closestLine: "The faces below are the closest matches in the tagged library.",
-    idleHint: "Describe the face above, then press Find matching faces — the closest library faces appear here.",
+    idleHint: "Describe the face above, then press Find faces — the closest library faces appear here.",
     downloadError: "The download failed in this browser. Try again, or use a different browser.",
     examplesLabel: "Try a description",
     examples: [
@@ -227,6 +263,8 @@ const en: UiStrings = {
       "older man, grey hair, serious",
       "child, brown hair, surprised",
     ],
+    examplesCredit:
+      "Sample descriptions written for this site. Every face they match comes from the site's own library of synthetic faces — no real person's photo — and is free to reuse.",
     sexLabel: "Sex",
     sex: { female: "Female", male: "Male" },
     castLabels: {
