@@ -13,7 +13,7 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Type a description, get faces",
+      "title": "Describe a face, see it parsed and matched",
       "body": "Write the face the way you would brief a colleague — age, sex, hair color, eye color, expression — and the page parses your sentence, matches it against tagged faces, and lines up the closest ones for you to browse and download."
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "id": "faq",
-      "title": "Questions people ask",
+      "title": "Text-to-face questions, answered",
       "body": "Short answers to what visitors most often want cleared up before they type a description."
     }
   ],

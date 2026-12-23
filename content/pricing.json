@@ -216,14 +216,23 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "SoftwareApplication",
     "name": "AI Face Geneartor cloud render plans",
     "url": "https://aifacegeneartoronline.com/pricing/",
     "brand": {
       "@type": "Brand",
       "name": "AI Face Geneartor"
     },
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any (web browser)",
     "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://aifacegeneartoronline.com/pricing/"
+      },
       {
         "@type": "Offer",
         "name": "Pro monthly",
