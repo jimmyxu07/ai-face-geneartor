@@ -1,58 +1,72 @@
 {
   "title": "Contact AI Face Geneartor",
-  "description": "Write to AI Face Geneartor about a wrong-looking face, a missing option, a billing question or a privacy request. Tell us what to include for a fast answer.",
+  "description": "Write to us about a result that looks wrong, a billing question or a privacy request. Tell us what you set and what you expected.",
   "h1": "Contact AI Face Geneartor",
-  "heroText": "This site is run independently by its owner, and the message form below is the fastest way to reach us. Most messages get a reply within a few days. Prefer email? Write to [support@aifacegeneartoronline.com](mailto:support@aifacegeneartoronline.com).",
+  "heroText": "Use the message form on this page — it reaches the site's owner directly. Tell us what you were doing, what you set, and what you expected, and we will answer.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What people write about",
-      "body": "Pick the kind of message below so you know what to include. Questions about plans and what they cost are answered on the [pricing page](/pricing/).",
+      "title": "What to write about",
+      "body": "Each kind of message helps us most with a few details included. Write through the form on this page — it reaches the owner of AI Face Geneartor directly.",
       "items": [
         {
-          "title": "A face that looks wrong",
-          "body": "If a generated or random face generator result looks off — wrong age, wrong hair colour, distorted features — include the exact controls you set and describe what you expected instead. A screenshot of the result helps."
+          "title": "A result that looks wrong",
+          "body": "Include the attributes you set (or the text description you typed) and the result you expected."
         },
         {
-          "title": "A missing option or character faces you need",
-          "body": "Tell us which face parameters or character faces you could not build with the current controls, and what you were trying to make. Requests shape what gets built next."
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where you got stuck. The most useful requests become tools."
         },
         {
-          "title": "Plans, billing and orders",
-          "body": "For a charge question, include the email used at checkout, the date of the charge, and the plan or pack you bought."
+          "title": "Billing",
+          "body": "Include the email on your receipt. Cancellation and refunds are described on the [refund policy](/refund/) page."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "To ask what data the site holds or to have it deleted, say which email or order the request concerns. Details live on the [privacy page](/privacy/)."
+          "title": "Privacy or deletion",
+          "body": "Say what data concerns you; see the [privacy policy](/privacy/) for what is and is not collected."
         }
       ]
     },
     {
-      "id": "what-to-include",
-      "title": "How to get a fast answer",
-      "body": "One message per topic, with the input and the result you expected. The more specific the description, the less back and forth."
-    },
-    {
-      "id": "not-helped",
-      "title": "What this site cannot help with",
-      "body": "We cannot identify whether a generated face resembles a real person, restore a lost download that was never saved, or advise on uses of generated images outside what the [terms](/terms/) allow."
+      "id": "not-covered",
+      "title": "What we cannot help with",
+      "body": "Requests to recreate the likeness of a specific real person, or to use generated faces in ways meant to mislead, are declined. The tool does not accept photo uploads, so photos cannot be submitted for editing or restyling here."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact AI Face Geneartor",
-    "url": "https://aifacegeneartoronline.com/contact/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Face Geneartor",
-      "url": "https://aifacegeneartoronline.com/",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "support@aifacegeneartoronline.com",
-        "contactType": "customer support"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact AI Face Geneartor",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Face Geneartor"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Face Geneartor"
+        },
+        "url": "https://aifacegeneartoronline.com/contact/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://aifacegeneartoronline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://aifacegeneartoronline.com/contact/"
+          }
+        ]
       }
-    }
+    ]
   }
 }

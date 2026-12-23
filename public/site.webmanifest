@@ -4,8 +4,8 @@
   "description": "Create realistic faces of people who don't exist. Free in your browser, no sign-up, no watermark, commercial use allowed. Control sex, age, hair, eyes and mood.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#eceff1",
-  "theme_color": "#eceff1",
+  "background_color": "#101e1d",
+  "theme_color": "#101e1d",
   "icons": [
     {
       "src": "/favicon.svg",

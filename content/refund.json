@@ -1,25 +1,59 @@
 {
   "title": "Refund Policy — AI Face Geneartor",
-  "description": "Refund Policy for AI Face Geneartor: data practices, commitments, and how to reach the operator.",
+  "description": "How refunds work for subscriptions and one-time render packs: cancellations, failed charges and what to include in a request.",
   "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for AI Face Geneartor. Practices change only after this page is updated.",
+  "heroText": "Subscriptions can be cancelled at any time, and you keep access until the end of the period you have paid for, with no further charge. If a purchase failed to deliver — renders that never arrive, a charge made twice — we refund it or make it right.",
   "ctas": [],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the [contact form](/contact/) or by email at [support@aifacegeneartoronline.com](mailto:support@aifacegeneartoronline.com) for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live. The tools these charges cover — the free [AI Face Generator](/), the [AI Face Generator From Text](/ai-face-generator-from-text/) and the [AI Baby Face Generator](/ai-baby-face-generator/) — stay free to use either way."
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "Cancelling stops future charges immediately; the plan stays active until the end of the paid month or year. Because paid months do not roll over, a part-used period is not refunded unless the service failed on our side."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "render-packs",
+      "title": "One-time render packs",
+      "body": "Pack renders never expire, so an unused pack can be refunded; once its renders have been spent, the pack is not refundable unless the renders never delivered because of a fault on our side."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write through the form on the [contact page](/contact/) with the email on your receipt and what went wrong. Approved refunds go back to the original payment method. Plans and prices are listed on the [pricing page](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-19"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Refund Policy",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Face Geneartor"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Face Geneartor"
+        },
+        "url": "https://aifacegeneartoronline.com/refund/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://aifacegeneartoronline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Refund Policy",
+            "item": "https://aifacegeneartoronline.com/refund/"
+          }
+        ]
+      }
+    ]
   }
 }

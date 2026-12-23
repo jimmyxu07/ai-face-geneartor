@@ -1,62 +1,39 @@
 {
-  "title": "AI face generator cost: plans & pricing | AI Face Geneartor",
-  "description": "Free face generation in your browser, plus cloud render plans from $9 a month and one-time packs. Compare limits, billing and refunds before you buy.",
-  "h1": "AI Face Geneartor pricing",
-  "heroText": "The free tool runs on your own device with no sign-up. These plans are for people who want photo-realistic renders from a stronger cloud model, larger monthly volumes, or a batch of images they can buy once and keep.",
+  "title": "AI Face Generator Pricing – Plans & Costs | AI Face Geneartor",
+  "description": "Plans for photo-realistic cloud face renders and one-time render packs. The face generator itself is free on your own device, with no sign-up.",
+  "h1": "Plans & pricing",
+  "heroText": "These plans are for people who want photo-realistic faces from a stronger cloud model, larger monthly volumes, or a batch of renders they can buy once and keep. The free tool already runs in your browser — no plan is needed to draw a face and download it.",
   "ctas": [
     {
-      "label": "Use the free tool",
+      "label": "Open the free face generator",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual"
-    },
-    {
-      "label": "Buy 50 Renders Pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-50"
-    },
-    {
-      "label": "Buy 200 Renders Pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-200"
+      "primary": true
     }
   ],
   "sections": [
     {
+      "id": "value",
+      "title": "See exactly what you get",
+      "body": "Everything below is something you can reproduce yourself right now, before any payment:",
+      "steps": [
+        {
+          "title": "Use the free tool",
+          "body": "Open the [free face generator](/) and set the six attributes — sex, age band, ethnicity, eye colour, hair colour, emotion — or press Random. Watch the fictional face redraw live as each control moves."
+        },
+        {
+          "title": "Download the result",
+          "body": "Download the PNG. It carries no watermark, and the file is made on your own device."
+        },
+        {
+          "title": "See what a plan adds",
+          "body": "The paid plans add photo-realistic cloud renders: a stronger model draws the same attributes with realistic skin, hair and light, for portraits a browser drawing cannot reach. Every paid plan page states its exact price and render count on its card below — nothing is revealed only after checkout."
+        }
+      ]
+    },
+    {
       "id": "plans",
       "title": "Plans",
-      "body": "Every price below is what you pay today; nothing is hidden behind a checkout step. All of it sits on top of the [free face generator](/), which needs no plan at all.",
+      "body": "Every price below is what you pay today; nothing is hidden behind a checkout step.",
       "items": [
         {
           "title": "Free",
@@ -64,216 +41,281 @@
         },
         {
           "title": "Pro",
-          "body": "$9 a month. 100 cloud renders a month of photo-realistic faces from a stronger cloud model, for portraits that need more realism than a browser can draw."
+          "body": "$9 a month. 100 cloud renders a month of photo-realistic faces, for portraits that need more realism than a browser can draw."
         },
         {
-          "title": "Pro yearly",
-          "body": "$7.50 a month, billed $90 yearly. Same 100 cloud renders a month as Pro monthly, save 17% by paying for a year at once."
+          "title": "Pro (yearly)",
+          "body": "$90 billed yearly — $7.50 a month, 17% less than paying monthly. The same 100 cloud renders a month."
         },
         {
           "title": "Studio",
           "body": "$29 a month. 500 cloud renders a month for teams producing character faces at volume."
         },
         {
-          "title": "Studio yearly",
-          "body": "$24.17 a month, billed $290 yearly. Same 500 cloud renders a month as Studio monthly, save 17%."
+          "title": "Studio (yearly)",
+          "body": "$290 billed yearly — $24.17 a month, 17% less than paying monthly. The same 500 cloud renders a month."
         },
         {
-          "title": "50 Renders Pack",
-          "body": "$19 once. 50 cloud renders that never expire, for a single project."
+          "title": "50-render pack",
+          "body": "$19 once. 50 photo-realistic renders that never expire — about 38 cents a render."
         },
         {
-          "title": "200 Renders Pack",
-          "body": "$59 once. 200 cloud renders that never expire, the cheapest per render of any pack."
-        }
-      ]
-    },
-    {
-      "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One row per difference, so you can pick at a glance. Prefer to write your face instead of picking attributes? The [text-based variant](/ai-face-generator-from-text/) uses the same plans.",
-      "table": {
-        "caption": "Plan limits and billing at a glance",
-        "columns": [
-          "Plan",
-          "Cloud renders",
-          "Billing",
-          "Renders expire",
-          "Commercial use"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "None (device tool)",
-              "Never",
-              "—",
-              "Yes"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Pro",
-              "100 a month",
-              "Monthly",
-              "End of billing month",
-              "Yes"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Pro yearly",
-              "100 a month",
-              "Yearly",
-              "End of billing month",
-              "Yes"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Studio",
-              "500 a month",
-              "Monthly",
-              "End of billing month",
-              "Yes"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Studio yearly",
-              "500 a month",
-              "Yearly",
-              "End of billing month",
-              "Yes"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "50 Renders Pack",
-              "50 total",
-              "Once",
-              "Never expire",
-              "Yes"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "200 Renders Pack",
-              "200 total",
-              "Once",
-              "Never expire",
-              "Yes"
-            ],
-            "status": "working"
-          }
-        ]
-      }
-    },
-    {
-      "id": "cta",
-      "title": "Try it before you buy it",
-      "body": "Every plan's value shows up in the tool itself, and the tool is free to open right now: set the face parameters, watch it redraw as you move each control, and download the result. When you need cloud-quality renders, come back here and pick the volume that fits.",
-      "items": [
-        {
-          "title": "Start free",
-          "body": "Open the free face generator in your browser, no sign-up, and see what the device version draws for you in a few seconds."
+          "title": "200-render pack",
+          "body": "$59 once. 200 photo-realistic renders that never expire — about 30 cents a render."
         }
       ]
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers on paying, cancelling and refunds."
+      "body": "Answers to the questions that come up after a plan is chosen. Refund and cancellation details live in the refund policy."
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One table, the differences only.",
+      "table": {
+        "caption": "Plan differences at a glance",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "Render packs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9 a month (or $90 a year)",
+              "$29 a month (or $290 a year)"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://aifacegeneartoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Photo-realistic cloud renders",
+              "No",
+              "100 a month",
+              "500 a month"
+            ],
+            "status": "working",
+            "recordKey": "pricing-renders",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://aifacegeneartoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Browser drawing on your own device",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "pricing-device",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://aifacegeneartoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Renders expire",
+              "Never (device tool, no count)",
+              "Reset each month",
+              "Reset each month"
+            ],
+            "status": "working",
+            "recordKey": "pricing-expiry",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://aifacegeneartoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Sign-in needed",
+              "No",
+              "Only at purchase",
+              "Only at purchase"
+            ],
+            "status": "working",
+            "recordKey": "pricing-signin",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://aifacegeneartoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Best for",
+              "Trying the tool",
+              "Regular portraits",
+              "Teams at volume"
+            ],
+            "status": "working",
+            "recordKey": "pricing-fit",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://aifacegeneartoronline.com/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "cta",
+      "title": "Start with the free tool",
+      "body": "Draw your first face now; upgrade only when you want photo-realistic renders. Card payments are handled by Stripe, and you can manage or cancel your plan any time from the billing portal."
     }
   ],
   "faq": [
     {
-      "question": "Do you sell a face dataset?",
-      "answer": "No. The site generates single faces on demand and does not offer bulk datasets. If you need many images, the render packs or the Studio plan are the closest fit, and each download is a standard PNG file you can organize yourself."
+      "question": "How do I cancel a subscription?",
+      "answer": "Cancel from the billing portal and no further charge is made. Your plan stays active until the end of the period you already paid for. Details are in the [refund policy](/refund/)."
     },
     {
-      "question": "Are downloads watermark-free and cleared for commercial use?",
-      "answer": "Yes. Every file this site exports, on the free device path and on paid cloud renders alike, is a watermark-free PNG, and the terms allow commercial use of what you generate."
+      "question": "Can I get a refund?",
+      "answer": "If a purchase failed to deliver — renders that never arrive, a charge made twice — contact us through the [contact page](/contact/) and we will refund it or make it right. Pack refunds are described in the [refund policy](/refund/)."
     },
     {
-      "question": "Can I cancel a subscription anytime?",
-      "answer": "Yes. Use the \"Manage or cancel your plan\" control on this page — it opens your billing portal — and the subscription stops renewing; you keep your full monthly render allowance until the end of the period you already paid for."
+      "question": "What happens to unused renders?",
+      "answer": "A plan's cloud renders reset at the start of each billing cycle and do not roll over. Pack renders never expire. Cancelling keeps your plan working until the end of the paid period."
     },
     {
-      "question": "How do refunds work?",
-      "answer": "Unused cloud renders can be refunded within 14 days of purchase — write to us through the [contact page](/contact/) with your order details. The full policy lives on the [refund page](/refund/), and cancelling a subscription keeps your access to the end of the paid period."
-    },
-    {
-      "question": "Is the free version really free?",
-      "answer": "Yes. The browser tool has no sign-up, no daily count and no time limit; you can generate and download freely on your own device. The paid plans exist only for cloud renders, which a browser cannot produce at photo-realistic quality."
+      "question": "Do the plans work on every tool here?",
+      "answer": "Yes. The same renders cover the main generator, the [face generator from text](/ai-face-generator-from-text/) and the [baby face generator](/ai-baby-face-generator/). The on-device drawing is always free and needs no plan."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "AI Face Geneartor cloud render plans",
-    "url": "https://aifacegeneartoronline.com/pricing/",
-    "brand": {
-      "@type": "Brand",
-      "name": "AI Face Geneartor"
-    },
-    "applicationCategory": "DesignApplication",
-    "operatingSystem": "Any (web browser)",
-    "offers": [
+    "@graph": [
       {
-        "@type": "Offer",
-        "name": "Free",
-        "price": "0",
-        "priceCurrency": "USD",
-        "url": "https://aifacegeneartoronline.com/pricing/"
+        "@type": "SoftwareApplication",
+        "name": "AI Face Geneartor",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "url": "https://aifacegeneartoronline.com/pricing/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "90",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "29",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "290",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "50-render pack",
+            "price": "19",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "200-render pack",
+            "price": "59",
+            "priceCurrency": "USD"
+          }
+        ]
       },
       {
-        "@type": "Offer",
-        "name": "Pro monthly",
-        "price": "9.00",
-        "priceCurrency": "USD",
-        "url": "https://aifacegeneartoronline.com/pricing/"
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from the billing portal and no further charge is made. Your plan stays active until the end of the period you already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a purchase failed to deliver — renders that never arrive, a charge made twice — contact us and we will refund it or make it right."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to unused renders?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A plan's cloud renders reset at the start of each billing cycle and do not roll over. Pack renders never expire. Cancelling keeps your plan working until the end of the paid period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the plans work on every tool here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The same renders cover the main generator, the face generator from text and the baby face generator. The on-device drawing is always free and needs no plan."
+            }
+          }
+        ]
       },
       {
-        "@type": "Offer",
-        "name": "Pro yearly",
-        "price": "90.00",
-        "priceCurrency": "USD",
-        "url": "https://aifacegeneartoronline.com/pricing/"
-      },
-      {
-        "@type": "Offer",
-        "name": "Studio monthly",
-        "price": "29.00",
-        "priceCurrency": "USD",
-        "url": "https://aifacegeneartoronline.com/pricing/"
-      },
-      {
-        "@type": "Offer",
-        "name": "Studio yearly",
-        "price": "290.00",
-        "priceCurrency": "USD",
-        "url": "https://aifacegeneartoronline.com/pricing/"
-      },
-      {
-        "@type": "Offer",
-        "name": "50 Renders Pack",
-        "price": "19.00",
-        "priceCurrency": "USD",
-        "url": "https://aifacegeneartoronline.com/pricing/"
-      },
-      {
-        "@type": "Offer",
-        "name": "200 Renders Pack",
-        "price": "59.00",
-        "priceCurrency": "USD",
-        "url": "https://aifacegeneartoronline.com/pricing/"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://aifacegeneartoronline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://aifacegeneartoronline.com/pricing/"
+          }
+        ]
       }
     ]
   }

@@ -1,35 +1,55 @@
 {
   "title": "Terms of Service — AI Face Geneartor",
-  "description": "The terms for using AI Face Geneartor: what the tool generates, what you may do with downloads, acceptable use, liability and refunds.",
+  "description": "The terms that govern your use of AI Face Geneartor: what the free tool does, how you may use the images you download, and what you may not do.",
   "h1": "Terms of Service",
-  "heroText": "These terms govern your use of the site and its plans. By using the tool or buying a plan, you accept them.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service is",
-      "body": "AI Face Geneartor draws faces of people who do not exist: the free tool composites a face on your device from the controls you set, and paid plans render photo-realistic faces in the cloud. Every image is a fully generated face in the style of a GAN face — a machine-made portrait, not a photograph of a real person — and the site makes no claim that any output depicts anyone real."
+      "id": "acceptance",
+      "title": "Agreeing to these terms",
+      "body": "By using AI Face Geneartor you agree to these terms. If you do not agree, please stop using the site. These terms also cover the [pricing](/pricing/) and [refund](/refund/) arrangements referenced below."
     },
     {
-      "id": "your-downloads",
-      "title": "What you may do with downloads",
-      "body": "You may use the files you generate and download, including commercially, in your own projects. You may not present a generated face as a real person's photo in a way that deceives, and you may not use outputs for impersonation, harassment, or any unlawful purpose."
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "The free tool draws a face of a person who does not exist, in your browser, from attribute controls such as skin tone, eye colour, hair colour and facial expression, or from a random pick. It also reads a written description such as \"young woman, black hair, green eyes, smiling\" and shows the closest faces from the site's tagged library as a face generator from text. Cloud photo realistic renders are part of the paid plans only. The free path needs no sign up."
+    },
+    {
+      "id": "your-images",
+      "title": "Rights to the images you download",
+      "body": "Images you download from the free tool or from a paid render depict fictional people who do not exist. You may use the PNG files you download for personal or commercial projects, and you do not need to credit this site. You may not claim you received the file from anyone else, and you may not resell the files as-is in a competing image library."
     },
     {
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Do not attempt to abuse, resell or automate access to the site's render capacity beyond what your plan allows. Accounts used to circumvent plan limits may be suspended."
+      "title": "What you may not do",
+      "body": "Do not use the images to present a fictional face as a real, identifiable person, to harass anyone, or to mislead people about who did or said something. Do not use the site to break the law, to infringe rights, or to try to disrupt the service. We may block access from anyone who does."
     },
     {
-      "id": "liability-refunds",
-      "title": "Liability and refunds",
-      "body": "The service is provided as is, without warranty. The site is not liable for how you use generated images. Refunds follow the policy on the [refund page](/refund/); subscriptions cancel anytime with the “Manage or cancel your plan” control on the [pricing page](/pricing/), and run to the end of the paid period. Data handling is on the [privacy page](/privacy/). Questions about these terms: write to [support@aifacegeneartoronline.com](mailto:support@aifacegeneartoronline.com)."
+      "id": "accounts-and-payment",
+      "title": "Paid plans",
+      "body": "Paid plans are described on the [pricing](/pricing/) page and billed as stated there; cancellation and refunds follow the [refund policy](/refund/). Questions about an account or a payment can be sent through the [contact page](/contact/)."
+    },
+    {
+      "id": "liability",
+      "title": "No warranty and limits of liability",
+      "body": "The service is provided as is, without warranties of any kind. To the extent the law allows, the site's owner is not liable for indirect or consequential loss arising from your use of the site or the images it produces."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms may be updated as the service changes. The date below shows when this page was last revised; continued use after a change means you accept the revised terms. How data is handled is described in the [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "dateModified": "2026-12-19"
+    "@type": "Article",
+    "headline": "Terms of Service — AI Face Geneartor",
+    "dateModified": "2026-12-23",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Geneartor",
+      "url": "https://aifacegeneartoronline.com/"
+    }
   }
 }

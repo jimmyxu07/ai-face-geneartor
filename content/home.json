@@ -1,106 +1,128 @@
 {
   "title": "AI Face Generator Free – No Sign-Up | AI Face Geneartor",
-  "description": "Free AI face generator that draws faces of people who do not exist in your browser. Set age, eyes, hair color and emotion, or go random, and download a watermark-free PNG.",
-  "h1": "AI Face Geneartor",
-  "heroText": "This free AI face generator draws a face of a person who does not exist, right in your browser. Choose the face parameters you need — sex, age band, ethnicity, eye color, hair color, emotion — or press Random and let it surprise you. Every change redraws the face instantly, and the finished face downloads as a watermark-free PNG. No sign-up, nothing is uploaded, and free use has no daily count. [Describe a face in words instead](/ai-face-generator-from-text/) if you would rather type a description than move controls.",
+  "description": "Draw faces of people who don't exist, free in your browser. Six attribute controls, live redraw, watermark-free PNG download. No sign-up, nothing uploaded.",
+  "h1": "AI Face Generator — free, no sign-up",
+  "heroText": "This AI face generator draws a person who does not exist, right in your browser. Pick sex, age band, ethnicity, eye colour, hair colour and emotion, or press the random button, and the face redraws as you move each control. It runs on your own device, so no sign-up is needed and nothing you do here is uploaded. Download the finished face as a watermark-free PNG file and use it anywhere. Prefer to write a description instead? The [face generator from text](/ai-face-generator-from-text/) parses plain English. Want photo-realistic renders? Those are sold on the [pricing page](/pricing/).",
   "ctas": [
     {
-      "label": "Download your face as a PNG",
+      "label": "Draw a face now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See photorealistic renders",
-      "href": "/pricing/",
+      "label": "Describe a face in words",
+      "href": "/ai-face-generator-from-text/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "The generator, ready to use",
-      "body": "The whole tool lives on this page: set the attributes above, watch the face redraw as each one moves, and download the PNG the moment it matches what you pictured. Your random button is next to it for the days you only need a usable face fast."
-    },
-    {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Four steps, and no account anywhere in them.",
+      "body": "Three steps, and the whole thing happens on your screen. No account, no waiting queue, no upload of anything you type or pick.",
       "steps": [
         {
-          "title": "Set the face parameters",
-          "body": "Pick sex, age band, ethnicity, eye color, hair color and emotion. The controls cover the attributes designers ask for most, so a face for a persona, an avatar or a mockup usually takes one pass."
+          "title": "Set the starting point",
+          "body": "Choose any of the six attributes — sex, age band, ethnicity, eye colour, hair colour and emotion — in any order. Not sure yet? The random button gives you a face immediately, and you can steer it from there."
         },
         {
-          "title": "Or roll a random face",
-          "body": "One press on Random gives you a complete stranger with sensible attributes already set. Roll again until one of the realistic AI faces fits your brief."
+          "title": "Adjust while it redraws",
+          "body": "Every change redraws the face on the spot, so you see the effect of each attribute as you move it. The drawing happens on your device, which is why it stays instant and why the site never receives what you do."
         },
         {
-          "title": "Watch it redraw live",
-          "body": "The face is drawn on your own device, so each change updates in real time with no queue and no waiting screen. Nothing you set ever leaves the browser."
-        },
-        {
-          "title": "Download a clean PNG",
-          "body": "Export the finished face as a standard PNG file with no watermark. It opens in any design tool, editor or slide deck as-is."
+          "title": "Download the PNG",
+          "body": "Save the finished face as a standard PNG file, watermark-free, ready to drop into a design tool, a game engine folder or a profile page as-is."
         }
       ]
     },
     {
-      "id": "license-summary",
-      "title": "What you may do with the faces",
-      "body": "Every face you download here is yours to use. The person does not exist, so there is no model to release, no rights holder and no likeness to clear — use the faces in ads, layouts, avatars, book covers or course material, including commercial use, at no extra cost. It is a straightforward substitute for paying to license stock photos of models, and the PNG carries no watermark.",
+      "id": "examples",
+      "title": "What people make with it",
+      "body": "A drawn face of a person who does not exist is useful wherever you need a human image without a model, a photo shoot or a real person's likeness.",
       "items": [
         {
-          "title": "Compare with paid libraries",
-          "body": "[Generated Photos](https://generated.photos/pricing) charges $199 a year for downloads with a commercial license (read 2026-12-19). Here the download and the commercial use are already free; what its subscription sells — photorealistic renders — this site sells as its paid plans instead."
+          "title": "Avatars and profile pictures",
+          "body": "A consistent face for forum accounts, Discord profiles or a pen name, without showing your own photo anywhere."
         },
         {
-          "title": "Honest limits",
-          "body": "Browser-drawn faces are stylized-clean, not photoreal portraits. If your layout needs a photograph look, the paid plans render on a stronger cloud model — [see what each plan includes](/pricing/)."
+          "title": "Game and tabletop characters",
+          "body": "Placeholder portraits for NPCs and player characters while the art pipeline catches up; the PNG drops straight into your asset folder."
         },
         {
-          "title": "The fine print",
-          "body": "The full terms of use live on the [Terms of Service](/terms/) page, and what the site records about you is on [Privacy](/privacy/)."
+          "title": "Novel and comic visualization",
+          "body": "Give a character in your manuscript a face you can stare at while writing, and keep the cast visually consistent across chapters."
+        },
+        {
+          "title": "Marketing visuals without a shoot",
+          "body": "Mock up landing pages, ads and slide decks with a human face before budgeting photography — the face is fictional, so no model release is involved."
+        },
+        {
+          "title": "Faces for teaching material",
+          "body": "Worksheets, language-learning cards and training scenarios need ordinary faces of particular ages and backgrounds; set the attributes and download."
+        },
+        {
+          "title": "Baby and child faces",
+          "body": "For younger characters, the [baby face generator](/ai-baby-face-generator/) preset starts from an infant age band instead of an adult one."
         }
       ]
     },
     {
-      "id": "faq",
-      "title": "Questions people ask",
-      "body": "Short answers to what visitors most often want cleared up before they download a face."
+      "id": "usage-rights",
+      "title": "Usage rights for your downloads",
+      "body": "Every face you download is yours to keep and use. The PNG carries no watermark, and no credit or link back to this site is required. Commercial use is allowed on the free tool and on paid renders alike — client sites, game builds, ad creative, published worksheets. The person in the picture does not exist and never has, so there is no model release to chase and no real identity behind the file. One honest caution: using a fictional face as a real testimonial or a news photo misleads readers, so keep the use a fictional one."
+    },
+    {
+      "id": "limits",
+      "title": "What the free tool is not",
+      "body": "The free tool is a parameterized drawing, not a neural network: it renders a clean illustrated face, not a photo-realistic portrait. If the job needs a realistic face that looks photographed, that is what the paid cloud renders produce from a stronger cloud model. The tool also never transforms an uploaded picture, and it offers no kind of face swap — it only draws people who do not exist. That separation matters beyond this site: researchers showed that neural networks trained to invent faces can leak the real faces they learned from ([MIT Technology Review](https://www.technologyreview.com/2021/10/12/1036844/ai-gan-fake-faces-data-privacy-security-leak/)). Nothing drawn here corresponds to a living person, because nothing it draws is trained on photographs at all."
+    },
+    {
+      "id": "close",
+      "title": "Generate a face now",
+      "body": "The tool is at the top of this page, ready on your device."
     }
   ],
   "faq": [
     {
-      "question": "Are these faces of real people?",
-      "answer": "No. Each face is drawn from scratch by the generator on your device, so no camera was pointed at anyone and no model ever posed for it. The face belongs to nobody, which is exactly why you do not need a model release or a likeness license to publish it. Resemblance to a stranger is possible the way two strangers resemble each other; the site never uploads or stores your download."
+      "question": "Is this AI face generator really free?",
+      "answer": "Yes. The full tool — all six attributes, the random button, live redraw and watermark-free PNG downloads — runs free with no sign-up and no daily count, because it works on your own device. Only photo-realistic cloud renders are paid, starting at $9 a month; the details are on the [pricing page](/pricing/)."
     },
     {
-      "question": "Do I need an account to use it?",
-      "answer": "No. The browser generator works on the first screen with no sign-in, no email and no usage counter. You only ever sign in by buying a paid plan, and the paid part is one thing only: photorealistic renders on a stronger cloud model, from $9 a month for 100 cloud renders. Everything on this page stays free either way."
+      "question": "Are the faces real people?",
+      "answer": "No. Every face is drawn from attribute values, not generated from photographs, so the result never matches a living person. You are looking at a fictional face that came into existence when you set the controls."
     },
     {
-      "question": "How do I get a photorealistic face?",
-      "answer": "The free generator draws a clean, stylized face in your browser, which suits avatars, personas and mockups. For a photographic look, the paid plans send your attributes to a stronger cloud model that renders a photorealistic face: Pro is $9 a month for 100 cloud renders, Studio $29 a month for 500, and one-time packs from $19 for 50 renders that never expire."
+      "question": "How is this different from a plain random face generator?",
+      "answer": "A random generator hands you whatever it decides; you keep clicking and hope. Here the six attributes are yours to set, so you can aim at a specific age, skin tone, hair colour or expression and stop clicking once the face matches the character in your head."
     },
     {
-      "question": "Where do my images go?",
-      "answer": "On the free path, nowhere. The face is drawn entirely on your device and the PNG you download is never uploaded to this site. A paid cloud render is the one exception: it sends the attributes you chose to this site's server, which sends back the finished image. The full picture is on the privacy page."
+      "question": "Can I describe a face in words instead of picking attributes?",
+      "answer": "Yes. The [face generator from text](/ai-face-generator-from-text/) reads a plain-English description such as \"young woman, black hair, green eyes, smiling\", matches it against the tagged face library, and shows the closest faces as downloadable PNGs."
     },
     {
-      "question": "What file format do I get?",
-      "answer": "A standard PNG, downloaded straight from the page with no watermark. PNG opens in Photoshop, Figma, Canva, PowerPoint and every browser without conversion, and it keeps clean edges around hair and eyes, so it drops into a layout without a cutout step. If a project needs another size, the PNG scales down cleanly; going up adds softness."
+      "question": "A result looked wrong — how do I report it?",
+      "answer": "Use the [contact page](/contact/) and include what you set or typed and what you expected to see. Reports go to the site's owner, and a reproducible wrong result gets fixed rather than explained away."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "name": "AI Face Geneartor",
+        "url": "https://aifacegeneartoronline.com/"
+      },
+      {
+        "@type": "Organization",
+        "name": "AI Face Geneartor",
+        "url": "https://aifacegeneartoronline.com/"
+      },
+      {
         "@type": "SoftwareApplication",
         "name": "AI Face Geneartor",
-        "url": "https://aifacegeneartoronline.com/",
         "applicationCategory": "DesignApplication",
-        "operatingSystem": "Any (web browser)",
-        "description": "Free browser-based generator of faces of people who do not exist, with attribute controls, random faces and watermark-free PNG downloads.",
+        "operatingSystem": "Web browser",
+        "url": "https://aifacegeneartoronline.com/",
         "offers": [
           {
             "@type": "Offer",
@@ -112,13 +134,15 @@
             "@type": "Offer",
             "name": "Pro",
             "price": "9",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "29",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
           }
         ]
       },
@@ -127,42 +151,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Are these faces of real people?",
+            "name": "Is this AI face generator really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Each face is drawn from scratch by the generator on your device, so no camera was pointed at anyone and no model ever posed for it. The face belongs to nobody, which is exactly why you do not need a model release or a likeness license to publish it. Resemblance to a stranger is possible the way two strangers resemble each other; the site never uploads or stores your download."
+              "text": "Yes. The full tool — all six attributes, the random button, live redraw and watermark-free PNG downloads — runs free with no sign-up and no daily count, because it works on your own device. Only photo-realistic cloud renders are paid, starting at $9 a month."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an account to use it?",
+            "name": "Are the faces real people?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The browser generator works on the first screen with no sign-in, no email and no usage counter. You only ever sign in by buying a paid plan, and the paid part is one thing only: photorealistic renders on a stronger cloud model, from $9 a month for 100 cloud renders. Everything on this page stays free either way."
+              "text": "No. Every face is drawn from attribute values, not generated from photographs, so the result never matches a living person. You are looking at a fictional face that came into existence when you set the controls."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I get a photorealistic face?",
+            "name": "How is this different from a plain random face generator?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free generator draws a clean, stylized face in your browser, which suits avatars, personas and mockups. For a photographic look, the paid plans send your attributes to a stronger cloud model that renders a photorealistic face: Pro is $9 a month for 100 cloud renders, Studio $29 a month for 500, and one-time packs from $19 for 50 renders that never expire."
+              "text": "A random generator hands you whatever it decides; you keep clicking and hope. Here the six attributes are yours to set, so you can aim at a specific age, skin tone, hair colour or expression and stop once the face matches."
             }
           },
           {
             "@type": "Question",
-            "name": "Where do my images go?",
+            "name": "Can I describe a face in words instead of picking attributes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On the free path, nowhere. The face is drawn entirely on your device and the PNG you download is never uploaded to this site. A paid cloud render is the one exception: it sends the attributes you chose to this site's server, which sends back the finished image. The full picture is on the privacy page."
+              "text": "Yes. The face generator from text reads a plain-English description such as \"young woman, black hair, green eyes, smiling\", matches it against the tagged face library, and shows the closest faces as downloadable PNGs."
             }
           },
           {
             "@type": "Question",
-            "name": "What file format do I get?",
+            "name": "A result looked wrong — how do I report it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A standard PNG, downloaded straight from the page with no watermark. PNG opens in Photoshop, Figma, Canva, PowerPoint and every browser without conversion, and it keeps clean edges around hair and eyes, so it drops into a layout without a cutout step. If a project needs another size, the PNG scales down cleanly; going up adds softness."
+              "text": "Use the contact page and include what you set or typed and what you expected to see. Reports go to the site's owner, and a reproducible wrong result gets fixed rather than explained away."
             }
           }
         ]
