@@ -876,9 +876,13 @@ async function contact(env, request) {
   if (!["face", "option", "billing", "privacy"].includes(topic)) {
     return json({ error: "bad_request" }, 400);
   }
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
+  const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, "0")).join("");
+  const path = String(body?.path ?? new URL(request.url).pathname).slice(0, 200);
+  const payload = JSON.stringify({ name, email, message }).slice(0, 4000);
   await env.DB.prepare(
-    `INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?1, ?2, ?3, ?4)`
-  ).bind(crypto.randomUUID(), email, `[${topic}] ${message}`.slice(0, 4000), Date.now()).run();
+    `INSERT INTO shipsite_contact_messages (id, email, message, created_at, path, payload) VALUES (?1, ?2, ?3, ?4, ?5, ?6)`
+  ).bind(id, email, `[${topic}] ${message}`.slice(0, 4000), Date.now(), path, payload).run();
   return json({ ok: true });
 }
 
@@ -901,8 +905,11 @@ async function siteEvents(env, request) {
   const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 2000) : null;
   if (name) {
     try {
-      await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
-        .bind(crypto.randomUUID(), name, path, props, Date.now()).run();
+      const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, "0")).join("");
+      const sid = String(body?.sid ?? "").slice(0, 64) || null;
+      const occurredAt = typeof body?.occurred_at === "number" ? Math.min(Math.max(body.occurred_at, 0), Date.now()) : Date.now();
+      await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`)
+        .bind(id, name, path, props, Date.now(), occurredAt, sid).run();
     } catch {
       /* measurement never breaks the page */
     }

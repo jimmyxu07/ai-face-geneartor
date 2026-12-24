@@ -44,7 +44,7 @@ export default function ContactForm({ strings }: { strings: ContactStrings }) {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, topic, message }),
+        body: JSON.stringify({ email, topic, message, path: location.pathname }),
       });
       const out = (await response.json().catch(() => ({}))) as {
         ok?: boolean;

@@ -151,7 +151,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   gap: 28px; align-items: start;
 }
 .face-stage {
-  margin: 0; background: var(--stage); border-radius: 12px; padding: 14px;
+  /* Quiet by design (finding: the stage outweighed the primary button);
+     the amber Download PNG stays the strongest thing in the tool. */
+  margin: 0; background: var(--surface-alt); border: 1px solid var(--edge);
+  border-radius: 12px; padding: 14px;
   display: flex; flex-direction: column; gap: 12px; align-items: center;
   width: fit-content;
   position: relative;
@@ -187,6 +190,21 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 .chip.is-on:hover { background: #DDD8C9; border-color: #DDD8C9; }
 .chip:active { transform: scale(0.96); }
 .chip:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Example prompts are quiet underlined links, not buttons (one main path:
+   inputs, then the primary). Each fills its column, so a stacked group on
+   a narrow screen is one width. */
+.chip[data-shipsite-example] {
+  background: none; border: 0; padding: 2px 0; min-height: 24px;
+  width: 100%; text-align: left; color: var(--secondary-ink);
+  text-decoration: underline; text-underline-offset: 2px; font-weight: 400;
+}
+.chip[data-shipsite-example]:hover { background: none; color: var(--text); }
+.chip[data-shipsite-example]:active { transform: none; }
+.chip[data-shipsite-example].is-on {
+  background: none; border: 0; color: var(--accent); font-weight: 700;
+  text-decoration: underline;
+}
+.chip[data-shipsite-example].is-on:hover { background: none; color: var(--accent); }
 /* The radio itself stays in the DOM for keyboards and the tool checks; the
    label chip is the visible control. Clipped with rect (not opacity). */
 .chip-input {

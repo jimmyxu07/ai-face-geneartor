@@ -57,11 +57,11 @@
         },
         {
           "title": "50-render pack",
-          "body": "$19 once. 50 photo-realistic renders that never expire — about 38 cents a render."
+          "body": "$19 once. 50 photo-realistic renders that never expire."
         },
         {
           "title": "200-render pack",
-          "body": "$59 once. 200 photo-realistic renders that never expire — about 30 cents a render."
+          "body": "$59 once. 200 photo-realistic renders that never expire."
         }
       ]
     },
@@ -173,8 +173,7 @@
             "observedAt": "2026-12-23",
             "sourceUrl": "https://aifacegeneartoronline.com/pricing/"
           }
-        ],
-        "lastCheckedAt": "2026-12-23"
+        ]
       }
     },
     {

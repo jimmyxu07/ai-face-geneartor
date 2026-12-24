@@ -62,20 +62,20 @@ type CardSpec = {
 const FREE_CARD: CardSpec = { index: 0, figure: "$0", unit: "nothing to pay", outlineCta: true };
 
 const MONTHLY_CARDS: CardSpec[] = [
-  { index: 1, figure: "$9", unit: "a month", per: "$0.09 a render", featured: true, checkout: "pro", checkoutLabel: "Get Pro" },
-  { index: 3, figure: "$29", unit: "a month", per: "$0.058 a render", checkout: "studio", checkoutLabel: "Get Studio" },
+  { index: 1, figure: "$9", unit: "a month", featured: true, checkout: "pro", checkoutLabel: "Get Pro" },
+  { index: 3, figure: "$29", unit: "a month", checkout: "studio", checkoutLabel: "Get Studio" },
 ];
 
 const YEARLY_CARDS: CardSpec[] = [
-  { index: 2, figure: "$7.50", unit: "a month", per: "$0.075 a render", featured: true, checkout: "pro-annual", checkoutLabel: "Get Pro yearly" },
-  { index: 4, figure: "$24.17", unit: "a month", per: "$0.048 a render", checkout: "studio-annual", checkoutLabel: "Get Studio yearly" },
+  { index: 2, figure: "$7.50", unit: "a month", featured: true, checkout: "pro-annual", checkoutLabel: "Get Pro yearly" },
+  { index: 4, figure: "$24.17", unit: "a month", checkout: "studio-annual", checkoutLabel: "Get Studio yearly" },
 ];
 
 // One-time packs as size rows: the contract's totals with the per-render
 // price each works out to ($19 / 50, $59 / 200).
 const PACKS: CardSpec[] = [
-  { index: 5, figure: "$19", unit: "once", per: "$0.38 a render", checkout: "pack-50", checkoutLabel: "Buy 50 Renders Pack" },
-  { index: 6, figure: "$59", unit: "once", per: "$0.30 a render", checkout: "pack-200", checkoutLabel: "Buy 200 Renders Pack" },
+  { index: 5, figure: "$19", unit: "once", checkout: "pack-50", checkoutLabel: "Buy 50 Renders Pack" },
+  { index: 6, figure: "$59", unit: "once", checkout: "pack-200", checkoutLabel: "Buy 200 Renders Pack" },
 ];
 
 function planName(title: string): string {
@@ -121,7 +121,7 @@ function PlanCard({
         <span className="plan-figure">{spec.figure}</span>
         <span className="plan-unit">{spec.unit}</span>
       </p>
-      {spec.per ? <p className="plan-per">{spec.per}</p> : null}
+      
       <div className="plan-body">{renderCopy(item.body, `plan-${spec.index}`)}</div>
       <div className="plan-cta-row">
         {ctaHref && ctaLabel ? (
@@ -151,7 +151,6 @@ export default function PricingPage() {
   const comparison = byId("comparison");
   const cta = byId("cta");
   const table = comparison?.table;
-  const lastChecked = table?.lastCheckedAt;
   const items = plans?.items ?? [];
   const byIndex = (index: number) => items[index];
   const freeCta = content.ctas?.[0];
@@ -316,14 +315,6 @@ export default function PricingPage() {
                 </tbody>
               </table>
             </div>
-            {lastChecked ? (
-              <p className="table-checked">
-                {strings.billing.checkedLine}{" "}
-                <time dateTime={lastChecked}>
-                  {formatDate(lastChecked)}
-                </time>
-              </p>
-            ) : null}
           </section>
         ) : null}
 
