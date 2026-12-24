@@ -441,6 +441,11 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   display: inline-flex; align-items: center;
 }
 .table-checked { margin: 10px 2px 0; font-size: 13px; color: var(--text-muted); }
+.checkout-notice {
+  max-width: 72ch; margin: 18px auto 0; padding: 12px 16px;
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: 10px; color: var(--text); font-size: 15.5px; line-height: 1.5;
+}
 /* The reproducible see-exactly-what-you-get steps above the plans: a short
    numbered strip on desktop, a numbered list on phones. */
 .value-steps {
