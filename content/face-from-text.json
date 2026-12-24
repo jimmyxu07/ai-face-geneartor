@@ -65,7 +65,7 @@
     {
       "id": "limits",
       "title": "Where text control ends",
-      "body": "A description is parsed into attributes, so it steers the six attributes plus face shape and nothing finer: freckle patterns, a specific nose, an artist's style of line are beyond the vocabulary. Matches come from the tagged library, which means the result is the closest existing face, not a custom drawing of your sentence — for full control, the [attribute tool](/) lets you tune each value live. Describing a young child instead? The [baby face generator](/ai-baby-face-generator/) preset starts from an infant age band, no parsing needed. And this page's drawn faces are the free device tool; a rendered, photo-realistic portrait of a described face is the paid cloud version."
+      "body": "A description is parsed into attributes, so it steers the six attributes plus face shape and nothing finer: freckle patterns, a specific nose, an artist's style of line are beyond the vocabulary. Matches come from the tagged library, which means the result is the closest existing face, not a custom drawing of your sentence — for full control, the [attribute tool](/) lets you tune each value live. Describing a young child instead? The [baby face generator](/ai-baby-face-generator/) preset starts from an infant age band, no parsing needed. And this page's drawn faces are the free device tool; a rendered, photo-realistic portrait of a described face is the paid cloud version. And for how these faces are made in the first place, the [AI generated faces](/ai-generated-faces/) guide walks through both techniques, with the free generator on the page."
     }
   ],
   "faq": [

@@ -46,7 +46,7 @@
     {
       "id": "limits",
       "title": "Limits to know before you start",
-      "body": "The browser drawing is stylized rather than photo-real: it renders clean, readable features, not the skin texture of a photograph. Photo-realistic baby faces are part of the paid cloud renders instead. The tool creates faces that never existed — it cannot reproduce a specific real baby from a photo, and it does not accept photo uploads at all. If you would rather type a description such as \"toddler with curly brown hair and green eyes\", the face generator from text matches your words against the tagged library instead."
+      "body": "The browser drawing is stylized rather than photo-real: it renders clean, readable features, not the skin texture of a photograph. Photo-realistic baby faces are part of the paid cloud renders instead. The tool creates faces that never existed — it cannot reproduce a specific real baby from a photo, and it does not accept photo uploads at all. If you would rather type a description such as \"toddler with curly brown hair and green eyes\", the face generator from text matches your words against the tagged library instead. And for the full picture of how synthetic faces are made in the first place, the [AI generated faces](/ai-generated-faces/) guide explains both techniques, with the same free generator on the page."
     },
     {
       "id": "close",

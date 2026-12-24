@@ -1,0 +1,96 @@
+{
+  "title": "AI Generated Faces: Free Generator & How They Work",
+  "description": "What AI generated faces are and how they are made. Try the free browser generator — no sign-up, no photo upload — and download fictional faces as watermark-free PNGs.",
+  "h1": "AI Generated Faces: How They Work, and a Free Generator",
+  "heroText": "AI generated faces are pictures of people who do not exist — drawn by an algorithm instead of a camera. This page explains how they are made, shows you honestly what the free engine here produces, and lets you generate one yourself right on the page.",
+  "ctas": [
+    {
+      "label": "Generate a face now",
+      "href": "/ai-generated-faces/#generator",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-they-are",
+      "title": "What an AI generated face is",
+      "body": "An AI generated face is a portrait of a fictional person: nobody real was photographed, and no real person's likeness is reproduced. An algorithm builds the image from rules and parameters rather than from a camera capture.",
+      "items": [
+        {
+          "title": "Why fictional is the safe choice",
+          "body": "When you need a face for an avatar, a character or a mockup, a fictional face avoids the problems a real photo brings: no model release to worry about, no risk that the person in the picture objects to how it is used, and no accidental association with someone who never agreed to represent your product."
+        }
+      ]
+    },
+    {
+      "id": "how-they-are-made",
+      "title": "How AI generated faces are made",
+      "body": "\"AI face\" covers two quite different techniques, and it helps to know which one you are looking at.",
+      "items": [
+        {
+          "title": "Parameterized drawing in the browser",
+          "body": "This is how the free engine on this site works. Six attributes — sex, age band, ethnicity, eye colour, hair colour and emotion — drive a drawing routine that redraws the face live on your own device. Nothing runs on a server, so the result appears as fast as your browser can draw."
+        },
+        {
+          "title": "Neural network rendering in the cloud",
+          "body": "The second technique sends your settings to a large image model that produces a photo-realistic portrait with realistic skin, hair and light. That kind of render needs real computing power, which is why it is the paid part of this site: the Pro plan unlocks cloud photo-real renders of the same faces."
+        }
+      ]
+    },
+    {
+      "id": "generator",
+      "title": "Try the free generator",
+      "body": "The generator embedded below is the same engine the whole site runs on, working right here on this page. There is no sign-up and nothing is uploaded. Move any of the attribute controls, or press the random face generator button, and watch the face redraw in real time as you go."
+    },
+    {
+      "id": "realistic-or-stylized",
+      "title": "Realistic or stylized",
+      "body": "Plainly: what the free tier produces is a clean, drawn, parameterized face — well suited to avatars, characters, wireframes and mockups, but not a photograph. If your project needs a face that reads as photo-real, the Pro cloud rendering is the path for that, using the same controls you see in the free tool."
+    },
+    {
+      "id": "limits",
+      "title": "What this tool does not do",
+      "body": "It is easier to trust a tool that states its edges. Here they are.",
+      "items": [
+        {
+          "title": "No photo upload, no photo transformation",
+          "body": "The engine builds faces from its controls and from text descriptions only. There is no way to hand it an existing photo and have it turned into a different face."
+        },
+        {
+          "title": "No faces meant to impersonate real people",
+          "body": "This site does not make faces intended to pass as a specific real person, and it has no face-swap or deepfake capability. The output is fictional by design."
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "title": "Download the face",
+      "body": "Any face you generate can be saved as a standard PNG file, watermark-free. The file drops straight into a design tool, a game asset folder or a profile page — nothing to convert, nothing to crop out."
+    },
+    {
+      "id": "usage",
+      "title": "What you can do with the faces",
+      "body": "The faces are fictional — no real person is depicted — so you are free to use your downloads in your own creative work, from personal projects to client designs. The full usage-rights wording on the homepage applies to everything generated here."
+    },
+    {
+      "id": "more-ways",
+      "title": "Other ways to steer the same engine",
+      "body": "Controls are not the only input. If you would rather describe the face you want in words — hair, expression, mood — the [face generator from text](/ai-face-generator-from-text/) turns a written description into settings for this same engine. And if you need a face in an infant age band, the [baby face generator](/ai-baby-face-generator/) starts you from that preset instead of dialling it in by hand."
+    },
+    {
+      "id": "start",
+      "title": "Generate yours",
+      "body": "You have seen how these faces are made — now make one. The generator is at the top of this page, free and ready."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will I ever generate the same face twice?",
+      "answer": "With six attributes and the fine settings within each one, the random button reaches an enormous number of combinations. If a random face does happen to resemble one you made before, nudge any single control and it becomes distinctly yours again."
+    },
+    {
+      "question": "Does the generator work on a phone?",
+      "answer": "Yes. The drawing happens in your browser rather than on a server, so the same tool runs in a mobile browser exactly as it does on a desktop, and downloads work the same way."
+    }
+  ]
+}

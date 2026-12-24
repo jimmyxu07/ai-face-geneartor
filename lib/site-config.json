@@ -268,6 +268,17 @@
       "copyContractRef": "copy:62ec0190ad30116482de959aa6d2a87bc9c4ff8cb3c2f8b62db2abf243661e3f",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/ai-generated-faces/",
+      "contentKey": "ai-generated-faces",
+      "role": "tool_adjacent",
+      "title": "AI Generated Faces: Free Generator & How They Work",
+      "description": "What AI generated faces are and how they are made. Try the free browser generator — no sign-up, no photo upload — and download fictional faces as watermark-free PNGs.",
+      "index": true,
+      "navLabel": "AI Generated Faces",
+      "lastModified": "2026-12-24",
+      "canonical": "/ai-generated-faces/"
     }
   ],
   "nav": [
@@ -291,6 +302,10 @@
         {
           "label": "Baby Face",
           "href": "/ai-baby-face-generator/"
+        },
+        {
+          "label": "AI Generated Faces",
+          "href": "/ai-generated-faces/"
         }
       ]
     }
@@ -1310,6 +1325,10 @@
         {
           "label": "Baby face generator",
           "href": "/ai-baby-face-generator/"
+        },
+        {
+          "label": "AI generated faces",
+          "href": "/ai-generated-faces/"
         },
         {
           "label": "Pricing",

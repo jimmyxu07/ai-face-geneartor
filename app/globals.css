@@ -605,8 +605,10 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 14.5px; min-w
 @media (max-width: 560px) {
   .ftt-grid { grid-template-columns: 1fr; }
 }
+.example-cards-2 { grid-template-columns: repeat(2, 1fr); }
 .example-cards-3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 980px) {
+  .example-cards-2 { grid-template-columns: 1fr; }
   .example-cards-3 { grid-template-columns: 1fr; }
 }
 .closing-box h2 a { color: var(--accent); text-decoration: none; }
