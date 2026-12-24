@@ -29,6 +29,7 @@ import {
 } from "@/lib/faces";
 import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 import type { FaceGeneratorStrings } from "@/lib/ui-strings";
+import { reportToolResult, reportToolUsed } from "@/lib/tool-funnel";
 
 // The control values are the tool-spec value strings; the renderer's own
 // vocabulary lives in lib/faces, so a spec value is mapped to its renderer
@@ -194,6 +195,10 @@ export default function FaceGenerator({
   const [status, setStatus] = useState<string | null>(null);
   const [interacted, setInteracted] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  // Set by the visitor's first real adjustment (chip or Random), read by the
+  // draw effect: only a draw that an adjustment asked for reports "got
+  // result" — the mount paint never does.
+  const resultPending = useRef(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -207,6 +212,10 @@ export default function FaceGenerator({
         void canvas.offsetWidth;
         canvas.classList.add("is-redrawn");
         setReady(true);
+        if (resultPending.current) {
+          resultPending.current = false;
+          reportToolResult("face-generator");
+        }
       })
       .catch(() => {
         if (!cancelled) setReady(true);
@@ -221,6 +230,8 @@ export default function FaceGenerator({
     (value: string) => {
       setError(null);
       setInteracted(true);
+      resultPending.current = true;
+      reportToolUsed("face-generator");
       setFace((f) => ({ ...f, [attr]: value }) as SpecFace);
     };
 
@@ -228,6 +239,8 @@ export default function FaceGenerator({
   const randomize = () => {
     setError(null);
     setInteracted(true);
+    resultPending.current = true;
+    reportToolUsed("face-generator");
     // Random re-rolls the whole face — the pixels AND the caption — so the
     // readout under the stage always names exactly what is drawn.
     setFace(() => ({

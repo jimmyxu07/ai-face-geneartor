@@ -18,6 +18,7 @@ import {
 } from "@/lib/faces";
 import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 import type { FaceFromTextStrings } from "@/lib/ui-strings";
+import { reportToolResult, reportToolUsed } from "@/lib/tool-funnel";
 
 const MATCH_COUNT = 6;
 
@@ -55,6 +56,10 @@ export default function FromTextFaceGenerator({
       setError(strings.inputError);
       return;
     }
+    // Funnel: a real run (typed description, example or Match) is "used
+    // tool"; the painted grid below is "got result". Both dedupe to once per
+    // browser session per tool inside lib/tool-funnel.
+    reportToolUsed("face-from-text");
     // Parsing and matching run on the visitor's device and finish instantly,
     // so flushSync paints the parsed readout, the grid and its download
     // buttons in the same tick as the press — no staged wait, no async
@@ -67,6 +72,7 @@ export default function FromTextFaceGenerator({
       setMatched(hasAttributes(parsed));
       setMatches(matchLibrary(parsed, MATCH_COUNT));
     });
+    reportToolResult("face-from-text");
   };
 
   const download = async (face: FaceParams) => {
