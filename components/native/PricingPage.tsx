@@ -16,6 +16,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import docJson from "@/content/pricing.json";
 import { BillingProvider, BillingSwitch, BillingCards } from "./BillingToggle";
 import CheckoutGate from "./CheckoutGate";
+import CheckoutNotice from "./CheckoutNotice";
 
 type Item = { title: string; body: string };
 type TableRow = { cells: string[] };
@@ -185,6 +186,7 @@ export default function PricingPage() {
             <p>{renderCopy(content.heroText, "pricing-hero")}</p>
           </div>
         ) : null}
+        <CheckoutNotice message={strings.billing.checkoutUnavailable} />
 
         {value ? (
           <section className="section" id="value" aria-labelledby="value-title">

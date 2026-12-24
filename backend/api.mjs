@@ -491,7 +491,7 @@ async function payCheckout(env, request) {
   const planId = url.searchParams.get("plan");
   const plan = planId ? await env.DB.prepare(`SELECT * FROM pay_plans WHERE id = ?1`).bind(planId).first() : null;
   if (!plan || plan.price_usd <= 0) {
-    if (isBrowser(request)) return redirect(new URL("/pricing/", request.url).toString());
+    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
     return json({ error: "invalid_plan" }, 400);
   }
   const user = await currentUser(env, request);
@@ -507,15 +507,15 @@ async function payCheckout(env, request) {
   }
   const pay = payClient(env);
   if (!pay) {
-    if (isBrowser(request)) return redirect(new URL("/pricing/", request.url).toString());
+    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
     return json({ error: "waffo_not_connected" }, 503);
   }
   const productId = waffoProductId(env, planId);
   if (!productId) {
     // No store product mapped for this tier (contract: a buyer never meets a
-    // raw error or a crash at this point): send the browser back to pricing,
-    // answer scripts plainly.
-    if (isBrowser(request)) return redirect(new URL("/pricing/", request.url).toString());
+    // raw error or a crash at this point): send the browser back to pricing
+    // with the notice flag, answer scripts plainly.
+    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
     return json({ error: "waffo_not_connected" }, 503);
   }
   // Plain, short funnelling tags only: each is length-capped and reduced to a
@@ -592,6 +592,9 @@ async function payCheckout(env, request) {
         .bind(funnelId(), "checkout_error", "/api/pay/checkout",
           JSON.stringify({ plan_id: planId, provider: "waffo", mode }), Date.now()).run();
     } catch { /* ignore */ }
+    // A browser that followed the checkout link must land back on pricing with
+    // a plain notice, never on a raw JSON error page. Scripts keep the 503.
+    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
     return json({ error: "waffo_not_connected" }, 503);
   }
 }
@@ -818,16 +821,23 @@ async function payPortal(env, request) {
     return json({ error: "not_a_buyer" }, 403);
   }
   const pay = payClient(env);
-  if (!pay) return json({ error: "waffo_not_connected" }, 503);
+  if (!pay) {
+    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
+    return json({ error: "waffo_not_connected" }, 503);
+  }
   try {
     const link = await pay.client.auth.createCustomerPortalLink({
       storeId: env.WAFFO_STORE_ID,
       buyerIdentity: user.email || user.google_sub,
     });
     const url = link?.url ?? link?.portalUrl;
-    if (!url) return json({ error: "waffo_not_connected" }, 503);
+    if (!url) {
+      if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
+      return json({ error: "waffo_not_connected" }, 503);
+    }
     return redirect(url);
   } catch {
+    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
     return json({ error: "waffo_not_connected" }, 503);
   }
 }

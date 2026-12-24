@@ -56,6 +56,7 @@ export type BillingStrings = {
   checkedLine: string;
   manageLine: string;
   manageLink: string;
+  checkoutUnavailable: string;
 };
 
 export type FaceGeneratorStrings = {
@@ -309,6 +310,8 @@ const en: UiStrings = {
     checkedLine: "Prices last checked",
     manageLine: "Already on a paid plan?",
     manageLink: "Manage or cancel your plan",
+    checkoutUnavailable:
+      "Checkout is temporarily unavailable. Please try again later.",
   },
   paid: {
     planNames: {
