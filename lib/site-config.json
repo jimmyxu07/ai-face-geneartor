@@ -6,473 +6,385 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Face Generator Free – No Sign-Up | AI Face Geneartor",
-    "description": "Draw faces of people who don't exist, free in your browser. Six attribute controls, live redraw, watermark-free PNG download. No sign-up, nothing uploaded.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9fc5c35ba3a174a7c01a51fa342eddb7592ad3cab0b0eec57d07d0a89c2c2033",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:7569c585db2a367e59d98da1affad0ac4f9a3b8736bf1ae066ae7e0f5bd9e35c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AI Face Generator Pricing – Plans & Costs | AI Face Geneartor",
-    "description": "Plans for photo-realistic cloud face renders and one-time render packs. The face generator itself is free on your own device, with no sign-up.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "24642c0b13892ea536c2e1c575d8eec385ca51f808100fe7de32378d73a1fe62",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:976bddbdf39dc981f247a3dd407b288459037af450e504f652b3e67777ccb950",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/ai-face-generator-from-text/",
-    "contentKey": "face-from-text",
-    "title": "AI Face Generator From Text – Free, No Sign-Up | AI Face Geneartor",
-    "description": "Describe a face in plain English and get matching faces of people who don't exist. Free on your own device, no sign-up, each result a downloadable PNG.",
-    "index": true,
-    "canonical": "/ai-face-generator-from-text/",
-    "navLabel": "From Text",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/ai-face-generator-from-text/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "03ee92330f43e500ba4d5d3fde5ce3a2cf37bb38d1de223c238f72e65ddf1516",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:6e3a856a4f356c9f9fad5fdffadbe4435e243ee7905d9f9dc6f4c911eee89894",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/ai-baby-face-generator/",
-    "contentKey": "ai-baby-face-generator",
-    "title": "AI Baby Face Generator – Free, No Sign-Up | AI Face Geneartor",
-    "description": "Set the hair colour, eye colour and expression, and watch a fictional baby face redraw live in your browser. Free, no sign-up, PNG download.",
-    "index": true,
-    "canonical": "/ai-baby-face-generator/",
-    "navLabel": "Baby Face Generator",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/ai-baby-face-generator/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d7f97e89c743362bb69617d53ed6a884bb1e43ce356cd29bd7fdb6753f1336f6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:5dcaaf15c4f9bcc4918d0935dce33fc57a9347bf5b20f65b1822b969c7b74eb8",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact AI Face Geneartor",
-    "description": "Write to us about a result that looks wrong, a billing question or a privacy request. Tell us what you set and what you expected.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4a1a24c2b00cc6a5793efe4a031ca5de6b3647564b914cfb9ae281ee4b739519",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:352fe147d6f15f40c4a1ed562138242210d50ef3c556da69c77358282197ac52",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — AI Face Geneartor",
-    "description": "What the free face generator sends nowhere, what paid renders and the contact form do send, and how to ask for deletion.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "66483a24b49b7a9e1435ad26e788b59d01bf45c7035c02e8148a4e2d3bbeaf1a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b10f72eae377cf2852049a5aebe41514937c6cfa261fb45367251dee3eee9dfb",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — AI Face Geneartor",
-    "description": "The terms that govern your use of AI Face Geneartor: what the free tool does, how you may use the images you download, and what you may not do.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "0b9c840f3b6d08a1adfbd1c3c7632c908ef857e664f642e12b4ed1de7f3ed29f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:25f67d3947d9409ec6a9046e688a32839daeaa3d58f666202d27c2aeaae703eb",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — AI Face Geneartor",
-    "description": "What cookies AI Face Geneartor sets and why, and how to control them in your browser. The free tool runs on your device without an account.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "0b482a89174d32f677c7dc081550b5d5d6c83053da72c6e8b15833e8503cfcb7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4f1229a21ad3258fe28fde923d8890846cffcd97cf09685669b6a7eb29ed42aa",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy — AI Face Geneartor",
-    "description": "How refunds work for subscriptions and one-time render packs: cancellations, failed charges and what to include in a request.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "089b9a1f1d53c2f33796c2203b04de4b8d6519f59ba90869a751f10958fbef04",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:62ec0190ad30116482de959aa6d2a87bc9c4ff8cb3c2f8b62db2abf243661e3f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Face Generator Free – No Sign-Up | AI Face Geneartor",
+      "description": "Draw faces of people who don't exist, free in your browser. Six attribute controls, live redraw, watermark-free PNG download. No sign-up, nothing uploaded.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9fc5c35ba3a174a7c01a51fa342eddb7592ad3cab0b0eec57d07d0a89c2c2033",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:7569c585db2a367e59d98da1affad0ac4f9a3b8736bf1ae066ae7e0f5bd9e35c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Face Generator Pricing – Plans & Costs | AI Face Geneartor",
+      "description": "Plans for photo-realistic cloud face renders and one-time render packs. The face generator itself is free on your own device, with no sign-up.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "24642c0b13892ea536c2e1c575d8eec385ca51f808100fe7de32378d73a1fe62",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:976bddbdf39dc981f247a3dd407b288459037af450e504f652b3e67777ccb950",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/ai-face-generator-from-text/",
+      "contentKey": "face-from-text",
+      "title": "AI Face Generator From Text – Free, No Sign-Up | AI Face Geneartor",
+      "description": "Describe a face in plain English and get matching faces of people who don't exist. Free on your own device, no sign-up, each result a downloadable PNG.",
+      "index": true,
+      "canonical": "/ai-face-generator-from-text/",
+      "navLabel": "From Text",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ai-face-generator-from-text/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "03ee92330f43e500ba4d5d3fde5ce3a2cf37bb38d1de223c238f72e65ddf1516",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6e3a856a4f356c9f9fad5fdffadbe4435e243ee7905d9f9dc6f4c911eee89894",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/ai-baby-face-generator/",
+      "contentKey": "ai-baby-face-generator",
+      "title": "AI Baby Face Generator – Free, No Sign-Up | AI Face Geneartor",
+      "description": "Set the hair colour, eye colour and expression, and watch a fictional baby face redraw live in your browser. Free, no sign-up, PNG download.",
+      "index": true,
+      "canonical": "/ai-baby-face-generator/",
+      "navLabel": "Baby Face Generator",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ai-baby-face-generator/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d7f97e89c743362bb69617d53ed6a884bb1e43ce356cd29bd7fdb6753f1336f6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5dcaaf15c4f9bcc4918d0935dce33fc57a9347bf5b20f65b1822b969c7b74eb8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AI Face Geneartor",
+      "description": "Write to us about a result that looks wrong, a billing question or a privacy request. Tell us what you set and what you expected.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4a1a24c2b00cc6a5793efe4a031ca5de6b3647564b914cfb9ae281ee4b739519",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:352fe147d6f15f40c4a1ed562138242210d50ef3c556da69c77358282197ac52",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — AI Face Geneartor",
+      "description": "What the free face generator sends nowhere, what paid renders and the contact form do send, and how to ask for deletion.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "66483a24b49b7a9e1435ad26e788b59d01bf45c7035c02e8148a4e2d3bbeaf1a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b10f72eae377cf2852049a5aebe41514937c6cfa261fb45367251dee3eee9dfb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — AI Face Geneartor",
+      "description": "The terms that govern your use of AI Face Geneartor: what the free tool does, how you may use the images you download, and what you may not do.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0b9c840f3b6d08a1adfbd1c3c7632c908ef857e664f642e12b4ed1de7f3ed29f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:25f67d3947d9409ec6a9046e688a32839daeaa3d58f666202d27c2aeaae703eb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — AI Face Geneartor",
+      "description": "What cookies AI Face Geneartor sets and why, and how to control them in your browser. The free tool runs on your device without an account.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0b482a89174d32f677c7dc081550b5d5d6c83053da72c6e8b15833e8503cfcb7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4f1229a21ad3258fe28fde923d8890846cffcd97cf09685669b6a7eb29ed42aa",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — AI Face Geneartor",
+      "description": "How refunds work for subscriptions and one-time render packs: cancellations, failed charges and what to include in a request.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "089b9a1f1d53c2f33796c2203b04de4b8d6519f59ba90869a751f10958fbef04",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:62ec0190ad30116482de959aa6d2a87bc9c4ff8cb3c2f8b62db2abf243661e3f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    }
+  ],
   "nav": [
-  {
-    "label": "Generator",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Generator",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "From Text",
-        "href": "/ai-face-generator-from-text/"
-      },
-      {
-        "label": "Baby Face",
-        "href": "/ai-baby-face-generator/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "From Text",
+          "href": "/ai-face-generator-from-text/"
+        },
+        {
+          "label": "Baby Face",
+          "href": "/ai-baby-face-generator/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#101e1d",
-  "surface": "#172b28",
-  "text": "#f2efe7",
-  "accent": "#f0a84d",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A studio bench: every page is one dark ground, one bounded t",
-  "navigationModel": "One header row with mark left and four grouped links; every",
-  "heroComposition": "Tool-stage: one compact H1 line, then the tool frame filling",
-  "radiusFamily": "One generous 14px radius on the tool frame and plates, 8px o",
-  "buttonGeometry": "Filled rectangles, 8px radius, 48px minimum height; the prim",
-  "surfaceTreatment": "Flat tone steps on the peacock ground — surface #172B28, dee",
-  "backgroundTexture": "None: flat dark ground; the only recurring marks are the amb",
-  "dataDisplay": "Attributes as lowercase camera-metadata caption lines; compa",
-  "iconLanguage": "No icon tiles; the download and random glyphs are 2px stroke",
-  "sectionSequence": [
-    "tool-stage",
-    "how-it-works",
-    "examples-as-proof",
-    "usage-rights",
-    "limits",
-    "closing-line-back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "viewfinder corners ease closed 4px for 120ms the moment a co",
-    "presses deepen their fill, never lift or glow",
-    "results arrive as a one-frame crossfade; reduced-motion show"
-  ],
-  "typeScale": 1.36,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#101e1d",
     "surface": "#172b28",
     "text": "#f2efe7",
     "accent": "#f0a84d",
-    "secondary": "#b9c6c2",
-    "gradient": {
-      "angle": 180,
-      "from": "#2b2f23",
-      "to": "#53472b"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A studio bench: every page is one dark ground, one bounded t",
+    "navigationModel": "One header row with mark left and four grouped links; every",
+    "heroComposition": "Tool-stage: one compact H1 line, then the tool frame filling",
+    "radiusFamily": "One generous 14px radius on the tool frame and plates, 8px o",
+    "buttonGeometry": "Filled rectangles, 8px radius, 48px minimum height; the prim",
+    "surfaceTreatment": "Flat tone steps on the peacock ground — surface #172B28, dee",
+    "backgroundTexture": "None: flat dark ground; the only recurring marks are the amb",
+    "dataDisplay": "Attributes as lowercase camera-metadata caption lines; compa",
+    "iconLanguage": "No icon tiles; the download and random glyphs are 2px stroke",
+    "sectionSequence": [
+      "tool-stage",
+      "how-it-works",
+      "examples-as-proof",
+      "usage-rights",
+      "limits",
+      "closing-line-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "viewfinder corners ease closed 4px for 120ms the moment a co",
+      "presses deepen their fill, never lift or glow",
+      "results arrive as a one-frame crossfade; reduced-motion show"
+    ],
+    "typeScale": 1.36,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#101e1d",
+      "surface": "#172b28",
+      "text": "#f2efe7",
+      "accent": "#f0a84d",
+      "secondary": "#b9c6c2",
+      "gradient": {
+        "angle": 180,
+        "from": "#2b2f23",
+        "to": "#53472b"
+      },
+      "font": "Karla, 'Segoe UI', Arial, sans-serif",
+      "headingFont": "'Familjen Grotesk', Karla, 'Segoe UI', sans-serif"
     },
-    "font": "Karla, 'Segoe UI', Arial, sans-serif",
-    "headingFont": "'Familjen Grotesk', Karla, 'Segoe UI', sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact line that reads as the tool's title, centred, no",
-    "tool": "dark bench frame: light contact-sheet plate carrying the liv",
-    "footer": "deeper tone band, three link groups, the smallprint in text-",
-    "faq": "quiet accordion on the ground, question rows one tone above",
-    "table": "surface fill, tabular figures, header row in text-soft"
-  },
-  "aestheticDirection": "safelight studio bench",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "one compact line that reads as the tool's title, centred, no",
+      "tool": "dark bench frame: light contact-sheet plate carrying the liv",
+      "footer": "deeper tone band, three link groups, the smallprint in text-",
+      "faq": "quiet accordion on the ground, question rows one tone above",
+      "table": "surface fill, tabular figures, header row in text-soft"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.6,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Faces of people who don't exist.",
-    "lede": "Draw a fictional face in your browser from six controls or one sentence, then download it as a watermark-free PNG — free, no sign-up."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "surface-tone band on the peacock ground, mark and wordmark l"
+    "aestheticDirection": "safelight studio bench",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.2
       },
-      {
-        "type": "stack",
-        "variant": "tool-stage",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "one compact line reading as the tool's title, centred",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "studio bench: six attribute selects in a two-column field bl",
-            "capability": "face-generator"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-works",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "contact-sheet strip of code-drawn tagged faces, each card sh",
-                "source": "examples"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "source": "usage-rights"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "limits"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "variant": "one closing line whose action is the tool's own verb, an in-",
-        "source": "close"
-      },
-      {
-        "type": "footer",
-        "variant": "deeper tone band, three link groups and the smallprint, no d"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.6,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Faces of people who don't exist.",
+      "lede": "Draw a fictional face in your browser from six controls or one sentence, then download it as a watermark-free PNG — free, no sign-up."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
         {
-          "type": "nav"
+          "type": "nav",
+          "variant": "surface-tone band on the peacock ground, mark and wordmark l"
         },
         {
           "type": "stack",
@@ -480,10 +392,12 @@
           "children": [
             {
               "type": "hero",
+              "variant": "one compact line reading as the tool's title, centred",
               "emphasis": "lead"
             },
             {
               "type": "tool",
+              "variant": "studio bench: six attribute selects in a two-column field bl",
               "capability": "face-generator"
             }
           ]
@@ -508,6 +422,7 @@
               "children": [
                 {
                   "type": "cards",
+                  "variant": "contact-sheet strip of code-drawn tagged faces, each card sh",
                   "source": "examples"
                 }
               ]
@@ -541,798 +456,907 @@
         },
         {
           "type": "actions",
+          "variant": "one closing line whose action is the tool's own verb, an in-",
           "source": "close"
         },
         {
-          "type": "footer"
+          "type": "footer",
+          "variant": "deeper tone band, three link groups and the smallprint, no d"
         }
       ]
     }
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "variant": "short value line with the reproducible see-exactly-what-you-",
-          "source": "value",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan columns on one row: Free, the subscription tiers",
-          "source": "plans"
-        },
-        {
-          "type": "faq",
-          "variant": "billing and refund answers directly below the plans, as the",
-          "source": "faq"
-        },
-        {
-          "type": "table",
-          "variant": "feature comparison grouped under small headings, recommended",
-          "source": "comparison"
-        },
-        {
-          "type": "actions",
-          "source": "cta"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "tool-stage",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "capability": "face-generator"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "examples"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "usage-rights"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "source": "close"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "short value line with the reproducible see-exactly-what-you-",
+            "source": "value",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan columns on one row: Free, the subscription tiers",
+            "source": "plans"
+          },
+          {
+            "type": "faq",
+            "variant": "billing and refund answers directly below the plans, as the",
+            "source": "faq"
+          },
+          {
+            "type": "table",
+            "variant": "feature comparison grouped under small headings, recommended",
+            "source": "comparison"
+          },
+          {
+            "type": "actions",
+            "source": "cta"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/ai-face-generator-from-text/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "tool-stage",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "the same bench with the description box in place of the six",
+                "capability": "face-from-text"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "prose",
+            "source": "prompt-tips"
+          },
+          {
+            "type": "prose",
+            "variant": "ends on the tool's own verb as an in-page link back to the d",
+            "source": "limits"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/ai-baby-face-generator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "tool-stage",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "the same bench preset to Child: age select fixed to Child an",
+                "capability": "face-generator"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "variant": "small cards of what the downloaded PNG contains, set from th",
+            "source": "what-you-get"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "actions",
+            "source": "close"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one quiet line naming the page"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "not-covered"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "quiet page title"
+          },
+          {
+            "type": "prose",
+            "source": "free-lane"
+          },
+          {
+            "type": "prose",
+            "source": "paid-lane"
+          },
+          {
+            "type": "prose",
+            "source": "messages-and-payments"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "quiet page title"
+          },
+          {
+            "type": "prose",
+            "source": "acceptance"
+          },
+          {
+            "type": "prose",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "your-images"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "accounts-and-payment"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "quiet page title"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-set"
+          },
+          {
+            "type": "prose",
+            "source": "third-parties"
+          },
+          {
+            "type": "prose",
+            "source": "managing-cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "quiet page title"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "prose",
+            "source": "render-packs"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-request"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/ai-face-generator-from-text/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "variant": "tool-stage",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "the same bench with the description box in place of the six",
-              "capability": "face-from-text"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "how-it-works"
-        },
-        {
-          "type": "prose",
-          "source": "prompt-tips"
-        },
-        {
-          "type": "prose",
-          "variant": "ends on the tool's own verb as an in-page link back to the d",
-          "source": "limits"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/ai-baby-face-generator/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "variant": "tool-stage",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "the same bench preset to Child: age select fixed to Child an",
-              "capability": "face-generator"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "how-it-works"
-        },
-        {
-          "type": "cards",
-          "variant": "small cards of what the downloaded PNG contains, set from th",
-          "source": "what-you-get"
-        },
-        {
-          "type": "prose",
-          "source": "limits"
-        },
-        {
-          "type": "actions",
-          "source": "close"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one quiet line naming the page"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "not-covered"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "quiet page title"
-        },
-        {
-          "type": "prose",
-          "source": "free-lane"
-        },
-        {
-          "type": "prose",
-          "source": "paid-lane"
-        },
-        {
-          "type": "prose",
-          "source": "messages-and-payments"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "quiet page title"
-        },
-        {
-          "type": "prose",
-          "source": "acceptance"
-        },
-        {
-          "type": "prose",
-          "source": "the-service"
-        },
-        {
-          "type": "prose",
-          "source": "your-images"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "accounts-and-payment"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "quiet page title"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-set"
-        },
-        {
-          "type": "prose",
-          "source": "third-parties"
-        },
-        {
-          "type": "prose",
-          "source": "managing-cookies"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "quiet page title"
-        },
-        {
-          "type": "prose",
-          "source": "subscriptions"
-        },
-        {
-          "type": "prose",
-          "source": "render-packs"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-request"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "face-generator",
-    "title": "Face Generator",
-    "jtbd": "Draws a face of a person who does not exist in the visitor's browser from attribute controls (sex, age band, ethnicity, eye colour, hair colour, emotion) or a random button, redraws as each control moves, and exports a watermark-free PNG.",
-    "inputs": [
-      {
-        "id": "sex",
-        "kind": "select",
-        "label": "Sex",
-        "required": true,
-        "options": [
-          {
-            "value": "Female",
-            "label": "Female"
-          },
-          {
-            "value": "Male",
-            "label": "Male"
-          }
-        ]
+    {
+      "id": "face-generator",
+      "title": "Face Generator",
+      "jtbd": "Draws a face of a person who does not exist in the visitor's browser from attribute controls (sex, age band, ethnicity, eye colour, hair colour, emotion) or a random button, redraws as each control moves, and exports a watermark-free PNG.",
+      "inputs": [
+        {
+          "id": "sex",
+          "kind": "select",
+          "label": "Sex",
+          "required": true,
+          "options": [
+            {
+              "value": "Female",
+              "label": "Female"
+            },
+            {
+              "value": "Male",
+              "label": "Male"
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "kind": "select",
+          "label": "Age",
+          "required": true,
+          "options": [
+            {
+              "value": "Child",
+              "label": "Child"
+            },
+            {
+              "value": "Young",
+              "label": "Young"
+            },
+            {
+              "value": "Middle-aged",
+              "label": "Middle-aged"
+            },
+            {
+              "value": "Elderly",
+              "label": "Elderly"
+            }
+          ]
+        },
+        {
+          "id": "eth",
+          "kind": "select",
+          "label": "Ethnicity",
+          "required": true,
+          "options": [
+            {
+              "value": "European",
+              "label": "European"
+            },
+            {
+              "value": "African",
+              "label": "African"
+            },
+            {
+              "value": "East Asian",
+              "label": "East Asian"
+            },
+            {
+              "value": "South Asian",
+              "label": "South Asian"
+            },
+            {
+              "value": "Middle Eastern",
+              "label": "Middle Eastern"
+            },
+            {
+              "value": "Latin American",
+              "label": "Latin American"
+            }
+          ]
+        },
+        {
+          "id": "eyes",
+          "kind": "select",
+          "label": "Eyes",
+          "required": true,
+          "options": [
+            {
+              "value": "Brown",
+              "label": "Brown"
+            },
+            {
+              "value": "Blue",
+              "label": "Blue"
+            },
+            {
+              "value": "Green",
+              "label": "Green"
+            },
+            {
+              "value": "Hazel",
+              "label": "Hazel"
+            },
+            {
+              "value": "Grey",
+              "label": "Grey"
+            },
+            {
+              "value": "Black",
+              "label": "Black"
+            }
+          ]
+        },
+        {
+          "id": "hair",
+          "kind": "select",
+          "label": "Hair",
+          "required": true,
+          "options": [
+            {
+              "value": "Brown",
+              "label": "Brown"
+            },
+            {
+              "value": "Black",
+              "label": "Black"
+            },
+            {
+              "value": "Blonde",
+              "label": "Blonde"
+            },
+            {
+              "value": "Red",
+              "label": "Red"
+            },
+            {
+              "value": "Grey",
+              "label": "Grey"
+            },
+            {
+              "value": "White",
+              "label": "White"
+            }
+          ]
+        },
+        {
+          "id": "emo",
+          "kind": "select",
+          "label": "Mood",
+          "required": true,
+          "options": [
+            {
+              "value": "Neutral",
+              "label": "Neutral"
+            },
+            {
+              "value": "Smiling",
+              "label": "Smiling"
+            },
+            {
+              "value": "Sad",
+              "label": "Sad"
+            },
+            {
+              "value": "Angry",
+              "label": "Angry"
+            },
+            {
+              "value": "Surprised",
+              "label": "Surprised"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "The face on the contact-sheet plate",
+        "description": "A flat vector portrait redrawn live on the light plate, a caption line under it naming the six attributes in lowercase camera-metadata style (for example: young european woman, green eyes, red hair, s"
       },
-      {
-        "id": "age",
-        "kind": "select",
-        "label": "Age",
-        "required": true,
-        "options": [
-          {
-            "value": "Child",
-            "label": "Child"
+      "acceptance": [
+        {
+          "id": "tags-follow-controls",
+          "given": {
+            "sex": "Female",
+            "age": "Young",
+            "eth": "European",
+            "eyes": "Green",
+            "hair": "Red",
+            "emo": "Smiling"
           },
-          {
-            "value": "Young",
-            "label": "Young"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "green eyes"
+            },
+            {
+              "kind": "contains",
+              "value": "red hair"
+            },
+            {
+              "kind": "contains",
+              "value": "young european woman"
+            }
+          ],
+          "steps": [
+            "s1"
+          ]
+        },
+        {
+          "id": "random-and-download",
+          "given": {
+            "sex": "Female",
+            "age": "Young",
+            "eth": "European",
+            "eyes": "Green",
+            "hair": "Red",
+            "emo": "Smiling"
           },
-          {
-            "value": "Middle-aged",
-            "label": "Middle-aged"
-          },
-          {
-            "value": "Elderly",
-            "label": "Elderly"
-          }
-        ]
-      },
-      {
-        "id": "eth",
-        "kind": "select",
-        "label": "Ethnicity",
-        "required": true,
-        "options": [
-          {
-            "value": "European",
-            "label": "European"
-          },
-          {
-            "value": "African",
-            "label": "African"
-          },
-          {
-            "value": "East Asian",
-            "label": "East Asian"
-          },
-          {
-            "value": "South Asian",
-            "label": "South Asian"
-          },
-          {
-            "value": "Middle Eastern",
-            "label": "Middle Eastern"
-          },
-          {
-            "value": "Latin American",
-            "label": "Latin American"
-          }
-        ]
-      },
-      {
-        "id": "eyes",
-        "kind": "select",
-        "label": "Eyes",
-        "required": true,
-        "options": [
-          {
-            "value": "Brown",
-            "label": "Brown"
-          },
-          {
-            "value": "Blue",
-            "label": "Blue"
-          },
-          {
-            "value": "Green",
-            "label": "Green"
-          },
-          {
-            "value": "Hazel",
-            "label": "Hazel"
-          },
-          {
-            "value": "Grey",
-            "label": "Grey"
-          },
-          {
-            "value": "Black",
-            "label": "Black"
-          }
-        ]
-      },
-      {
-        "id": "hair",
-        "kind": "select",
-        "label": "Hair",
-        "required": true,
-        "options": [
-          {
-            "value": "Brown",
-            "label": "Brown"
-          },
-          {
-            "value": "Black",
-            "label": "Black"
-          },
-          {
-            "value": "Blonde",
-            "label": "Blonde"
-          },
-          {
-            "value": "Red",
-            "label": "Red"
-          },
-          {
-            "value": "Grey",
-            "label": "Grey"
-          },
-          {
-            "value": "White",
-            "label": "White"
-          }
-        ]
-      },
-      {
-        "id": "emo",
-        "kind": "select",
-        "label": "Mood",
-        "required": true,
-        "options": [
-          {
-            "value": "Neutral",
-            "label": "Neutral"
-          },
-          {
-            "value": "Smiling",
-            "label": "Smiling"
-          },
-          {
-            "value": "Sad",
-            "label": "Sad"
-          },
-          {
-            "value": "Angry",
-            "label": "Angry"
-          },
-          {
-            "value": "Surprised",
-            "label": "Surprised"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "The face on the contact-sheet plate",
-      "description": "A flat vector portrait redrawn live on the light plate, a caption line under it naming the six attributes in lowercase camera-metadata style (for example: young european woman, green eyes, red hair, s"
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Random face"
+            },
+            {
+              "do": "click",
+              "target": "Download PNG"
+            }
+          ],
+          "steps": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The face is drawn entirely on the visitor's device; no input, no image and no download ever leaves the browser."
     },
-    "acceptance": [
-      {
-        "id": "tags-follow-controls",
-        "given": {
-          "sex": "Female",
-          "age": "Young",
-          "eth": "European",
-          "eyes": "Green",
-          "hair": "Red",
-          "emo": "Smiling"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "green eyes"
-          },
-          {
-            "kind": "contains",
-            "value": "red hair"
-          },
-          {
-            "kind": "contains",
-            "value": "young european woman"
-          }
-        ],
-        "steps": [
-          "s1"
-        ]
+    {
+      "id": "face-from-text",
+      "title": "Face from text",
+      "jtbd": "Parses a plain-English face description (for example \"young woman, black hair, green eyes, smiling\") into attributes, matches them against the site's tagged library, shows the closest faces, each downloadable as a standard PNG.",
+      "inputs": [
+        {
+          "id": "description",
+          "kind": "text",
+          "label": "Describe the face",
+          "placeholder": "young woman, black hair, green eyes, smiling",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "The closest tagged faces",
+        "description": "The parsed attributes shown as tags (sex, age, ethnicity, eye colour, hair colour, emotion, lowercase), then the closest tagged faces from the site's library as a strip of images, each with its own Do"
       },
-      {
-        "id": "random-and-download",
-        "given": {
-          "sex": "Female",
-          "age": "Young",
-          "eth": "European",
-          "eyes": "Green",
-          "hair": "Red",
-          "emo": "Smiling"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Random face"
+      "acceptance": [
+        {
+          "id": "parses-the-example",
+          "given": {
+            "description": "young woman, black hair, green eyes, smiling"
           },
-          {
-            "do": "click",
-            "target": "Download PNG"
-          }
-        ],
-        "steps": [
-          "s2",
-          "s3"
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "green eyes"
+            },
+            {
+              "kind": "contains",
+              "value": "black hair"
+            },
+            {
+              "kind": "contains",
+              "value": "smiling"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Find faces"
+            }
+          ]
+        },
+        {
+          "id": "unparsable-describes-itself",
+          "given": {
+            "description": "asdf qwerty zzz"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "couldn't"
+            },
+            {
+              "kind": "not-contains",
+              "value": "green eyes"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Find faces"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The description is parsed and matched on the visitor's device against the site's tagged library shipped with the page; nothing is sent anywhere."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Draws a face of a person who does not exist in the visitor's browser from attribute controls (sex, age band, ethnicity, eye colour, hair colour, emotion) or a random button, redraws as each control moves, and exports a watermark-free PNG.",
+      "Parses a plain-English face description (for example \"young woman, black hair, green eyes, smiling\") into attributes, matches them against the site's tagged library, shows the closest faces, each downloadable as a standard PNG."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The face is drawn entirely on the visitor's device; no input, no image and no download ever leaves the browser."
+    "requiresAuth": true,
+    "requiresBilling": true
   },
-  {
-    "id": "face-from-text",
-    "title": "Face from text",
-    "jtbd": "Parses a plain-English face description (for example \"young woman, black hair, green eyes, smiling\") into attributes, matches them against the site's tagged library, shows the closest faces, each downloadable as a standard PNG.",
-    "inputs": [
-      {
-        "id": "description",
-        "kind": "text",
-        "label": "Describe the face",
-        "placeholder": "young woman, black hair, green eyes, smiling",
-        "required": true,
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "The closest tagged faces",
-      "description": "The parsed attributes shown as tags (sex, age, ethnicity, eye colour, hair colour, emotion, lowercase), then the closest tagged faces from the site's library as a strip of images, each with its own Do"
-    },
-    "acceptance": [
-      {
-        "id": "parses-the-example",
-        "given": {
-          "description": "young woman, black hair, green eyes, smiling"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "green eyes"
-          },
-          {
-            "kind": "contains",
-            "value": "black hair"
-          },
-          {
-            "kind": "contains",
-            "value": "smiling"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Find faces"
-          }
-        ]
-      },
-      {
-        "id": "unparsable-describes-itself",
-        "given": {
-          "description": "asdf qwerty zzz"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "couldn't"
-          },
-          {
-            "kind": "not-contains",
-            "value": "green eyes"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Find faces"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The description is parsed and matched on the visitor's device against the site's tagged library shipped with the page; nothing is sent anywhere."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Draws a face of a person who does not exist in the visitor's browser from attribute controls (sex, age band, ethnicity, eye colour, hair colour, emotion) or a random button, redraws as each control moves, and exports a watermark-free PNG.","Parses a plain-English face description (for example \"young woman, black hair, green eyes, smiling\") into attributes, matches them against the site's tagged library, shows the closest faces, each downloadable as a standard PNG."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "f1c355cf1ba4077291bf41e1ea7ce65ec0477c59406ff2c78ec539cd45130e17",
   "assetPlan": [
-  {
-    "path": "/images/entities/pricing-price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-renders.svg",
-    "subject": "Photo-realistic cloud renders",
-    "purpose": "",
-    "alt": "Photo-realistic cloud renders",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-renders",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-device.svg",
-    "subject": "Browser drawing on your own device",
-    "purpose": "",
-    "alt": "Browser drawing on your own device",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-device",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-expiry.svg",
-    "subject": "Renders expire",
-    "purpose": "",
-    "alt": "Renders expire",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-expiry",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-signin.svg",
-    "subject": "Sign-in needed",
-    "purpose": "",
-    "alt": "Sign-in needed",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-signin",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-fit.svg",
-    "subject": "Best for",
-    "purpose": "",
-    "alt": "Best for",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-fit",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/pricing-price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-renders.svg",
+      "subject": "Photo-realistic cloud renders",
+      "purpose": "",
+      "alt": "Photo-realistic cloud renders",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-renders",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-device.svg",
+      "subject": "Browser drawing on your own device",
+      "purpose": "",
+      "alt": "Browser drawing on your own device",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-device",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-expiry.svg",
+      "subject": "Renders expire",
+      "purpose": "",
+      "alt": "Renders expire",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-expiry",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-signin.svg",
+      "subject": "Sign-in needed",
+      "purpose": "",
+      "alt": "Sign-in needed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-signin",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-fit.svg",
+      "subject": "Best for",
+      "purpose": "",
+      "alt": "Best for",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-fit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#101E1D;--surface:#172B28;--surface-alt:#1D332F;--text:#F2EFE7;--text-soft:#B9C6C2;--accent:#F0A84D;--accent-deep:#D8912F;--on-accent:#101E1D;--radius:14px;--radius-btn:8px}\nhtml{background:var(--background);color:var(--text);font-family:Karla,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.55}\nh1,h2,h3{font-family:'Familjen Grotesk',Karla,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.15}\nbutton{font:inherit;font-weight:600;min-height:48px;border-radius:var(--radius-btn);cursor:pointer;transition:background-color .15s ease,border-color .15s ease;border:2px solid transparent}\nbutton.ss-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}\nbutton.ss-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}\nbutton.ss-primary:active{background:#C07F1F;transform:translateY(1px)}\nbutton.ss-primary[aria-disabled=\"true\"],button.ss-primary:disabled{background:var(--accent-deep);color:var(--on-accent);opacity:.55;cursor:not-allowed;transform:none}\nbutton.ss-secondary{background:var(--surface);border-color:#54736C;color:var(--text)}\nbutton.ss-secondary:hover{background:var(--surface-alt);border-color:#6E9188}\nbutton.ss-secondary:active{background:#24403B;transform:translateY(1px)}\nbutton:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\nselect,textarea,input{appearance:none;background-color:var(--surface);color:var(--text);border:2px solid #54736C;border-radius:var(--radius-btn);font:inherit;min-height:44px;padding:9px 12px;width:100%}\nselect{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}\nselect:hover,textarea:hover,input:hover{border-color:#6E9188;background-color:var(--surface-alt)}\nselect:disabled,textarea:disabled,input:disabled{opacity:.5;cursor:not-allowed;border-color:#2A3F3B}\n.ss-drop{border:2px solid #54736C;border-radius:var(--radius-btn);background:var(--surface);padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px}\n.ss-drop.dragover{border-color:var(--accent);background:var(--surface-alt)}\n.ss-drop .ss-secondary{min-height:44px}\ninput[type=range]{accent-color:var(--accent)}\ninput[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent)}\n.viewfinder{position:relative}\n.viewfinder .tick{position:absolute;width:20px;height:20px;border:0 solid var(--accent);transition:transform .12s ease,opacity .12s ease}\n.viewfinder .tick.tl{top:6px;left:6px;border-top-width:3px;border-left-width:3px}\n.viewfinder .tick.tr{top:6px;right:6px;border-top-width:3px;border-right-width:3px}\n.viewfinder .tick.bl{bottom:6px;left:6px;border-bottom-width:3px;border-left-width:3px}\n.viewfinder .tick.br{bottom:6px;right:6px;border-bottom-width:3px;border-right-width:3px}\n.viewfinder.redrawn .tick{transform:scale(.94)}\n.meta-line{font-size:15px;color:var(--text-soft);letter-spacing:0}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.viewfinder.redrawn .tick{transform:none}}\nfooter,header,.band{background-color:var(--surface)}\nfooter{background-color:#0C1615}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "face-generator",
-    "face-from-text"
+    "executableCapabilityIds": [
+      "face-generator",
+      "face-from-text"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Face generator",
-        "href": "/"
-      },
-      {
-        "label": "Face from text",
-        "href": "/ai-face-generator-from-text/"
-      },
-      {
-        "label": "Baby face generator",
-        "href": "/ai-baby-face-generator/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie policy",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Face generator",
+          "href": "/"
+        },
+        {
+          "label": "Face from text",
+          "href": "/ai-face-generator-from-text/"
+        },
+        {
+          "label": "Baby face generator",
+          "href": "/ai-baby-face-generator/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refund policy",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Face Geneartor is an independent site run by its owner, with no affiliation to any AI or photo platform named on it. Every face here shows a person who does not exist; presenting one as a specific real person is not allowed.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-MBC1KRVSDD",
+    "clarity": "ztxkdl8co5",
+    "gtm": "GTM-NLV75G7L",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aifacegeneartoronline.com"
+    }
   }
-],
-  "footerNote": "AI Face Geneartor is an independent site run by its owner, with no affiliation to any AI or photo platform named on it. Every face here shows a person who does not exist; presenting one as a specific real person is not allowed."
 }
