@@ -1,4 +1,5 @@
 import { handleApiRequest } from "./backend/api.mjs";
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -215,8 +216,12 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// The platform's checkout handoff answers the page's X-Shipsite-Checkout:
+// inline-v1 checkout calls with JSON ({redirect} or a 503) instead of a
+// browser redirect, so the pricing page can auto-retry a failed checkout once
+// in place — a failing checkout never turns into a dead-end navigation.
 export default {
-  async fetch(request, env, ctx) {
+  fetch: checkoutHandoff(async function (request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
@@ -272,5 +277,5 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
-  },
+  }),
 };

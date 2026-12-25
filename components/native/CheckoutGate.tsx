@@ -23,6 +23,13 @@ export default function CheckoutGate({
 
   useEffect(() => {
     let alive = true;
+    if (new URLSearchParams(window.location.search).get("checkout") === "unavailable") {
+      // Owner principle: after a failed checkout the Get Pro control stays
+      // clickable — the visitor decides whether to try again, the button is
+      // never swapped for a disabled chip while payment activation is still
+      // in progress.
+      return;
+    }
     fetch("/api/pay/status")
       .then((response) => response.json())
       .then((data: { keysBound?: boolean; products?: Record<string, string> }) => {

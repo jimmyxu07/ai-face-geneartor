@@ -56,6 +56,7 @@ export type BillingStrings = {
   checkedLine: string;
   manageLine: string;
   manageLink: string;
+  checkoutChecking: string;
   checkoutUnavailable: string;
 };
 
@@ -310,8 +311,9 @@ const en: UiStrings = {
     checkedLine: "Prices last checked",
     manageLine: "Already on a paid plan?",
     manageLink: "Manage or cancel your plan",
+    checkoutChecking: "Checking whether checkout is ready…",
     checkoutUnavailable:
-      "Checkout is temporarily unavailable. Please try again later.",
+      "Payments are being activated on this site — checkout may be available shortly. Please try again in a few minutes.",
   },
   paid: {
     planNames: {

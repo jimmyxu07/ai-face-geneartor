@@ -79,11 +79,17 @@ async function bumpCounter(env, visitor, account, route, period) {
   }
 }
 
+// Best-effort: a missing counter table or a D1 hiccup must never break the
+// route it guards (checkout especially — a 500 there would strand the buyer).
 async function rateLimited(env, request, route, limit, windowSeconds) {
-  const visitor = await visitorId(request);
-  const bucket = Math.floor(Date.now() / 1000 / windowSeconds);
-  const count = await bumpCounter(env, visitor, "", route, `rl:${windowSeconds}:${bucket}`);
-  return count > limit;
+  try {
+    const visitor = await visitorId(request);
+    const bucket = Math.floor(Date.now() / 1000 / windowSeconds);
+    const count = await bumpCounter(env, visitor, "", route, `rl:${windowSeconds}:${bucket}`);
+    return count > limit;
+  } catch {
+    return false;
+  }
 }
 
 async function currentUser(env, request) {
@@ -505,7 +511,7 @@ async function payCheckout(env, request) {
         .bind(funnelId(), "checkout_unavailable", "/api/pay/checkout",
           JSON.stringify({ plan_id: planId, reason: "invalid_plan", provider: "waffo" }), Date.now()).run();
     } catch { /* measurement never breaks checkout */ }
-    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
+    if (isBrowser(request)) return redirect(new URL(`/pricing/?checkout=unavailable&plan=${encodeURIComponent(planId)}`, request.url).toString());
     return json({ error: "invalid_plan" }, 400);
   }
   const user = await currentUser(env, request);
@@ -534,7 +540,7 @@ async function payCheckout(env, request) {
         .bind(funnelId(), "checkout_unavailable", "/api/pay/checkout",
           JSON.stringify({ plan_id: planId, reason: "payment_not_connected", provider: "waffo" }), Date.now()).run();
     } catch { /* measurement never breaks checkout */ }
-    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
+    if (isBrowser(request)) return redirect(new URL(`/pricing/?checkout=unavailable&plan=${encodeURIComponent(planId)}`, request.url).toString());
     return json({ error: "waffo_not_connected" }, 503);
   }
   const productId = waffoProductId(env, planId);
@@ -548,7 +554,7 @@ async function payCheckout(env, request) {
         .bind(funnelId(), "checkout_unavailable", "/api/pay/checkout",
           JSON.stringify({ plan_id: planId, reason: "no_product_mapped", provider: "waffo" }), Date.now()).run();
     } catch { /* measurement never breaks checkout */ }
-    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
+    if (isBrowser(request)) return redirect(new URL(`/pricing/?checkout=unavailable&plan=${encodeURIComponent(planId)}`, request.url).toString());
     return json({ error: "waffo_not_connected" }, 503);
   }
   // Plain, short funnelling tags only: each is length-capped and reduced to a
@@ -638,7 +644,7 @@ async function payCheckout(env, request) {
     } catch { /* ignore */ }
     // A browser that followed the checkout link must land back on pricing with
     // a plain notice, never on a raw JSON error page. Scripts keep the 503.
-    if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
+    if (isBrowser(request)) return redirect(new URL(`/pricing/?checkout=unavailable&plan=${encodeURIComponent(planId)}`, request.url).toString());
     return json({ error: "waffo_not_connected" }, 503);
   }
 }
