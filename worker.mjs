@@ -154,8 +154,22 @@ export function permanentRedirectStatus(status) {
 //   view re-checked every script and stylesheet. Hashed files are cached for
 //   a year, on a 304 too, since a revalidation answer replaces the cached
 //   headers.
-export function cacheControlFor(pathname, status) {
-  return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
+export function cacheControlFor(pathname, status, response, env, hasQuery) {
+  if ((status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/"))) {
+    return "public, max-age=31536000, immutable";
+  }
+  // Static exported HTML pages are the heavy part of a repeat visit
+  // (~88KB of markup); let the edge serve them for five minutes and the
+  // browser for one, with a day of stale-while-revalidate behind both.
+  // Never an API route, never with a query string (session/checkout
+  // returns), never anything that sets a cookie, and production only —
+  // the preview is QA's own data and stays uncached.
+  if (env?.SHIPSITE_ENVIRONMENT !== "production" || status !== 200) return null;
+  if (pathname.startsWith("/api/") || pathname === "/api" || hasQuery) return null;
+  if (!/^text\/html\b/i.test(response?.headers?.get("Content-Type") ?? "")) return null;
+  if (response.headers.has("Set-Cookie")) return null;
+  if (/(?:^|\/)(?:auth|checkout|pay|payment|webhook|account|billing|sign-?in|sign-?up)(?:\/|$)/i.test(pathname)) return null;
+  return "public, s-maxage=300, max-age=60, stale-while-revalidate=86400";
 }
 
 // In production the Worker's own *.workers.dev address answers with a
@@ -228,7 +242,8 @@ export default {
     const response = (await handleApiRequest(request, env, ctx))
       ?? await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const requestUrl = new URL(request.url);
+    const cacheControl = cacheControlFor(requestUrl.pathname, response.status, response, env, requestUrl.search !== "");
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox

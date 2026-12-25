@@ -17,6 +17,17 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      {/* Vendor analytics/insight hosts the page's scripts talk to: open the
+          connection during HTML parse instead of at script discovery.
+          React hoists these link elements into the document head. */}
+      <link rel="preconnect" href="https://www.clarity.ms" />
+      <link rel="dns-prefetch" href="https://www.clarity.ms" />
+      <link rel="preconnect" href="https://www.googletagmanager.com" />
+      <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+      <link rel="preconnect" href="https://plausible.io" />
+      <link rel="dns-prefetch" href="https://plausible.io" />
+      <link rel="preconnect" href="https://static.cloudflareinsights.com" />
+      <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
       <SiteAnalytics />
       {children}
     </>
