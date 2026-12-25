@@ -490,12 +490,33 @@ async function payCheckout(env, request) {
   const url = new URL(request.url);
   const planId = url.searchParams.get("plan");
   const plan = planId ? await env.DB.prepare(`SELECT * FROM pay_plans WHERE id = ?1`).bind(planId).first() : null;
+  try {
+    // The visitor reached the checkout entry: measure every opening, before
+    // any later gate (sign-in, payment availability) can stop the funnel.
+    await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+      .bind(funnelId(), "checkout_opened", "/api/pay/checkout",
+        JSON.stringify({ plan_id: planId, provider: "waffo" }), Date.now()).run();
+  } catch { /* measurement never breaks checkout */ }
   if (!plan || plan.price_usd <= 0) {
+    try {
+      // The opening ended back on pricing: this opening never reached a
+      // checkout, and the funnel step needs its reason.
+      await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+        .bind(funnelId(), "checkout_unavailable", "/api/pay/checkout",
+          JSON.stringify({ plan_id: planId, reason: "invalid_plan", provider: "waffo" }), Date.now()).run();
+    } catch { /* measurement never breaks checkout */ }
     if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
     return json({ error: "invalid_plan" }, 400);
   }
   const user = await currentUser(env, request);
   if (!user) {
+    try {
+      // Opening the checkout asked for sign-in: measure it so the funnel step
+      // is complete even when the handshake takes the visitor away.
+      await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+        .bind(funnelId(), "checkout_signin_required", "/api/pay/checkout",
+          JSON.stringify({ plan_id: planId, provider: "waffo" }), Date.now()).run();
+    } catch { /* measurement never breaks checkout */ }
     if (isBrowser(request)) {
       // Sign-in first, then straight back to this checkout: the handshake
       // carries the return address (contract: sign_in_required_first).
@@ -507,6 +528,12 @@ async function payCheckout(env, request) {
   }
   const pay = payClient(env);
   if (!pay) {
+    try {
+      // Sales paused or keys not bound: this opening ended on pricing.
+      await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+        .bind(funnelId(), "checkout_unavailable", "/api/pay/checkout",
+          JSON.stringify({ plan_id: planId, reason: "payment_not_connected", provider: "waffo" }), Date.now()).run();
+    } catch { /* measurement never breaks checkout */ }
     if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
     return json({ error: "waffo_not_connected" }, 503);
   }
@@ -515,6 +542,12 @@ async function payCheckout(env, request) {
     // No store product mapped for this tier (contract: a buyer never meets a
     // raw error or a crash at this point): send the browser back to pricing
     // with the notice flag, answer scripts plainly.
+    try {
+      // No product mapping: this opening ended on pricing.
+      await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+        .bind(funnelId(), "checkout_unavailable", "/api/pay/checkout",
+          JSON.stringify({ plan_id: planId, reason: "no_product_mapped", provider: "waffo" }), Date.now()).run();
+    } catch { /* measurement never breaks checkout */ }
     if (isBrowser(request)) return redirect(new URL("/pricing/?checkout=unavailable", request.url).toString());
     return json({ error: "waffo_not_connected" }, 503);
   }
