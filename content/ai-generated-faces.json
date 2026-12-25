@@ -49,7 +49,7 @@
     },
     {
       "id": "limits",
-      "title": "What this tool does not do",
+      "title": "What this free tool will not do",
       "body": "It is easier to trust a tool that states its edges. Here they are.",
       "items": [
         {
@@ -57,7 +57,7 @@
           "body": "The engine builds faces from its controls and from text descriptions only. There is no way to hand it an existing photo and have it turned into a different face."
         },
         {
-          "title": "No faces meant to impersonate real people",
+          "title": "Fictional faces only — no real person's likeness",
           "body": "This site does not make faces intended to pass as a specific real person, and it has no face-swap or deepfake capability. The output is fictional by design."
         }
       ]
@@ -85,7 +85,7 @@
   ],
   "faq": [
     {
-      "question": "Will I ever generate the same face twice?",
+      "question": "Why you never get the identical face twice?",
       "answer": "With six attributes and the fine settings within each one, the random button reaches an enormous number of combinations. If a random face does happen to resemble one you made before, nudge any single control and it becomes distinctly yours again."
     },
     {
