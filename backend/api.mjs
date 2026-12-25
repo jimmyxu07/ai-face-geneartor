@@ -612,18 +612,29 @@ async function payCheckout(env, request) {
       // raw id. Written by the Worker only; the browser intake refuses the name.
       const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(session?.sessionId ?? orderId)));
       const hash = btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      // A probe request is Shipsite's own check: marked so the funnel never
+      // counts it. Live rows also carry the Worker version that made them.
+      const probe = request.headers.get("x-shipsite-probe") ? 1 : undefined;
+      const siteVersion = mode === "live" && env.CF_VERSION_METADATA?.id ? String(env.CF_VERSION_METADATA.id) : undefined;
       await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
         .bind(funnelId(), "checkout_started", "/api/pay/checkout",
-          JSON.stringify({ plan_id: planId, offer_id: offer, variant, moment, ref, order_id: hash, provider: "waffo", mode }),
+          JSON.stringify({ plan_id: planId, offer_id: offer, variant, moment, ref, order_id: hash, provider: "waffo", mode,
+            ...(probe ? { probe } : {}), ...(siteVersion ? { site_version_id: siteVersion } : {}) }),
           Date.now()).run();
     } catch { /* measurement never breaks checkout */ }
     return redirect(checkoutUrl);
-  } catch {
+  } catch (err) {
     try {
       await env.DB.prepare(`UPDATE pay_orders SET status = 'failed' WHERE id = ?1 AND status = 'pending'`).bind(orderId).run();
+      // One checkout_error instead of checkout_started, with the contract's
+      // short reason code only — never the error's text or the provider's
+      // answer. Probes are marked so the funnel never counts them.
+      const reason = err && (err.name === "TimeoutError" || /timeout|network|fetch failed/i.test(String(err.message ?? "")))
+        ? "timeout_or_network" : "other";
       await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
         .bind(funnelId(), "checkout_error", "/api/pay/checkout",
-          JSON.stringify({ plan_id: planId, provider: "waffo", mode }), Date.now()).run();
+          JSON.stringify({ reason, plan_id: planId, provider: "waffo", mode, ...(mode === "test" ? { test: true } : {}),
+            ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}) }), Date.now()).run();
     } catch { /* ignore */ }
     // A browser that followed the checkout link must land back on pricing with
     // a plain notice, never on a raw JSON error page. Scripts keep the 503.
