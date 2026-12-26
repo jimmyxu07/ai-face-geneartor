@@ -442,8 +442,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 /* The pricing page's three columns: the Free card, the subscription column
    under the billing toggle, and the one-time packs as size rows. */
 .plans-cols {
-  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
-  gap: 20px; margin-top: 20px; align-items: stretch;
+  /* Same column line as .value-steps above it (353px first track, 26px gap):
+     the Free card, Pro/Studio column and packs line up with the steps. */
+  display: grid; grid-template-columns: minmax(0, 353fr) minmax(0, 424fr) minmax(0, 283fr);
+  gap: 14px 26px; margin-top: 20px; align-items: stretch;
 }
 .plans-free .plan-card, .plans-packs .plan-card { height: 100%; }
 .plans-sub-col .plans-grid { height: 100%; }
