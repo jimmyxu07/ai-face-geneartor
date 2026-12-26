@@ -216,6 +216,46 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// Short edge cache for HTML pages in production only: a repeat visit is
+// answered from the edge cache instead of the assets layer. The cache only
+// ever wraps the ASSETS branch — anything handleApiRequest already answered
+// (including /api/, /auth/, /checkout/, /pay/, /webhook/ paths) never reaches
+// it — and cache availability never blocks delivery.
+const HTML_CACHE_EXCLUDED = /\/(?:api|auth|checkout|pay|webhook)(?:\/|$)/i;
+async function retainedHtml(request, env, ctx) {
+  const url = new URL(request.url);
+  const cacheable = env.SHIPSITE_ENVIRONMENT === "production" && request.method === "GET" && !url.search &&
+    request.headers.has("Authorization") === false && request.headers.has("Range") === false &&
+    !HTML_CACHE_EXCLUDED.test(url.pathname);
+  if (cacheable) {
+    try {
+      const cache = globalThis.caches?.default;
+      if (cache) {
+        const hit = await cache.match(url.href);
+        if (hit?.headers.get("X-Shipsite-Html") === "1" && /^text\/html\b/i.test(hit.headers.get("Content-Type"))) return hit;
+      }
+    } catch { /* A cache miss never blocks a fresh page. */ }
+  }
+  const response = await env.ASSETS.fetch(request);
+  if (ctx?.waitUntil && cacheable && response.status === 200 &&
+      /^text\/html\b/i.test(response.headers.get("Content-Type")) &&
+      !response.headers.has("Set-Cookie") &&
+      !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+    try {
+      const cache = globalThis.caches?.default;
+      if (cache) {
+        const copy = new Response(response.clone().body, { headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=300",
+          "X-Shipsite-Html": "1",
+        } });
+        ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+      }
+    } catch { /* Cache availability never blocks page delivery. */ }
+  }
+  return response;
+}
+
 // The platform's checkout handoff answers the page's X-Shipsite-Checkout:
 // inline-v1 checkout calls with JSON ({redirect} or a 503) instead of a
 // browser redirect, so the pricing page can auto-retry a failed checkout once
@@ -231,7 +271,7 @@ export default {
     // The site's own /api routes answer before the asset layer: the assets
     // fallback would turn an API miss into the site's 404 HTML page.
     const response = (await handleApiRequest(request, env, ctx))
-      ?? await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+      ?? await retainedStyle(request, await retainedHtml(request, env, ctx), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

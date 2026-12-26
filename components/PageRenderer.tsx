@@ -408,6 +408,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
+        {process.env.NEXT_PUBLIC_BUILD_ENV === "production" ? (
+          <>
+            <link rel="preconnect" href="https://www.clarity.ms" crossOrigin="anonymous" />
+            <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
+            <link rel="preconnect" href="https://plausible.io" crossOrigin="anonymous" />
+          </>
+        ) : null}
         {/* W6-2: preload the font stylesheets so discovery does not wait for
             HTML parse order — the single cheapest FOUT/CLS cut available
             without self-hosting. display=swap already rides in each URL. */}
