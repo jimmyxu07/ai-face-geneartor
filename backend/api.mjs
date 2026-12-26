@@ -7,6 +7,7 @@
 // nothing here ever regenerates worker.mjs — the Worker imports this module.
 
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
+import { recordTrialTask } from "./trial-task.mjs";
 
 const SESSION_COOKIE = "afig_session";
 const STATE_COOKIE = "afig_oauth_state";
@@ -307,6 +308,60 @@ function clearSession() {
 // model) with the owner's key; the image bytes go straight back to the
 // visitor as base64 and are never stored. While the owner has not connected
 // the key the route answers the contract's 503 replicate_not_connected.
+// Server-only final settlement for the measurement policy: one trial_task row
+// per logical job in shipsite_events, written from verified server facts only.
+// Never reachable from a browser (only this Worker's render settlement calls
+// it; the browser intake refuses the trial_task name). A settlement failure
+// never changes the render response. Unknown facts stay null: the provider's
+// per-prediction USD cost is not returned, so cost is never inferred from a
+// price; coveredFrom stays null until continuous complete measurement under
+// this policy is attested for the account.
+async function settleTrialTask(env, request, user, tier, job) {
+  try {
+    const production = env.SHIPSITE_ENVIRONMENT === "production" &&
+      typeof env.SHIPSITE_PROJECT_ID === "string" && !!env.SHIPSITE_PROJECT_ID;
+    if (!production) return;
+    const excluded = String(env.TRIAL_TASK_EXCLUDE_EMAILS ?? "")
+      .split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+    const email = String(user?.email ?? "").toLowerCase();
+    if (email && excluded.includes(email)) return; // own use
+    const pack = await env.DB.prepare(
+      "SELECT 1 FROM pay_orders WHERE user_id = ?1 AND status = 'succeeded' AND plan_id LIKE 'pack-%' LIMIT 1")
+      .bind(user.user_id).first();
+    const access = (tier.price_usd > 0 || !!pack) ? "paid" : "free";
+    let hit = 0;
+    let allowance = null;
+    if (access === "free") {
+      const free = await env.DB.prepare(
+        "SELECT cloud_generations_per_month FROM pay_plans WHERE id = 'free'").first();
+      allowance = Number.isSafeInteger(free?.cloud_generations_per_month)
+        ? free.cloud_generations_per_month : null;
+      // hit marks 1 exactly once per account reaching the free limit per
+      // 30-day period; the bump-counter route guard keeps it at one.
+      if (job.hitReached && allowance !== null && allowance > 0) {
+        hit = (await bumpCounter(env, "", user.user_id, "trial-hit", monthKey())) === 1 ? 1 : 0;
+      }
+    }
+    await recordTrialTask(env.DB, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      jobId: job.jobId,
+      completedAt: new Date().toISOString(),
+      outcome: job.outcome,
+      access,
+      costMicros: null,
+      allowance,
+      hit,
+      coveredFrom: null,
+      production: true,
+      realVisitor: !request.headers.get("x-shipsite-probe"),
+      analyticsAllowed: true,
+      probe: request.headers.get("x-shipsite-probe") ? 1 : undefined,
+    });
+  } catch {
+    // measurement must never break the render route
+  }
+}
+
 async function renderFace(env, request) {
   const user = await currentUser(env, request);
   if (!user)
@@ -325,6 +380,17 @@ async function renderFace(env, request) {
   if (!env.REPLICATE_API_TOKEN)
     return json({ error: "replicate_not_connected", detail: "Cloud HD renders are not connected yet." }, 503);
   const tier = await tierFor(env, user.user_id);
+  // stableJobId: the client may carry one opaque logical-job id across
+  // retries (dedupes the settlement row); otherwise the provider prediction
+  // id, else a fresh id for this attempt. Never a personal datum.
+  const clientJobId = typeof body?.jobId === "string" &&
+    /^[A-Za-z0-9_.:-]{1,80}$/.test(body.jobId) ? body.jobId : "";
+  const settle = (outcome, hitReached, providerId) =>
+    settleTrialTask(env, request, user, tier, {
+      jobId: clientJobId || providerId || crypto.randomUUID(),
+      outcome,
+      hitReached,
+    });
 
   // The contract's short keys (sex, age, eth, eye, hair, emo) and the tool
   // client's richer attributes object are both accepted.
@@ -352,8 +418,12 @@ async function renderFace(env, request) {
 
   const limit = tier.cloud_generations_per_month ?? 0;
   const used = await monthUsage(env, user.user_id);
-  if (limit <= 0 || used >= limit)
+  if (limit <= 0 || used >= limit) {
+    // The account reached its allowance here; settle the rejection so the
+    // hit flag lands on the job that reached the limit.
+    await settle("error", limit > 0 && used >= limit);
     return json({ error: "quota_exhausted", detail: "This month's HD allowance is used up.", next: "/pricing/" }, 402);
+  }
   const afterMeter = await bumpCounter(env, "", user.user_id, "render", monthKey());
   const refundMeter = () =>
     env.DB.prepare(
@@ -384,6 +454,7 @@ async function renderFace(env, request) {
     });
     if (!res.ok) {
       await refundMeter();
+      await settle("error", false);
       return json({ error: "render_failed" }, 502);
     }
     let data = await res.json();
@@ -399,16 +470,19 @@ async function renderFace(env, request) {
     }
     if (data?.status !== "succeeded") {
       await refundMeter();
+      await settle("error", false, typeof data?.id === "string" ? data.id : undefined);
       return json({ error: "render_failed" }, 502);
     }
     const out = Array.isArray(data.output) ? data.output[0] : data.output;
     if (typeof out !== "string" || !out.startsWith("https://")) {
       await refundMeter();
+      await settle("error", false, typeof data?.id === "string" ? data.id : undefined);
       return json({ error: "render_failed" }, 502);
     }
     const img = await fetch(out);
     if (!img.ok) {
       await refundMeter();
+      await settle("error", false, typeof data?.id === "string" ? data.id : undefined);
       return json({ error: "render_failed" }, 502);
     }
     const bytes = new Uint8Array(await img.arrayBuffer());
@@ -418,6 +492,7 @@ async function renderFace(env, request) {
       binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
     }
     const b64 = btoa(binary);
+    await settle("ok", afterMeter >= limit, typeof data.id === "string" ? data.id : undefined);
     return json({
       id: typeof data.id === "string" ? data.id : crypto.randomUUID(),
       status: "done",
@@ -428,6 +503,7 @@ async function renderFace(env, request) {
     });
   } catch {
     await refundMeter();
+    await settle("error", false);
     return json({ error: "render_failed" }, 502);
   }
 }
