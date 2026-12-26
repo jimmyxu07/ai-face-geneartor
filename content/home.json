@@ -74,7 +74,7 @@
     {
       "id": "limits",
       "title": "What the free tool is not",
-      "body": "The free tool is a parameterized drawing, not a neural network: it renders a clean illustrated face, not a photo-realistic portrait. If the job needs a realistic face that looks photographed, that is what the paid cloud renders produce from a stronger cloud model. The tool also never transforms an uploaded picture, and it offers no kind of face swap — it only draws people who do not exist. That separation matters beyond this site: researchers showed that neural networks trained to invent faces can leak the real faces they learned from ([MIT Technology Review](https://www.technologyreview.com/2021/10/12/1036844/ai-gan-fake-faces-data-privacy-security-leak/)). Nothing drawn here corresponds to a living person, because nothing it draws is trained on photographs at all."
+      "body": "The free tool is a parameterized drawing, not a neural network: it renders a clean illustrated face, not a photo-realistic portrait. If the job needs a realistic face that looks photographed, that is what the paid cloud renders produce with Stable Diffusion XL (SDXL), served through Replicate. The tool also never transforms an uploaded picture, and it offers no kind of face swap — it only draws people who do not exist. That separation matters beyond this site: researchers showed that neural networks trained to invent faces can leak the real faces they learned from ([MIT Technology Review](https://www.technologyreview.com/2021/10/12/1036844/ai-gan-fake-faces-data-privacy-security-leak/)). Nothing drawn here corresponds to a living person, because nothing it draws is trained on photographs at all."
     },
     {
       "id": "close",

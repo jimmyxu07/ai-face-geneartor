@@ -2,7 +2,7 @@
   "title": "AI Face Generator Pricing – Plans & Costs | AI Face Geneartor",
   "description": "Plans for photo-realistic cloud face renders and one-time render packs. The face generator itself is free on your own device, with no sign-up.",
   "h1": "Plans & pricing",
-  "heroText": "These plans are for people who want photo-realistic faces from a stronger cloud model, larger monthly volumes, or a batch of renders they can buy once and keep. The free tool already runs in your browser — no plan is needed to draw a face and download it.",
+  "heroText": "These plans are for people who want photo-realistic faces generated with Stable Diffusion XL (SDXL), served through Replicate, plus larger monthly volumes, or a batch of renders they can buy once and keep. The free tool already runs in your browser — no plan is needed to draw a face and download it.",
   "ctas": [
     {
       "label": "Open the free face generator",
@@ -26,7 +26,7 @@
         },
         {
           "title": "See what a plan adds",
-          "body": "The paid plans add photo-realistic cloud renders: a stronger model draws the same attributes with realistic skin, hair and light, for portraits a browser drawing cannot reach. Every paid plan page states its exact price and render count on its card below — nothing is revealed only after checkout."
+          "body": "The paid plans add photo-realistic cloud renders: Stable Diffusion XL (SDXL), served through Replicate, draws the same attributes with realistic skin, hair and light, for portraits a browser drawing cannot reach. Every paid plan page states its exact price and render count on its card below — nothing is revealed only after checkout."
         }
       ]
     },
@@ -41,7 +41,7 @@
         },
         {
           "title": "Pro",
-          "body": "$9 a month. 100 cloud renders a month of photo-realistic faces, for portraits that need more realism than a browser can draw."
+          "body": "$9 a month. 100 cloud renders a month of photo-realistic faces, generated with Stable Diffusion XL (SDXL) served through Replicate, for portraits that need more realism than a browser can draw."
         },
         {
           "title": "Pro (yearly)",
