@@ -220,7 +220,7 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button} onClick={(event) => event.currentTarget.setAttribute("aria-busy", "true")}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
