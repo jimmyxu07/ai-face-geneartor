@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site-config";
 import { renderCopy } from "@/lib/copy";
 
 type LegalCta = { label: string; href: string; primary?: boolean };
-type LegalSection = { id: string; title: string; body: string };
+type LegalSection = { id: string; title: string; body: string; items?: { title: string; body: string }[] };
 
 type LegalDoc = {
   title: string;
@@ -16,6 +16,7 @@ type LegalDoc = {
   heroText: string;
   ctas?: LegalCta[];
   sections: LegalSection[];
+  faq?: { question: string; answer: string }[];
   schema?: unknown;
 };
 
@@ -46,9 +47,30 @@ export default function LegalPage({
             <section className="section" id={section.id} key={section.id}>
               <h2>{section.title}</h2>
               <p>{renderCopy(section.body, `doc-${section.id}`)}</p>
+              {section.items ? (
+                <ul className="guide-list">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <span>{renderCopy(item.body, `doc-${section.id}-${item.title.slice(0, 16)}`)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </section>
           ))}
         </div>
+        {doc.faq?.length ? (
+          <section className="section" id="faq">
+            <h2>Frequently asked questions</h2>
+            {doc.faq.map((entry) => (
+              <details className="ss-faq-item" key={entry.question}>
+                <summary>{entry.question}</summary>
+                <div className="ss-faq-answer">{renderCopy(entry.answer, `doc-faq-${entry.question.slice(0, 16)}`)}</div>
+              </details>
+            ))}
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={siteConfig} />
     </>

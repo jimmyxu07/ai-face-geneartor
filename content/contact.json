@@ -31,7 +31,7 @@
     {
       "id": "not-covered",
       "title": "What we cannot help with",
-      "body": "Requests to recreate the likeness of a specific real person, or to use generated faces in ways meant to mislead, are declined. The tool does not accept photo uploads, so photos cannot be submitted for editing or restyling here."
+      "body": "Requests to recreate the likeness of a specific real person, or to use generated faces in ways meant to mislead, are declined. The tool does not accept photo uploads, so photos cannot be submitted for editing or restyling here. The full content rules are in the [AIGC usage policy](/aigc-usage-policy/)."
     }
   ],
   "schema": {

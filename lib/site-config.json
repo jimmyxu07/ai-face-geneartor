@@ -279,6 +279,17 @@
       "navLabel": "AI Generated Faces",
       "lastModified": "2026-12-24",
       "canonical": "/ai-generated-faces/"
+    },
+    {
+      "path": "/aigc-usage-policy/",
+      "contentKey": "aigc-usage-policy",
+      "role": "legal",
+      "title": "AIGC Usage Policy — Prohibited Content & Reporting",
+      "description": "What content AI Face Generator prohibits, what happens on violation, and how to report abusive generated faces on the free tool and paid renders.",
+      "index": true,
+      "navLabel": "Usage Policy",
+      "lastModified": "2026-12-26",
+      "canonical": "/aigc-usage-policy/"
     }
   ],
   "nav": [
@@ -1359,6 +1370,10 @@
         {
           "label": "Terms of service",
           "href": "/terms/"
+        },
+        {
+          "label": "Usage policy",
+          "href": "/aigc-usage-policy/"
         },
         {
           "label": "Cookie policy",

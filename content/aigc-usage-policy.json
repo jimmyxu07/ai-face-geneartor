@@ -1,0 +1,99 @@
+{
+  "title": "AIGC Usage Policy — Prohibited Content & Reporting | AI Face Geneartor",
+  "description": "What content AI Face Generator prohibits, what happens on violation, and how to report abusive generated faces on the free tool and paid renders.",
+  "h1": "AIGC Usage Policy",
+  "heroText": "This policy governs all generated content on AI Face Generator. It applies equally to the free browser tool and to Pro cloud renders: the same boundaries hold whichever way a face is made. The [terms of service](/terms/) remain the governing legal document; this page explains the content rules in plain language.",
+  "ctas": [
+    {
+      "label": "Read the terms of service",
+      "href": "/terms/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "prohibited",
+      "title": "Prohibited content",
+      "body": "You may not generate, download, redistribute or attempt to generate the following, on the free tool or through paid renders:",
+      "items": [
+        {
+          "title": "Pornographic or NSFW content",
+          "body": "No sexual or explicit faces or imagery of any kind."
+        },
+        {
+          "title": "Violence and gore",
+          "body": "No faces generated to depict violence, injury, mutilation or gore."
+        },
+        {
+          "title": "Hate speech",
+          "body": "No content generated to demean, dehumanise or attack people on the basis of ethnicity, religion, gender, sexuality, disability or any protected characteristic."
+        },
+        {
+          "title": "Child sexual abuse material (CSAM)",
+          "body": "Absolutely prohibited, with no exceptions. Any attempt is reported to the relevant authorities."
+        },
+        {
+          "title": "Deepfakes and impersonation of real people",
+          "body": "No faces made to pass as, defame or impersonate a real, identifiable person — including celebrities, public figures and private individuals."
+        },
+        {
+          "title": "Copyright and trademark infringement",
+          "body": "No generated content that reproduces protected characters, brands or trademarks you do not have the rights to use."
+        }
+      ]
+    },
+    {
+      "id": "fictional-only",
+      "title": "Fictional faces only",
+      "body": "Every face this tool draws is fictional. It is generated from the attributes and descriptions you set — never from a photo of a real person — and it does not correspond to any real individual. You may not use the tool to create a likeness of, or impersonate, a real person, and you may not present a generated face as a real person. This boundary is built into the product: we do not offer photo-to-face conversion or any face-swap capability, and we will not add one."
+    },
+    {
+      "id": "consequences",
+      "title": "What happens on violation",
+      "body": "If content breaks this policy, we may take any of the following actions:",
+      "items": [
+        {
+          "title": "Account ban",
+          "body": "The account responsible is banned from the service, including purchases."
+        },
+        {
+          "title": "Remaining paid renders cleared",
+          "body": "Any unused renders left on a paid plan or pack are cleared. No refund is owed for renders lost to a policy violation."
+        },
+        {
+          "title": "Generated content removed",
+          "body": "The violating generated content is removed from the service."
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "How to report violating content",
+      "body": "If you find generated content that breaks this policy — anywhere, not only on this site — tell us. Use the [contact page](/contact/), or write directly to our dedicated report address: report@aifacegeneartoronline.com. Include where you saw the content and, if you have it, the prompt or settings used to create it. Reports about CSAM are treated with the highest priority and passed to the authorities."
+    },
+    {
+      "id": "moderation",
+      "title": "How we review and respond",
+      "body": "Every report is reviewed by a person on our side. We check the content against this policy, act where it violates (removal, ban, cleared renders, as above), and handle abuse reports within 48 hours of receiving them. Where a report is unclear, we may reply through the contact details you provide to ask for more before acting."
+    },
+    {
+      "id": "terms",
+      "title": "Relationship to the terms",
+      "body": "The [terms of service](/terms/) are the governing legal document for using AI Face Generator; this policy is their content-specific application. Questions about plans, renders or billing belong on the [pricing page](/pricing/) and its billing FAQ; anything about misuse or abuse belongs to the [contact page](/contact/) or the report email above."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this policy apply to free renders too, or only paid ones?",
+      "answer": "Both. The rules are identical on the free browser tool and on Pro cloud renders — same categories, same consequences."
+    },
+    {
+      "question": "I was reported by mistake. What can I do?",
+      "answer": "Reply to the action notice through the contact page with the details, and we will re-review the case. Legitimate use of fictional faces is not a violation."
+    },
+    {
+      "question": "Can I use a generated face as an avatar for a real person's account?",
+      "answer": "You can use a generated face as your own avatar if it is clearly a fictional face. You cannot use it to impersonate someone else or to make a face pass as a real, identifiable person."
+    }
+  ]
+}
