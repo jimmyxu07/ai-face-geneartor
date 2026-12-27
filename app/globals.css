@@ -245,7 +245,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   margin-top: 16px; background: var(--surface-alt); border-radius: 10px; padding: 14px 16px;
 }
-.capability-actions > .btn-primary { margin-left: auto; }
+.capability-actions > .btn-primary { margin-left: auto; min-width: clamp(160px, 30%, 360px); }
 /* The from-text actions band holds one button, so it anchors left where a
    right-floated button would leave the band half empty. */
 .tool-fromtext .capability-actions > .btn-primary { margin-left: 0; min-width: 240px; }

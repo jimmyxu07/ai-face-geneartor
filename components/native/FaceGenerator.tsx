@@ -306,6 +306,8 @@ export default function FaceGenerator({
             current={face.age}
             onPick={pick("age")}
           />
+          <details className="more-options">
+            <summary>{strings.moreOptions}</summary>
           <ChipField
             inputId="eth"
             label={strings.ethnicityLabel}
@@ -334,6 +336,7 @@ export default function FaceGenerator({
             current={face.emo}
             onPick={pick("emo")}
           />
+          </details>
         </div>
 
         <figure className="face-figure" data-face data-face-frame data-state={ready ? "ready" : "empty"}>

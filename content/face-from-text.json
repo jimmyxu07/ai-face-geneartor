@@ -41,8 +41,8 @@
       "body": "The parser reads attributes, not art direction. Descriptions that name each attribute plainly match far closer than moody one-liners.",
       "items": [
         {
-          "title": "Name all six attributes",
-          "body": "Sex, age band, ethnicity, eye colour, hair colour and emotion. Anything you leave out is left to chance, and two missing attributes can double the gap between your picture and the match."
+          "title": "Pin all six, or pay for the gap",
+          "body": "\"Young woman, Black, green eyes, black hair, laughing\" pins all six attributes in one clause. \"A smiling woman\" pins only two — the tool must then pick from every age band, ethnicity and hair colour it carries, and the gap between your sentence and the match widens with each one you leave unpinned."
         },
         {
           "title": "One attribute per clause",

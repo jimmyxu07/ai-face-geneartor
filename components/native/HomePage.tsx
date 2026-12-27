@@ -40,6 +40,7 @@ export default function HomePage() {
       <main id="main">
         <div className="tool-head">
           <h1>{homeJson.h1}</h1>
+          <p className="tool-status">Last updated: {homeJson.dateModified}</p>
         </div>
         <FaceGenerator strings={strings.face} offer={RESULT_OFFER} />
         <div className="hero-intro">
