@@ -96,6 +96,14 @@ export default function AiBabyFaceGeneratorPage() {
           </div>
         ) : null}
 
+        <section className="section" id="related-pages">
+          <h2>Related pages</h2>
+          <p>
+            Looking for the general free face generator instead of the infant preset? The{" "}
+            <a href="/perchance-face-generator/">free AI face generator</a> runs the same engine with no sign-up.
+          </p>
+        </section>
+
         {doc.faq?.length ? (
           <section className="section" id="faq">
             <h2>Frequently asked questions</h2>

@@ -290,6 +290,17 @@
       "navLabel": "Usage Policy",
       "lastModified": "2026-12-26",
       "canonical": "/aigc-usage-policy/"
+    },
+    {
+      "path": "/perchance-face-generator/",
+      "contentKey": "perchance-face-generator",
+      "role": "tool_adjacent",
+      "title": "Free AI Face Generator Online – No Sign-Up, Browser Tool",
+      "description": "Looking for a free browser face generator? Draw fictional faces instantly with six attribute controls, live redraw and watermark-free PNG download. No sign-up.",
+      "index": true,
+      "navLabel": "Face Generator",
+      "lastModified": "2026-12-27",
+      "canonical": "/perchance-face-generator/"
     }
   ],
   "nav": [
@@ -317,6 +328,10 @@
         {
           "label": "AI Generated Faces",
           "href": "/ai-generated-faces/"
+        },
+        {
+          "label": "Face Generator",
+          "href": "/perchance-face-generator/"
         }
       ]
     }

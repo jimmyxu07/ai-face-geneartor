@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import AiFaceGeneratorFromTextPage from "./AiFaceGeneratorFromTextPage";
 import AiBabyFaceGeneratorPage from "./AiBabyFaceGeneratorPage";
 import AiGeneratedFacesPage from "./AiGeneratedFacesPage";
+import PerchanceFaceGeneratorPage from "./PerchanceFaceGeneratorPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/ai-face-generator-from-text/": AiFaceGeneratorFromTextPage,
   "/ai-baby-face-generator/": AiBabyFaceGeneratorPage,
   "/ai-generated-faces/": AiGeneratedFacesPage,
+  "/perchance-face-generator/": PerchanceFaceGeneratorPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,

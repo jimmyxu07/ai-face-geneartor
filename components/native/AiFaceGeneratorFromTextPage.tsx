@@ -91,6 +91,15 @@ export default function AiFaceGeneratorFromTextPage() {
           </section>
         ) : null}
 
+        <section className="section" id="related-pages">
+          <h2>Related pages</h2>
+          <p>
+            Rather steer the face with sliders than write a description? The{" "}
+            <a href="/perchance-face-generator/">free AI face generator</a> gives you the same engine with six
+            attribute controls, free and without sign-up.
+          </p>
+        </section>
+
         {doc.faq?.length ? (
           <section className="section" id="faq">
             <h2>Frequently asked questions</h2>

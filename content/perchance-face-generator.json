@@ -1,0 +1,85 @@
+{
+  "title": "Free AI Face Generator Online – No Sign-Up, Browser Tool",
+  "description": "Looking for a free browser face generator? Draw fictional faces instantly with six attribute controls, live redraw and watermark-free PNG download. No sign-up.",
+  "h1": "Free AI Face Generator — Instant, No Sign-Up",
+  "heroText": "A free face generator that runs entirely in your browser: no sign-up, no account, nothing uploaded. The embedded generator below is this site's own engine, preset for the general face task — move a control, watch the face redraw, download the PNG. That whole task costs nothing.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "The free generator, right here",
+      "body": "The tool embedded below is the same engine the whole site runs on, working on this page. There is nothing to sign up for and nothing to upload — everything happens on your own device."
+    },
+    {
+      "id": "what-this-is",
+      "title": "What this site is — and is not",
+      "body": "This is AI Face Generator, an independent site running its own face engine. We have no affiliation with, and claim no endorsement by, any other face generator brand — if you arrived here looking for one of them, what you get here is our own tool, built to the same need: a free, controllable, no-sign-up way to get a usable fictional face."
+    },
+    {
+      "id": "controls",
+      "title": "Six controls, redrawn on the spot",
+      "body": "Steer the face with six attribute controls. Every change redraws instantly in your browser, so trial and error is free — nudge a slider, dislike the result, nudge it back. How fast the redraw appears depends on your own device, since nothing is sent to a server.",
+      "items": [
+        {
+          "title": "Sex",
+          "body": "Switch between male and female presentations of the face."
+        },
+        {
+          "title": "Age band",
+          "body": "Move the face across life stages, from child to elderly."
+        },
+        {
+          "title": "Ethnicity",
+          "body": "Choose the facial structure and skin tone family."
+        },
+        {
+          "title": "Eye colour",
+          "body": "Set the eyes independently of everything else."
+        },
+        {
+          "title": "Hair colour",
+          "body": "Match a character concept or a brand palette."
+        },
+        {
+          "title": "Emotion",
+          "body": "Dial the expression from neutral through happy, sad or angry."
+        }
+      ]
+    },
+    {
+      "id": "from-text",
+      "title": "Prefer to describe the face in words?",
+      "body": "Sliders are not the only input. If you would rather write what you want — hair, expression, mood — the [face generator from text](/ai-face-generator-from-text/) turns a written description into settings for this same engine and returns a set of faces to pick from."
+    },
+    {
+      "id": "download",
+      "title": "Download as a clean PNG",
+      "body": "Any face you generate downloads as a standard PNG, watermark-free, ready to drop into a design tool, a game folder or a profile page — nothing to convert, nothing to crop out. Every face is fictional: the output never reproduces a real person's likeness."
+    },
+    {
+      "id": "free-tier",
+      "title": "What free actually covers",
+      "body": "Plainly: the whole core task — attributes, redraw, PNG download — completes in your browser at no cost and with no account. What is not free is photo-realistic cloud rendering, which is part of Pro on the [pricing](/pricing/) page. The free tier is not a trial with a watermark waiting at the end; it is the working tool."
+    },
+    {
+      "id": "why-here",
+      "title": "What this tool does differently",
+      "body": "Judged on its own terms, the tool offers three things worth naming: dual-channel control, meaning you can steer a face by attributes and by text description on the same engine; no sign-up, meaning the tool is usable the moment the page loads; and instant download, meaning the PNG lands on your device the moment you want it."
+    },
+    {
+      "id": "start",
+      "title": "Generate your face",
+      "body": "The generator is at the top of this page — scroll up and generate a face now, free and without signing up. If you need an infant age band, the [baby face generator](/ai-baby-face-generator/) starts you from that preset instead of dialling it in by hand."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the generator work on a phone?",
+      "answer": "Yes. The drawing happens in your browser rather than on a server, so the same tool runs in a mobile browser exactly as it does on a desktop, and downloads work the same way."
+    },
+    {
+      "question": "Is the generator really free, or free with limits?",
+      "answer": "The core task on this page — setting attributes, redrawing, downloading the PNG — is free with no account. The only paid part of the site is Pro's photo-realistic cloud rendering."
+    }
+  ]
+}
