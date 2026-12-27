@@ -39,6 +39,7 @@
 }
 
 :root {
+  --space-section: 3.5rem;
   --background: #101E1D;
   --surface: #172B28;
   --surface-alt: #1D332F;
@@ -279,7 +280,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 .hero-intro p { max-width: 72ch; margin: 0 auto; font-size: 16px; line-height: 1.6; color: var(--text-muted); }
 .hero-intro-left { text-align: left; }
 .hero-intro-left p { margin: 0; }
-.section { max-width: 1160px; margin-inline: auto; padding: 56px 24px 0; }
+.section { max-width: 1160px; margin: var(--space-section) auto 0; padding: 0 24px; }
 .section > h2 { font-size: 28px; line-height: 1.2; font-weight: 700; margin: 0 0 14px; }
 .section > p { max-width: 74ch; margin: 0 0 16px; font-size: 16px; }
 .section a:not(.btn-primary) { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -297,7 +298,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 .qa { background: var(--surface); border-radius: 12px; padding: 16px 20px; }
 .qa summary { font-size: 16px; font-weight: 600; cursor: pointer; min-height: 32px; display: flex; align-items: center; }
 .qa p { font-size: 15px; color: var(--text-muted); margin: 10px 0 2px; max-width: 74ch; }
-.closing { max-width: 1160px; margin: 56px auto 0; padding: 40px 24px 64px; }
+.closing { max-width: 1160px; margin: var(--space-section) auto 0; padding: 0 24px 64px; }
 .closing-box {
   background: var(--secondary-soft);
   border-radius: var(--radius); padding: 36px; display: flex; flex-direction: column;
@@ -357,8 +358,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   .tool-head { padding: 0; margin-top: 16px; }
   .tool-head h1 { font-size: 26px; }
   .hero-intro { padding: 0; margin-top: 20px; }
-  .section { padding: 40px 0 0; }
-  .closing { padding: 32px 0 48px; margin-top: 40px; }
+  .section { padding: 0; margin-top: 40px; }
+  .closing { padding: 0 0 48px; margin-top: 40px; }
   .closing-box { padding: 24px 0 0; background: transparent; border: 0; border-radius: 0; }
   .steps-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; margin-inline: 16px; padding: 36px 0 0; }
@@ -601,7 +602,7 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 14.5px; min-w
 .guide-list li strong { display: block; margin-bottom: 2px; }
 
 /* Home section rows (7/5 and 5/7), steps list, example cards, brand mark */
-.section-row { display: grid; gap: 24px 48px; max-width: 1160px; margin-inline: auto; padding: 56px 24px 0; }
+.section-row { display: grid; gap: 24px 48px; max-width: 1160px; margin: var(--space-section) auto 0; padding: 0 24px; }
 .section-row.section-row-75 { grid-template-columns: 7fr 5fr; }
 .section-row.section-row-57 { grid-template-columns: 5fr 7fr; }
 .section-row .section-col { min-width: 0; }
@@ -611,6 +612,16 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 14.5px; min-w
 .steps-list li::before { content: counter(step-counter); position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 6px; background: var(--surface-alt); color: var(--text); font-family: var(--font-display); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
 .steps-list li strong { display: block; font-size: 16.5px; }
 .steps-list li p { margin: 3px 0 0; font-size: 15.5px; color: var(--text-muted); }
+/* Code-drawn flow diagram: the three stages of the free draw, one line of
+   boxes and arrows so the "How it works" run has something to land on. */
+.flow-diagram { display: flex; align-items: stretch; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.flow-step { display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 10px; padding: 10px 14px; font-size: 14.5px; font-weight: 600; }
+.flow-step span { width: 20px; height: 20px; border-radius: 6px; background: var(--surface-alt); color: var(--text); font-family: var(--font-display); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.flow-arrow { align-self: center; color: var(--accent); font-size: 16px; }
+/* Scannable points: a bold lead on its own line, body under it. */
+.points-list { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.points-list li strong { display: block; font-size: 16.5px; }
+.points-list li p { margin: 3px 0 0; font-size: 15.5px; color: var(--text-muted); }
 .example-cards { display: grid; gap: 12px; margin-top: 18px; }
 .example-card { background: var(--surface); border-radius: 12px; padding: 13px 15px; }
 .example-card h3 { margin: 0; font-size: 15.5px; }
