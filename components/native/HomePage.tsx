@@ -18,6 +18,7 @@ type HomeSection = {
   body: string;
   steps?: SectionBody[];
   items?: SectionBody[];
+  points?: SectionBody[];
 };
 
 const sections = homeJson.sections as HomeSection[];
@@ -57,6 +58,13 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
+            <div role="group" className="flow-diagram" aria-label="How a face is drawn: pick attributes, drawn in your browser, download a PNG">
+              <div className="flow-step"><span>1</span>Pick the six attributes</div>
+              <div className="flow-arrow" aria-hidden="true">→</div>
+              <div className="flow-step"><span>2</span>Drawn in your browser</div>
+              <div className="flow-arrow" aria-hidden="true">→</div>
+              <div className="flow-step"><span>3</span>Watermark-free PNG</div>
+            </div>
           </div>
           <div className="section-col" id="examples">
             <h2>{examples?.title}</h2>
@@ -80,6 +88,14 @@ export default function HomePage() {
           <div className="section-col" id="limits">
             <h2>{limits?.title}</h2>
             <p>{renderCopy(limits?.body ?? "", "limits-body")}</p>
+            <ul className="points-list">
+              {(limits?.points ?? []).map((pt) => (
+                <li key={pt.title}>
+                  <strong>{pt.title}</strong>
+                  <p>{renderCopy(pt.body, "limits-point")}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
