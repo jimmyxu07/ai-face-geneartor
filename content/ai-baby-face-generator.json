@@ -1,32 +1,24 @@
 {
   "title": "AI Baby Face Generator – Free, No Sign-Up | AI Face Geneartor",
-  "description": "Set the hair colour, eye colour and expression, and watch a fictional baby face redraw live in your browser. Free, no sign-up, PNG download.",
+  "description": "Set the sex, ethnicity, hair colour, eye colour and expression, and watch a fictional baby face redraw live in your browser. Free, no sign-up, PNG download.",
   "h1": "AI Baby Face Generator",
+  "hint": "The tool below is already set to the baby age preset — adjust a feature and watch the face redraw, or download it as a PNG.",
   "heroText": "This page opens the face generator already set for a baby. Choose the sex, hair colour, eye colour and expression, and a fictional face redraws live on your own device — nothing is uploaded. Each face is drawn fresh from the facial features you pick and appears nowhere else. Download the finished face as a watermark-free PNG.",
   "ctas": [],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three moves from open to download. The tool never asks for an account and never counts your uses.",
-      "steps": [
-        {
-          "title": "Pick the facial features",
-          "body": "Set the age band to baby, then choose sex, ethnicity, hair colour, eye colour and emotion. Moving any control redraws the face at once, so you can nudge a feature and see the result before you settle."
-        },
-        {
-          "title": "Or go random",
-          "body": "Press the random face generator button and the tool draws a fresh fictional face from the full attribute range. Press it again until one feels right, then fine-tune from there."
-        },
-        {
-          "title": "Download the PNG",
-          "body": "Save the face as a standard PNG file. It opens in any image editor, carries no watermark, and is yours to use."
-        }
-      ]
+      "id": "baby-preset",
+      "title": "Baby age preset ready when the page opens",
+      "body": "This baby face generator is the homepage attribute engine opened on the child age preset. You do not dial an age to begin: the face on screen is already a baby face the moment the page loads, drawn in your browser from the preset's starting values. Nothing about that changes how the tool works — it is the same free generator, with no sign-up, no upload of anything you pick and no daily count — it just starts where a baby face starts instead of at an adult."
     },
     {
-      "id": "what-you-get",
-      "title": "What people use these faces for",
+      "id": "adjust-features",
+      "title": "Adjust sex / ethnicity / eyes / hair and watch the face change",
+      "body": "The controls around the tool are live. Pick the baby's sex, then set ethnicity, eye colour, hair colour and emotion — every change redraws the face on the spot, so the ai baby generator behaves like a dial, not a form you fill in and submit. Because the redraw is instant, the tool also works as a baby face prediction sketch: if you are picturing a future baby face with one parent's hair colour and the other's green eyes, set those traits and see a version of it in seconds. Not close yet? Press Random for a different starting face in the same baby age band and fine-tune from there — or type a description such as \"toddler with curly brown hair\" into the [face generator from text](/ai-face-generator-from-text/), which reads your words against the tagged library."
+    },
+    {
+      "id": "baby-uses",
+      "title": "Common uses for baby faces (avatars / illustration reference)",
       "body": "A baby face that does not belong to any real child is useful wherever a real photo would be inappropriate:",
       "items": [
         {
@@ -44,14 +36,27 @@
       ]
     },
     {
-      "id": "limits",
-      "title": "Limits to know before you start",
-      "body": "The browser drawing is stylized rather than photo-real: it renders clean, readable features, not the skin texture of a photograph. Photo-realistic baby faces are part of the paid cloud renders instead. The tool creates faces that never existed — it cannot reproduce a specific real baby from a photo, and it does not accept photo uploads at all. If you would rather type a description such as \"toddler with curly brown hair and green eyes\", the face generator from text matches your words against the tagged library instead. And for the full picture of how synthetic faces are made in the first place, the [AI generated faces](/ai-generated-faces/) guide explains both techniques, with the same free generator on the page."
-    },
-    {
-      "id": "close",
-      "title": "Draw a baby face now",
-      "body": "The tool is already set to a baby face above — adjust a feature or hit Random."
+      "id": "download-rights",
+      "title": "Download and usage rights",
+      "body": "Every face you finish stays yours: the drawing is a standard PNG file you download straight from the browser, with no account, no watermark and no strings on how you use it.",
+      "points": [
+        {
+          "title": "Watermark-free PNG",
+          "body": "Press Download PNG and the face saves as a standard PNG file that opens in any image editor and drops straight into a design tool, game build or document."
+        },
+        {
+          "title": "Free, no account",
+          "body": "Every download from the on-device drawing is free, with no sign-up and no daily limit, because the drawing never leaves your browser."
+        },
+        {
+          "title": "Yours to use",
+          "body": "The file is yours to keep and to use, commercially included — client sites, game assets, published worksheets. No credit or link back is required."
+        },
+        {
+          "title": "Keep it fictional",
+          "body": "The child in the picture never existed, so there is no likeness to anyone — but a fictional face presented as a real child's photo misleads people, so keep the use a fictional one."
+        }
+      ]
     }
   ],
   "faq": [
@@ -64,6 +69,10 @@
       "answer": "No. The tool does not accept photo uploads — it draws faces from attributes, so nothing you send leaves your device on the free tool."
     },
     {
+      "question": "Is this the kind of ai baby generator that predicts what my baby will look like?",
+      "answer": "No. Nothing here analyses two parents' photos or claims to foresee a real child — that would need your photos and would promise something no tool can know. What this ai baby generator does is draw a fictional future baby face from the traits you set, which is useful for characters, avatars and illustration reference."
+    },
+    {
       "question": "Can I use the downloaded PNG in my project?",
       "answer": "Yes. The file is a standard, watermark-free PNG and is yours to use; the usage-rights section on the main face generator page spells out the details."
     },
@@ -72,6 +81,10 @@
       "answer": "The free drawing runs in your browser, which favors clean, readable features over photo-realistic skin. If you need a photographic look, that is what the paid cloud renders on the [pricing page](/pricing/) provide."
     }
   ],
+  "close": {
+    "title": "Draw a baby face now",
+    "body": "The baby face generator at the top of this page is still set to the child preset — adjust a feature, hit Random, and download the face you like as a PNG."
+  },
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
@@ -107,6 +120,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. The tool does not accept photo uploads — it draws faces from attributes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this the kind of ai baby generator that predicts what my baby will look like?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Nothing here analyses parents' photos or foresees a real child; it draws a fictional future baby face from the traits you set."
             }
           },
           {

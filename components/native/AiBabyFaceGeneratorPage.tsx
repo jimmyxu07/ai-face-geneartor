@@ -1,8 +1,8 @@
 // components/native/AiBabyFaceGeneratorPage.tsx — the baby-face tool-variant
 // page: the same homepage generator opened on the Child age band, then the
 // approved copy from content/ai-baby-face-generator.json in its approved
-// order (how-it-works / what-you-get / limits / close / faq), ending back at
-// the tool.
+// order (baby-preset / adjust-features / baby-uses / download-rights / faq),
+// then one short closing section linking back to the tool.
 
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/copy";
@@ -17,6 +17,7 @@ type FaqEntry = { question: string; answer: string };
 
 const doc = docJson as {
   h1: string;
+  hint?: string;
   heroText: string;
   sections: Array<{
     id: string;
@@ -24,17 +25,20 @@ const doc = docJson as {
     body: string;
     steps?: Item[];
     items?: Item[];
+    points?: Item[];
   }>;
   faq?: FaqEntry[];
+  close?: { title: string; body: string };
 };
 
 export default function AiBabyFaceGeneratorPage() {
   const strings = uiStringsFor(siteConfig.language);
   const section = (id: string) => doc.sections.find((s) => s.id === id);
-  const how = section("how-it-works");
-  const get = section("what-you-get");
-  const limits = section("limits");
-  const close = section("close");
+  const preset = section("baby-preset");
+  const adjust = section("adjust-features");
+  const uses = section("baby-uses");
+  const rights = section("download-rights");
+  const close = doc.close;
 
   return (
     <>
@@ -42,58 +46,71 @@ export default function AiBabyFaceGeneratorPage() {
       <main id="main">
         <div className="tool-head">
           <h1>{doc.h1}</h1>
+          {doc.hint ? <p className="tool-hint">{doc.hint}</p> : null}
         </div>
         <FaceGenerator strings={strings.face} preset={{ age: "Child" }} offer={RESULT_OFFER} />
         <div className="hero-intro">
           <p>{renderCopy(doc.heroText, "baby-hero")}</p>
         </div>
 
-        {how ? (
-          <section className="section" id="how-it-works">
-            <h2>{how.title}</h2>
-            <p>{renderCopy(how.body, "how-body")}</p>
-            <ol className="steps-list">
-              {(how.steps ?? []).map((step, i) => (
-                <li key={step.title}>
-                  <strong>{step.title}</strong>
-                  <p>{renderCopy(step.body, `how-step-${i}`)}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ) : null}
-
-        {get ? (
-          <section className="section" id="what-you-get">
-            <h2>{get.title}</h2>
-            <p>{renderCopy(get.body, "get-body")}</p>
+        {preset ? (
+          <section className="section" id="baby-preset">
+            <h2>{preset.title}</h2>
+            <p>{renderCopy(preset.body, "preset-body")}</p>
             <div className="example-cards example-cards-3">
-              {(get.items ?? []).map((item) => (
+              {(preset.items ?? []).map((item) => (
                 <div className="example-card" key={item.title}>
                   <h3>{item.title}</h3>
-                  <p>{renderCopy(item.body, "get-item")}</p>
+                  <p>{renderCopy(item.body, "preset-item")}</p>
                 </div>
               ))}
             </div>
           </section>
         ) : null}
 
-        {limits ? (
-          <section className="section" id="limits">
-            <h2>{limits.title}</h2>
-            <p>{renderCopy(limits.body, "limits-body")}</p>
+        {adjust ? (
+          <section className="section" id="adjust-features">
+            <h2>{adjust.title}</h2>
+            <p>{renderCopy(adjust.body, "adjust-body")}</p>
+            <ol className="steps-list">
+              {(adjust.steps ?? []).map((step, i) => (
+                <li key={step.title}>
+                  <strong>{step.title}</strong>
+                  <p>{renderCopy(step.body, `adjust-step-${i}`)}</p>
+                </li>
+              ))}
+            </ol>
           </section>
         ) : null}
 
-        {close ? (
-          <div className="closing" id="close">
-            <div className="closing-box">
-              <h2>
-                <a href="#tool">{close.title}</a>
-              </h2>
-              <p>{renderCopy(close.body, "closing")}</p>
+        {uses ? (
+          <section className="section" id="baby-uses">
+            <h2>{uses.title}</h2>
+            <p>{renderCopy(uses.body, "uses-body")}</p>
+            <div className="example-cards example-cards-3">
+              {(uses.items ?? []).map((item) => (
+                <div className="example-card" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{renderCopy(item.body, "uses-item")}</p>
+                </div>
+              ))}
             </div>
-          </div>
+          </section>
+        ) : null}
+
+        {rights ? (
+          <section className="section" id="download-rights">
+            <h2>{rights.title}</h2>
+            <p>{renderCopy(rights.body, "rights-body")}</p>
+            <ul className="tips-list">
+              {(rights.points ?? []).map((point) => (
+                <li key={point.title}>
+                  <strong>{point.title}</strong>
+                  <p>{renderCopy(point.body, "rights-point")}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
 
         {doc.faq?.length ? (
@@ -108,6 +125,17 @@ export default function AiBabyFaceGeneratorPage() {
               ))}
             </div>
           </section>
+        ) : null}
+
+        {close ? (
+          <div className="closing" id="close">
+            <div className="closing-box">
+              <h2>
+                <a href="#tool">{close.title}</a>
+              </h2>
+              <p>{renderCopy(close.body, "close-body")}</p>
+            </div>
+          </div>
         ) : null}
       </main>
       <SiteFooter config={siteConfig} />
