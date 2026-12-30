@@ -110,6 +110,13 @@ function monthKey() {
 
 // The Worker's own funnel event ids: evs_ + 16 lowercase hex, never evt_
 // (that prefix is the provider's) and never a raw UUID (contract format).
+// order_id is a base64url sha256 of the provider checkout id — never the
+// raw id. Written by the Worker only; the browser intake refuses the name.
+const orderIdHash = async (id) => {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(id)));
+  return btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+
 function funnelId() {
   const bytes = crypto.getRandomValues(new Uint8Array(8));
   return "evs_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
@@ -132,13 +139,22 @@ function remaining(plan, used) {
 async function tierFor(env, userId) {
   let planId = "free";
   const order = await env.DB.prepare(
-    `SELECT plan_id, COALESCE(granted_at, created_at) AS started_at FROM pay_orders WHERE user_id = ?1 AND status = 'succeeded' ORDER BY started_at DESC LIMIT 1`
+    `SELECT plan_id, current_period_end, COALESCE(granted_at, created_at) AS started_at FROM pay_orders WHERE user_id = ?1 AND status = 'succeeded' ORDER BY started_at DESC LIMIT 1`
   ).bind(userId).first();
   if (order) {
-    const age = Date.now() - (order.started_at ?? 0);
     const plan = await env.DB.prepare(`SELECT * FROM pay_plans WHERE id = ?1`).bind(order.plan_id).first();
-    if (plan && (plan.period === "once" || (plan.period === "month" && age < MONTH_MS) || (plan.period === "year" && age < YEAR_MS))) {
-      planId = plan.id;
+    if (plan) {
+      // A subscription renewal refreshes current_period_end at each webhook,
+      // so validity reads that first; a legacy row without it falls back to
+      // the age of the grant (one billing period from when it was granted).
+      const now = Date.now();
+      const periodEnd = order.current_period_end;
+      const valid = plan.period === "once" || plan.period === "none"
+        ? true
+        : periodEnd ? periodEnd > now
+          : plan.period === "month" ? now - (order.started_at ?? 0) < MONTH_MS
+            : plan.period === "year" && now - (order.started_at ?? 0) < YEAR_MS;
+      if (valid) planId = plan.id;
     }
   }
   const row = await env.DB.prepare(`SELECT * FROM pay_plans WHERE id = ?1`).bind(planId).first();
@@ -369,22 +385,25 @@ async function settleTrialTask(env, request, user, tier, job) {
 // each render traces to its screening check. Fail closed: an unreachable,
 // non-2xx or unreadable verdict blocks the render rather than skipping it.
 async function screenPrompt(env, prompt) {
-  const keys = paymentKeysFor(env);
-  if (!keys) return { verdict: "error", requestId: null };
+  const pay = payClient(env);
+  if (!pay) return { verdict: "error", requestId: null };
+  const read = (result) => ({
+    action: typeof result?.action === "string" ? result.action : "",
+    reasonCode: typeof result?.reasonCode === "string" ? result.reasonCode : "",
+    requestId: typeof result?.requestId === "string" ? result.requestId.slice(0, 200) : null,
+  });
+  const scan = () => pay.client.contentSafety.scanPrompt({ prompt, locale: "en", semantic: "enforce" });
   try {
-    const res = await fetch("https://api.waffo.ai/v1/actions/verification/scan-prompt", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${keys.privateKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ prompt }),
-    });
-    if (!res.ok) return { verdict: "error", requestId: null };
-    const data = await res.json();
+    let r = read(await scan());
+    // review and service_degraded get exactly one retry, then the request is
+    // refused; block is refused straight away; only action === "allow" passes.
+    if (r.action !== "allow" && (r.action === "review" || r.reasonCode === "service_degraded")) {
+      r = read(await scan());
+    }
+    if (r.action === "allow") return { verdict: "pass", requestId: r.requestId };
     return {
-      verdict: typeof data?.verdict === "string" ? data.verdict : null,
-      requestId: typeof data?.requestId === "string" ? data.requestId.slice(0, 200) : null,
+      verdict: r.action === "block" ? "block" : (r.reasonCode === "service_degraded" ? "service_degraded" : "review"),
+      requestId: r.requestId,
     };
   } catch {
     return { verdict: "error", requestId: null };
@@ -406,8 +425,6 @@ async function renderFace(env, request) {
   const minute = Math.floor(Date.now() / 60000);
   if ((await bumpCounter(env, "", user.user_id, "render-rl", `rl:${minute}`)) > 20)
     return json({ error: "rate_limited" }, 429);
-  if (!env.REPLICATE_API_TOKEN)
-    return json({ error: "replicate_not_connected", detail: "Cloud HD renders are not connected yet." }, 503);
   const tier = await tierFor(env, user.user_id);
   // stableJobId: the client may carry one opaque logical-job id across
   // retries (dedupes the settlement row); otherwise the provider prediction
@@ -477,27 +494,49 @@ async function renderFace(env, request) {
     }
   }
 
+  if (!env.REPLICATE_API_TOKEN)
+    return json({ error: "replicate_not_connected", detail: "Cloud HD renders are not connected yet." }, 503);
   try {
-    const res = await fetch("https://api.replicate.com/v1/models/stability-ai/sdxl/predictions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`,
-        "Content-Type": "application/json",
-        Prefer: "wait",
-      },
-      body: JSON.stringify({
-        input: {
-          prompt,
-          negative_prompt: "cartoon, illustration, painting, drawing, multiple people, deformed, watermark, text",
-          width: px,
-          height: px,
-          num_outputs: 1,
-          num_inference_steps: 30,
-          guidance_scale: 7,
-          apply_watermark: false,
-        },
-      }),
+    // stability-ai/sdxl on Replicate no longer accepts model-level prediction
+    // creation (404); create predictions against its latest pinned version.
+    let verRes = await fetch("https://api.replicate.com/v1/models/stability-ai/sdxl", {
+      headers: { Authorization: `Bearer ${env.REPLICATE_API_TOKEN}` },
     });
+    const version = verRes.ok ? (await verRes.json())?.latest_version?.id : undefined;
+    if (!version) {
+      await refundMeter();
+      await settle("error", false, undefined, screeningRequestId);
+      return json({ error: "render_failed" }, 502);
+    }
+    let res;
+    for (let attempt = 0; ; attempt++) {
+      res = await fetch("https://api.replicate.com/v1/predictions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`,
+          "Content-Type": "application/json",
+          Prefer: "wait",
+        },
+        body: JSON.stringify({
+          version,
+          input: {
+            prompt,
+            negative_prompt: "cartoon, illustration, painting, drawing, multiple people, deformed, watermark, text",
+            width: px,
+            height: px,
+            num_outputs: 1,
+            num_inference_steps: 30,
+            guidance_scale: 7,
+            apply_watermark: false,
+          },
+        }),
+      });
+      // Replicate throttles heavily below $5 credit (429 + retry_after);
+      // retry a bounded number of times instead of failing the render.
+      if (res.status !== 429 || attempt >= 5) break;
+      const wait = Math.min(Math.ceil(parseFloat(res.headers.get("retry-after") || "6") * 1000), 15000);
+      await new Promise((resolve) => setTimeout(resolve, wait));
+    }
     if (!res.ok) {
       await refundMeter();
       await settle("error", false, undefined, screeningRequestId);
@@ -738,8 +777,7 @@ async function payCheckout(env, request) {
     try {
       // order_id is a base64url sha256 of the provider checkout id — never the
       // raw id. Written by the Worker only; the browser intake refuses the name.
-      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(session?.sessionId ?? orderId)));
-      const hash = btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      const hash = await orderIdHash(session?.sessionId ?? orderId);
       // A probe request is Shipsite's own check: marked so the funnel never
       // counts it. Live rows also carry the Worker version that made them.
       const probe = request.headers.get("x-shipsite-probe") ? 1 : undefined;
@@ -881,15 +919,23 @@ async function grantPurchase(env, grant) {
   if (!row) return { granted: false, reason: "no_order" };
   if (row.status === "succeeded") return { granted: false, reason: "already_granted" };
   const amountUsd = Number.isFinite(grant.amountUsd) ? grant.amountUsd : row.amount_usd;
+  let planPeriod = grant.period ?? row.period ?? null;
+  try {
+    const plan = await env.DB.prepare(`SELECT period FROM pay_plans WHERE id = ?1`)
+      .bind(grant.planId ?? row.plan_id).first();
+    planPeriod = grant.period ?? row.period ?? plan?.period ?? null;
+  } catch { /* plan lookup is best-effort */ }
+  const periodEnd = planPeriod === "month" ? now + MONTH_MS : planPeriod === "year" ? now + YEAR_MS : null;
   const outcome = await env.DB.prepare(
     `UPDATE pay_orders
         SET status = ?2, user_id = ?3, plan_id = ?4, provider_order_id = ?5,
-            store = ?6, mode = ?7, period = ?8, amount_usd = ?9, granted_at = ?10
+            store = ?6, mode = ?7, period = ?8, amount_usd = ?9, granted_at = ?10,
+            current_period_end = ?11
       WHERE id = ?1 AND status != 'succeeded'`
   ).bind(grant.orderId, grant.status ?? "succeeded", grant.userId, grant.planId,
     grant.providerOrderId ?? row.provider_order_id ?? null,
     grant.store ?? row.store ?? null, grant.mode ?? row.mode ?? null,
-    grant.period ?? row.period ?? null, amountUsd, now).run();
+    planPeriod, amountUsd, now, periodEnd).run();
   if (!outcome.meta.changes) return { granted: false, reason: "already_granted" };
   try {
     await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
@@ -953,13 +999,52 @@ async function payWebhook(env, request) {
   if (!row) return json({ received: true });
   if (/refund/i.test(type)) {
     // A refund ends the entitlement now; tierFor falls back to the free tier.
-    await env.DB.prepare(`UPDATE pay_orders SET status = 'refunded' WHERE id = ?1 AND status = 'succeeded'`)
+    // The funnel records the refund with the tier and amount actually paid.
+    const refundOutcome = await env.DB.prepare(
+      `UPDATE pay_orders SET status = 'refunded', current_period_end = NULL WHERE id = ?1 AND status = 'succeeded'`)
       .bind(row.id).run();
+    if (refundOutcome.meta.changes) {
+      try {
+        await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+          .bind(funnelId(), "refund", "/api/pay/webhook",
+            JSON.stringify({ tier: row.plan_id, amount_usd: row.amount_usd ?? null, provider: "waffo",
+              order_id: await orderIdHash(row.provider_order_id ?? row.id),
+              mode: row.mode ?? (production ? "live" : "test") }),
+            Date.now()).run();
+      } catch { /* measurement never breaks the refund */ }
+    }
     return json({ received: true });
   }
   const status = /cancel/i.test(type) ? "canceled"
     : /complete|paid|succeed|activated/i.test(type) ? "succeeded" : "pending";
   if (status === "pending") return json({ received: true });
+  if (row.status === "succeeded" && status === "succeeded") {
+    // A renewal lands on an already-succeeded order: extend the entitlement by
+    // one billing period from the later of now and the current period end, and
+    // record it in the funnel. No second grant is made.
+    let step = MONTH_MS;
+    try {
+      const plan = await env.DB.prepare(`SELECT period FROM pay_plans WHERE id = ?1`).bind(row.plan_id).first();
+      if (plan?.period === "year") step = YEAR_MS;
+      else if (plan?.period === "once" || plan?.period === "none") step = null;
+    } catch { /* default to one month */ }
+    if (step !== null) {
+      const base = Math.max(Number(row.current_period_end) || Date.now(), Date.now());
+      await env.DB.prepare(`UPDATE pay_orders SET current_period_end = ?2 WHERE id = ?1`)
+        .bind(row.id, base + step).run();
+      try {
+        const rawAmount = data.chargedAmount ?? data.listPrice ?? data.amount;
+        const amountNum = typeof rawAmount === "object" && rawAmount !== null ? Number(rawAmount.amount) : Number(rawAmount);
+        await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+          .bind(funnelId(), "renewal", "/api/pay/webhook",
+            JSON.stringify({ tier: row.plan_id, amount_usd: Number.isFinite(amountNum) && amountNum > 0 ? amountNum : row.amount_usd ?? null,
+              provider: "waffo", order_id: await orderIdHash(row.provider_order_id ?? row.id),
+              mode: production ? "live" : "test" }),
+            Date.now()).run();
+      } catch { /* measurement never breaks the renewal */ }
+    }
+    return json({ received: true });
+  }
   const rawAmount = data.chargedAmount ?? data.listPrice ?? data.amount;
   const amountNum = typeof rawAmount === "object" && rawAmount !== null ? Number(rawAmount.amount) : Number(rawAmount);
   await grantPurchase(env, {
