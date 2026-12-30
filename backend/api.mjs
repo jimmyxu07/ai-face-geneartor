@@ -349,6 +349,7 @@ async function settleTrialTask(env, request, user, tier, job) {
       outcome: job.outcome,
       access,
       costMicros: null,
+      screeningRequestId: job.screeningRequestId,
       allowance,
       hit,
       coveredFrom: null,
@@ -359,6 +360,34 @@ async function settleTrialTask(env, request, user, tier, job) {
     });
   } catch {
     // measurement must never break the render route
+  }
+}
+
+// Prompt Sift pre-generation screening (owner request): every non-empty
+// prompt is checked against Waffo's content-safety scan before Replicate is
+// called, and the returned requestId travels with the generation record so
+// each render traces to its screening check. Fail closed: an unreachable,
+// non-2xx or unreadable verdict blocks the render rather than skipping it.
+async function screenPrompt(env, prompt) {
+  const keys = paymentKeysFor(env);
+  if (!keys) return { verdict: "error", requestId: null };
+  try {
+    const res = await fetch("https://api.waffo.ai/v1/actions/verification/scan-prompt", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${keys.privateKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ prompt }),
+    });
+    if (!res.ok) return { verdict: "error", requestId: null };
+    const data = await res.json();
+    return {
+      verdict: typeof data?.verdict === "string" ? data.verdict : null,
+      requestId: typeof data?.requestId === "string" ? data.requestId.slice(0, 200) : null,
+    };
+  } catch {
+    return { verdict: "error", requestId: null };
   }
 }
 
@@ -385,11 +414,12 @@ async function renderFace(env, request) {
   // id, else a fresh id for this attempt. Never a personal datum.
   const clientJobId = typeof body?.jobId === "string" &&
     /^[A-Za-z0-9_.:-]{1,80}$/.test(body.jobId) ? body.jobId : "";
-  const settle = (outcome, hitReached, providerId) =>
+  const settle = (outcome, hitReached, providerId, screeningRequestId) =>
     settleTrialTask(env, request, user, tier, {
       jobId: clientJobId || providerId || crypto.randomUUID(),
       outcome,
       hitReached,
+      screeningRequestId,
     });
 
   // The contract's short keys (sex, age, eth, eye, hair, emo) and the tool
@@ -431,6 +461,22 @@ async function renderFace(env, request) {
        WHERE visitor_id = '' AND account_id = ?1 AND route = 'render' AND period = ?2`
     ).bind(user.user_id, monthKey()).run();
 
+  // Pre-generation screening (Waffo Prompt Sift): runs before Replicate is
+  // called; fails closed on any non-pass verdict or screening-endpoint failure.
+  let screeningRequestId = null;
+  if (prompt.trim()) {
+    const screening = await screenPrompt(env, prompt);
+    screeningRequestId = screening.requestId;
+    if (screening.verdict !== "pass") {
+      await refundMeter();
+      await settle("error", false, undefined, screeningRequestId);
+      return json({
+        error: "content_blocked",
+        detail: "This content doesn't meet our usage guidelines.",
+      }, 400);
+    }
+  }
+
   try {
     const res = await fetch("https://api.replicate.com/v1/models/stability-ai/sdxl/predictions", {
       method: "POST",
@@ -454,7 +500,7 @@ async function renderFace(env, request) {
     });
     if (!res.ok) {
       await refundMeter();
-      await settle("error", false);
+      await settle("error", false, undefined, screeningRequestId);
       return json({ error: "render_failed" }, 502);
     }
     let data = await res.json();
@@ -470,19 +516,19 @@ async function renderFace(env, request) {
     }
     if (data?.status !== "succeeded") {
       await refundMeter();
-      await settle("error", false, typeof data?.id === "string" ? data.id : undefined);
+      await settle("error", false, typeof data?.id === "string" ? data.id : undefined, screeningRequestId);
       return json({ error: "render_failed" }, 502);
     }
     const out = Array.isArray(data.output) ? data.output[0] : data.output;
     if (typeof out !== "string" || !out.startsWith("https://")) {
       await refundMeter();
-      await settle("error", false, typeof data?.id === "string" ? data.id : undefined);
+      await settle("error", false, typeof data?.id === "string" ? data.id : undefined, screeningRequestId);
       return json({ error: "render_failed" }, 502);
     }
     const img = await fetch(out);
     if (!img.ok) {
       await refundMeter();
-      await settle("error", false, typeof data?.id === "string" ? data.id : undefined);
+      await settle("error", false, typeof data?.id === "string" ? data.id : undefined, screeningRequestId);
       return json({ error: "render_failed" }, 502);
     }
     const bytes = new Uint8Array(await img.arrayBuffer());
@@ -492,7 +538,7 @@ async function renderFace(env, request) {
       binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
     }
     const b64 = btoa(binary);
-    await settle("ok", afterMeter >= limit, typeof data.id === "string" ? data.id : undefined);
+    await settle("ok", afterMeter >= limit, typeof data.id === "string" ? data.id : undefined, screeningRequestId);
     return json({
       id: typeof data.id === "string" ? data.id : crypto.randomUUID(),
       status: "done",
@@ -503,7 +549,7 @@ async function renderFace(env, request) {
     });
   } catch {
     await refundMeter();
-    await settle("error", false);
+    await settle("error", false, undefined, screeningRequestId);
     return json({ error: "render_failed" }, 502);
   }
 }
