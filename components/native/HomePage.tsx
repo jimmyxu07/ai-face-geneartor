@@ -39,11 +39,14 @@ export default function HomePage() {
       <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="tool-head">
+          <p className="tool-eyebrow">Try it now</p>
           <h1>{homeJson.h1}</h1>
+          <p className="tool-sub">Free AI face generator — on this page</p>
         </div>
         <FaceGenerator strings={strings.face} offer={RESULT_OFFER} />
         <div className="hero-intro">
           <p>{renderCopy(homeJson.heroText, "home-hero")}</p>
+          <p className="tool-hint">The generator is just above — no sign-up needed.</p>
         </div>
 
         <div className="section-row section-row-75">

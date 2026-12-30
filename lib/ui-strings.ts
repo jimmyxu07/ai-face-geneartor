@@ -76,6 +76,7 @@ export type FaceGeneratorStrings = {
   randomFace: string;
   downloadPng: string;
   downloading: string;
+  drawing: string;
   downloadError: string;
   sex: Record<Sex, string>;
   ageBands: Record<GeneratorAge, string>;
@@ -175,6 +176,7 @@ const en: UiStrings = {
     randomFace: "Random face",
     downloadPng: "Download PNG",
     downloading: "Preparing PNG…",
+    drawing: "Drawing your face…",
     downloadError: "The download failed in this browser. Try again, or use a different browser.",
     resultOffer: {
       title: "Like this face? Render it photo-realistic",

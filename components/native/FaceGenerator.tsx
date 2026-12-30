@@ -17,6 +17,7 @@
 //     680×800 PNG".
 
 import { useEffect, useRef, useState } from "react";
+import { faceSvg } from "@/lib/face-svg";
 import { drawFace, downloadFacePng } from "@/lib/face-export";
 import {
   type AgeBand,
@@ -195,6 +196,12 @@ export default function FaceGenerator({
   const [status, setStatus] = useState<string | null>(null);
   const [interacted, setInteracted] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  // Deterministic placeholder: the exact same face, rendered on the server so
+  // the first paint already shows the generator's result (the LCP). The canvas
+  // paints over it after hydration. A data-URI img, not raw HTML, per policy.
+  const initialFaceSrc =
+    "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(faceSvg(engineFace({ ...DEFAULT_FACE, ...preset })));
   // Set by the visitor's first real adjustment (chip or Random), read by the
   // draw effect: only a draw that an adjustment asked for reports "got
   // result" — the mount paint never does.
@@ -342,6 +349,19 @@ export default function FaceGenerator({
             <span className="stage-corner stage-corner-tr" aria-hidden />
             <span className="stage-corner stage-corner-bl" aria-hidden />
             <span className="stage-corner stage-corner-br" aria-hidden />
+            <img
+              className="face-initial"
+              data-state={ready ? "hidden" : "shown"}
+              src={initialFaceSrc}
+              alt=""
+              width={340}
+              height={400}
+            />
+            {!ready && (
+              <span className="stage-loading" role="status">
+                {strings.drawing}
+              </span>
+            )}
             <canvas
               ref={canvasRef}
               className="face-canvas"

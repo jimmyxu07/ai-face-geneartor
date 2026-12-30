@@ -171,6 +171,22 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 .stage-corner-tr { top: 10px; right: 10px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
 .stage-corner-bl { bottom: 10px; left: 10px; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
 .stage-corner-br { bottom: 10px; right: 10px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+/* First paint: the deterministic SVG twin of the canvas face sits under the
+   canvas until the canvas has drawn over it (the homepage's LCP). */
+.face-initial {
+  position: absolute; inset: 14px;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.face-initial[data-state="hidden"] { display: none; }
+.face-initial svg { width: 340px; max-width: 100%; height: auto; border-radius: 8px; }
+img.face-initial { width: 340px; max-width: 100%; height: auto; border-radius: 8px; }
+.face-canvas { position: relative; }
+.stage-loading {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: var(--surface); border: 1px solid var(--edge); border-radius: 999px;
+  padding: 4px 12px; font-size: 13px; color: var(--text-muted); white-space: nowrap;
+}
 .face-figure { margin: 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
 .face-caption { font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 10px; font-variant-numeric: tabular-nums; max-width: 46ch; }
 .tool-controls {
@@ -276,8 +292,12 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 }
 .tool-head { width: 100%; max-width: 1160px; margin: 16px auto 0; padding: 0 24px; text-align: center; }
 .tool-head h1 { font-size: 34px; line-height: 1.15; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+/* Wayfinding: mark where the tool starts before the h1, and where it ends. */
+.tool-eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.tool-sub { margin: 12px auto 0; max-width: 72ch; font-size: 17px; font-weight: 600; color: var(--text); }
 .hero-intro { width: 100%; max-width: 1160px; margin: 18px auto 0; padding: 0 24px; text-align: center; }
 .hero-intro p { max-width: 72ch; margin: 0 auto; font-size: 16px; line-height: 1.6; color: var(--text-muted); }
+.tool-hint { margin-top: 10px; font-weight: 600; color: var(--text); }
 .hero-intro-left { text-align: left; }
 .hero-intro-left p { margin: 0; }
 .section { max-width: 1160px; margin: var(--space-section) auto 0; padding: 0 24px; }
@@ -344,6 +364,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
      top of the redrawn face: cap the canvas height on phones (the tool's own
      canvas only — the /faces/ gallery keeps its natural ratio). */
   .face-stage .face-canvas { max-height: 200px; width: auto; margin: 0 auto; }
+  .face-stage .face-initial svg { max-height: 200px; }
   .steps-grid { grid-template-columns: 1fr 1fr; }
   .license-panels { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }

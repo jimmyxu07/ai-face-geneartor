@@ -112,7 +112,7 @@ export function SiteHeader({
             >
               {strings.contact}
             </Link>
-            <Link className="header-cta" href="/" onClick={() => setOpen(false)}>
+            <Link className="header-cta" href="/#tool" onClick={() => setOpen(false)}>
               {strings.headerCta}
             </Link>
             <div className="header-account">
@@ -144,7 +144,7 @@ export function SiteHeader({
                   </Link>
                 ))}
               </nav>
-              <Link className="menu-cta" href="/" onClick={() => setOpen(false)}>
+              <Link className="menu-cta" href="/#tool" onClick={() => setOpen(false)}>
                 {strings.headerCta}
               </Link>
               <AccountArea layout="list" planName={(id) => ui.paid.planNames[id] || id} />
